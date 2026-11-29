@@ -1,0 +1,512 @@
+{
+  "name": "Programming with AI: class sign-ups",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Programming with AI sign-ups\n\n1. Google Sheet: add a tab named **Signups** with this header row:\n   Timestamp | Name | Phone | Email | Telegram/Viber | Experience | Message\n   Share the sheet (Editor) with the service account's email.\n2. **Append to Google Sheet**: choose the Google service account credential and replace REPLACE_WITH_GOOGLE_SHEET_ID.\n3. **Registration webhook**: Options > Allowed Origins (CORS) must list the site origin. Several origins: comma-separated, no spaces.\n4. Activate, copy the Production URL into PUBLIC_CLASS_FORM_WEBHOOK on Vercel, then redeploy.\n\n**Privacy:** Keep the Google Sheet private: share it only with your Google service account and yourself; never make it link-public.\n\n**Rate limit:** at most 5 submissions per IP per hour, counting every attempt (valid, invalid and spam). Over the limit the webhook answers 429 and saves nothing. Only salted SHA-256 hashes of IPs are kept, with timestamps, pruned after 24 h.\n\n**Duplicates:** the same phone number within 30 days (+959..., 959... and 09... count as one number) gets 200 {ok: true, duplicate: true}, with no new row. Only a salted SHA-256 hash of the phone and a timestamp are kept, pruned after 30 days. The hash is recorded only after the row is in the sheet.\n\n**Note:** workflow static data (the salt and the hashes) is saved only for the active (production) workflow, not for manual test runs.",
+        "height": 700,
+        "width": 620,
+        "color": 5
+      },
+      "id": "cd96a5f3-01d2-455b-a4b8-f0de1532fc91",
+      "name": "Setup notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -800
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "programming-with-ai-signup",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://www.takkatho.dev"
+        }
+      },
+      "id": "93fcb5e0-b124-4344-a44a-3f0f1ca167db",
+      "name": "Registration webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "e8fe5ddd-755c-421f-8868-df3de1451f1d"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Checks one registration from takkatho.dev/programming-with-ai.\n// Output status: \"limited\" (over 5 tries per IP per hour, answered 429),\n// \"spam\" (the hidden \"website\" field was filled, nothing is saved),\n// \"invalid\" (errors listed, answered 400), \"duplicate\" (same phone within\n// 30 days, answered 200 with duplicate: true) or \"valid\" (row ready for the\n// sheet). Never log the fields or the IP: they are people's personal data.\n\n// Pure-JS SHA-256 (UTF-8 in, hex out). The Code node blocks require('crypto')\n// unless NODE_FUNCTION_ALLOW_BUILTIN is set, and globalThis.crypto may be\n// missing in the task runner.\nconst K = [\n  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,\n  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,\n  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,\n  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,\n  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,\n  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,\n  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,\n  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,\n];\nconst utf8 = (text) => {\n  const out = [];\n  for (const ch of text) {\n    const c = ch.codePointAt(0);\n    if (c < 0x80) out.push(c);\n    else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));\n    else if (c < 0x10000) out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));\n    else out.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));\n  }\n  return out;\n};\nconst rotr = (x, n) => (x >>> n) | (x << (32 - n));\nconst sha256 = (text) => {\n  const bytes = utf8(text);\n  const bits = bytes.length * 8;\n  bytes.push(0x80);\n  while (bytes.length % 64 !== 56) bytes.push(0);\n  const hi = Math.floor(bits / 0x100000000);\n  const lo = bits >>> 0;\n  bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);\n  bytes.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);\n  const h = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];\n  const w = new Array(64);\n  for (let i = 0; i < bytes.length; i += 64) {\n    for (let t = 0; t < 16; t++) {\n      const j = i + t * 4;\n      w[t] = (bytes[j] << 24) | (bytes[j + 1] << 16) | (bytes[j + 2] << 8) | bytes[j + 3];\n    }\n    for (let t = 16; t < 64; t++) {\n      const s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);\n      const s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);\n      w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;\n    }\n    let [a, b, c, d, e, f, g, k] = h;\n    for (let t = 0; t < 64; t++) {\n      const t1 = (k + (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) + ((e & f) ^ (~e & g)) + K[t] + w[t]) | 0;\n      const t2 = ((rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;\n      k = g;\n      g = f;\n      f = e;\n      e = (d + t1) | 0;\n      d = c;\n      c = b;\n      b = a;\n      a = (t1 + t2) | 0;\n    }\n    [a, b, c, d, e, f, g, k].forEach((value, n) => {\n      h[n] = (h[n] + value) | 0;\n    });\n  }\n  return h.map((x) => (x >>> 0).toString(16).padStart(8, '0')).join('');\n};\n// Fail loudly rather than store wrong hashes.\nif (sha256('abc') !== 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad') {\n  throw new Error('SHA-256 self-check failed');\n}\n\nconst HOUR = 60 * 60 * 1000;\nconst DAY = 24 * HOUR;\nconst now = Date.now();\n\n// Workflow static data is saved only for the active (production) workflow,\n// not for manual test runs. It holds a random salt and salted hashes only.\nconst data = $getWorkflowStaticData('global');\nif (!data.salt) {\n  data.salt = Array.from({ length: 64 }, () => Math.floor(Math.random() * 16).toString(16)).join('');\n}\ndata.ipHits = data.ipHits || {};\ndata.phones = data.phones || {};\nfor (const [key, times] of Object.entries(data.ipHits)) {\n  const recent = times.filter((time) => now - time < DAY);\n  if (recent.length) data.ipHits[key] = recent;\n  else delete data.ipHits[key];\n}\nfor (const [key, time] of Object.entries(data.phones)) {\n  if (now - time >= 30 * DAY) delete data.phones[key];\n}\n\n// Rate limit: at most 5 attempts per IP per hour, counting every attempt.\n// Without an IP header no limit can be applied.\nconst headers = $json.headers || {};\nconst forwarded = String(headers['x-forwarded-for'] || '').split(',')[0].trim();\nconst ip = forwarded || String(headers['x-real-ip'] || '').trim();\nif (ip) {\n  const ipKey = sha256(data.salt + ':ip:' + ip);\n  const times = data.ipHits[ipKey] || [];\n  times.push(now);\n  data.ipHits[ipKey] = times.slice(-50);\n  if (times.filter((time) => now - time < HOUR).length > 5) {\n    return { json: { status: 'limited' } };\n  }\n}\n\nconst body = $json.body && typeof $json.body === 'object' && !Array.isArray($json.body) ? $json.body : {};\n\nconst clean = (value) => (typeof value === 'string' ? value.trim() : '');\nconst oneLine = (value) => clean(value).replace(/\\s+/g, ' ');\n\nif (clean(body.website)) {\n  return { json: { status: 'spam' } };\n}\n\nconst EXPERIENCE = new Map([\n  ['none', 'None'],\n  ['little', 'A little'],\n  ['experienced', 'Experienced'],\n]);\n\nconst name = oneLine(body.name);\nconst phone = oneLine(body.phone);\nconst email = oneLine(body.email);\nconst contact = oneLine(body.contact);\nconst experience = clean(body.experience);\nconst message = clean(body.message);\n\nconst errors = [];\nif (!name) errors.push('name is required');\nelse if (name.length > 100) errors.push('name is too long');\nif (!phone) errors.push('phone is required');\nelse if (!/^[0-9+()\\-\\s]{6,20}$/.test(phone) || phone.replace(/\\D/g, '').length < 6) errors.push('phone is not valid');\nif (email && (email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))) errors.push('email is not valid');\nif (contact.length > 100) errors.push('telegram/viber is too long');\n// Experience is optional: empty is stored as an empty cell.\nif (experience && !EXPERIENCE.has(experience)) errors.push('experience must be empty, none, little or experienced');\nif (message.length > 1000) errors.push('message is too long');\n\nif (errors.length) {\n  return { json: { status: 'invalid', errors } };\n}\n\n// Duplicate check: digits only, and +959..., 959... and 09... are one number.\nlet digits = phone.replace(/\\D/g, '');\nif (digits.startsWith('95')) digits = digits.slice(2);\nelse if (digits.startsWith('0')) digits = digits.slice(1);\nconst phoneHash = sha256(data.salt + ':phone:' + digits);\nif (data.phones[phoneHash] && now - data.phones[phoneHash] < 30 * DAY) {\n  return { json: { status: 'duplicate' } };\n}\n\n// Yangon time, e.g. \"2026-11-29 14:05:00\".\nconst timestamp = new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Yangon' });\n\n// phoneHash is stored by \"Remember phone\" only after the row is appended.\nreturn {\n  json: {\n    status: 'valid',\n    phoneHash,\n    row: { timestamp, name, phone, email, contact, experience: experience ? EXPERIENCE.get(experience) : '', message },\n  },\n};\n"
+      },
+      "id": "648407b4-bb5c-4f09-ae70-6cd3aaae52f8",
+      "name": "Check and clean fields",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "e5c84486-01d9-408e-ab97-2c5bfc355f5e",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "valid",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f7c0ba62-e1e2-465e-9464-5a3d5d940a38",
+      "name": "Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Signups",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp": "={{ $json.row.timestamp }}",
+            "Name": "={{ $json.row.name }}",
+            "Phone": "={{ $json.row.phone }}",
+            "Email": "={{ $json.row.email }}",
+            "Telegram/Viber": "={{ $json.row.contact }}",
+            "Experience": "={{ $json.row.experience }}",
+            "Message": "={{ $json.row.message }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Telegram/Viber",
+              "displayName": "Telegram/Viber",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Experience",
+              "displayName": "Experience",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "04a5fbe6-1235-4829-bc36-757ddfd8371b",
+      "name": "Append to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        720,
+        -100
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "REPLACE_WITH_CREDENTIAL",
+          "name": "Google service account (choose yours)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Runs only after the row is in the sheet, so a failed append doesn't block\n// the person's retry. Stores the salted phone hash and the time, never the\n// number. Static data is saved only for the active (production) workflow.\nconst data = $getWorkflowStaticData('global');\ndata.phones = data.phones || {};\nconst phoneHash = $('Check and clean fields').item.json.phoneHash;\nif (phoneHash) data.phones[phoneHash] = Date.now();\nreturn { json: { remembered: Boolean(phoneHash) } };\n"
+      },
+      "id": "3b6f1c2e-9a4d-4e7b-8f21-5c0d7a9e4b13",
+      "name": "Remember phone",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true } }}",
+        "options": {}
+      },
+      "id": "2f359517-178c-4c58-adb1-753ec14b9684",
+      "name": "Respond 200 saved",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "70e901f4-8bff-4be1-9fae-cda9ff28489b",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "spam",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e2ef006c-7700-4324-82ea-37ace465bc8b",
+      "name": "Spam?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true } }}",
+        "options": {}
+      },
+      "id": "8afd5ddb-82d5-4574-afcc-89ac988ab4d7",
+      "name": "Respond 200 ignored (spam)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c1d7e9a2-4b6f-4f0e-9a3c-8e2b5d7f1a64",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "limited",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5e8a2c4d-7f1b-4d39-b6e0-2a9c8f3d7e51",
+      "name": "Over limit?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: 'too_many_requests' } }}",
+        "options": {
+          "responseCode": 429
+        }
+      },
+      "id": "9d4b7e1a-2c6f-4a85-b3e9-6f1d8c2a5b70",
+      "name": "Respond 429 too many tries",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1200,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "f2a6c8e4-1d3b-4e7a-9c5f-7b0e2d4a6c18",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "duplicate",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "7a1e5c9b-3d8f-4b26-a4c0-9e6f2b8d1c35",
+      "name": "Duplicate?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1200,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, duplicate: true } }}",
+        "options": {}
+      },
+      "id": "b8c3f6a1-5e2d-4c97-8a1b-3d7e9f2c4a86",
+      "name": "Respond 200 duplicate",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, errors: $json.errors } }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "a407f6e9-d917-44c5-a4f2-7404917bb669",
+      "name": "Respond 400 invalid",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Registration webhook": {
+      "main": [
+        [
+          {
+            "node": "Check and clean fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check and clean fields": {
+      "main": [
+        [
+          {
+            "node": "Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid?": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Spam?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append to Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "Remember phone",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remember phone": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 saved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Spam?": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 ignored (spam)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Over limit?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Over limit?": {
+      "main": [
+        [
+          {
+            "node": "Respond 429 too many tries",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Duplicate?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Duplicate?": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400 invalid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none"
+  }
+}

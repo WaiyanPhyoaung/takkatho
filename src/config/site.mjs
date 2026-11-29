@@ -47,3 +47,11 @@ export const COURSE_REQUEST_FORM = {
     description: "entry.839337160", // "Comments"
   },
 };
+
+/**
+ * Production n8n webhook for /programming-with-ai sign-ups (workflow in
+ * n8n/programming-with-ai-signups.json). Public by design: the browser posts
+ * to it, so it is visible in the page anyway. PUBLIC_CLASS_FORM_WEBHOOK, when
+ * set at build time, overrides it.
+ */
+export const CLASS_FORM_WEBHOOK = "https://workflows.takkatho.dev/webhook/programming-with-ai-signup";

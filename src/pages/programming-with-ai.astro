@@ -1,0 +1,500 @@
+---
+/**
+ * "Programming with AI" class: an interest check before the class opens.
+ * Visitors read what the class covers and register; nothing is paid here.
+ *
+ * Registrations POST as JSON to an n8n webhook (workflow in
+ * n8n/programming-with-ai-signups.json), which rate-limits, checks the
+ * fields, skips duplicates and appends a row to a Google Sheet.
+ *
+ * The webhook URL is CLASS_FORM_WEBHOOK in src/config/site.mjs, so no Vercel
+ * setting is needed. PUBLIC_CLASS_FORM_WEBHOOK overrides it when set at build
+ * time (Astro exposes PUBLIC_-prefixed variables through import.meta.env and
+ * writes the value into the static HTML, so changing it needs a redeploy).
+ * Without a usable https URL the page shows "registration not open yet"
+ * instead of a form that could only fail.
+ */
+import StandaloneLayout from "../layouts/StandaloneLayout.astro";
+import { CLASS_FORM_WEBHOOK, SOCIAL } from "../config/site.mjs";
+
+const rawEndpoint =
+  String(import.meta.env.PUBLIC_CLASS_FORM_WEBHOOK ?? "").trim() || CLASS_FORM_WEBHOOK.trim();
+
+/** https URLs only, plus http on localhost for testing a local n8n. */
+function parseEndpoint(value: string): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+    if (url.protocol === "https:" || (url.protocol === "http:" && local)) return url.href;
+  } catch {
+    // Not a URL: treated as not set.
+  }
+  return null;
+}
+
+const endpoint = parseEndpoint(rawEndpoint);
+if (rawEndpoint && !endpoint) {
+  console.warn(
+    "[programming-with-ai] The class form webhook (PUBLIC_CLASS_FORM_WEBHOOK or CLASS_FORM_WEBHOOK) is not an https URL, so the page shows 'registration not open yet'.",
+  );
+}
+
+const FEE = "300,000 MMK";
+const FEE_MY = "၃ သိန်းကျပ်";
+
+const audience = [
+  {
+    title: "Programming မလေ့လာဖူးသေးသူ",
+    text: "Code တစ်ကြောင်းမှ မရေးဖူးသေးလည်း ရပါတယ်။ အခြေခံကနေ အဆင့်လိုက် စသင်ပေးပါမယ်။",
+  },
+  {
+    title: "Python ကို စနစ်တကျ လေ့လာချင်သူ",
+    text: "Video တွေ ကြည့်ပြီး ကြားမှာ ရပ်သွားခဲ့ဖူးရင် အစကနေ စနစ်တကျ ပြန်စနိုင်ပါတယ်။",
+  },
+  {
+    title: "AI tools တွေကို coding မှာ မှန်မှန်ကန်ကန် သုံးချင်သူ",
+    text: "ChatGPT, Claude လို AI တွေ ရေးပေးတဲ့ code ကို နားလည်ပြီး ကိုယ်တိုင် စစ်ဆေးတတ်အောင် လေ့ကျင့်ပါမယ်။",
+  },
+  {
+    title: "ထပ်ခါထပ်ခါ လုပ်ရတဲ့ အလုပ်တွေကို automate လုပ်ချင်သူ",
+    text: "File တွေ၊ CSV/Excel data တွေ၊ report တွေကို Python script လေးတွေနဲ့ သက်သာအောင် လုပ်တတ်ဖို့။",
+  },
+];
+
+// Draft outline, for Waiyan to review before the page goes live.
+const modules = [
+  {
+    title: "Python စတင်ခြင်း",
+    points: [
+      "Python နဲ့ VS Code ထည့်သွင်းပြီး ပထမဆုံး program ရေးခြင်း",
+      "Variables, data types, input နဲ့ output",
+    ],
+  },
+  {
+    title: "Logic နဲ့ Functions",
+    points: [
+      "if / else နဲ့ ဆုံးဖြတ်ချက်ချခြင်း၊ loops နဲ့ ထပ်ခါထပ်ခါ လုပ်ခြင်း",
+      "Functions ရေးပြီး code ကို အပိုင်းလေးတွေ ခွဲရေးခြင်း",
+    ],
+  },
+  {
+    title: "Data ကို ကိုင်တွယ်ခြင်း",
+    points: [
+      "Lists, dictionaries, strings",
+      "Text နဲ့ CSV file တွေ ဖတ်ခြင်း၊ ရေးခြင်း",
+    ],
+  },
+  {
+    title: "AI ကို coding partner အဖြစ် သုံးခြင်း",
+    points: [
+      "AI ကို code ရေးခိုင်းဖို့ ရှင်းလင်းတဲ့ prompt ရေးနည်း",
+      "Code နဲ့ error message တွေကို AI နဲ့ ရှင်းခိုင်းခြင်း",
+      "AI ရေးပေးတဲ့ code ကို ဖတ်ပြီး စစ်ဆေးခြင်း၊ ဘယ်နေရာမှာ မယုံသင့်ဘူးဆိုတာ သိခြင်း",
+    ],
+  },
+  {
+    title: "Debugging နဲ့ Testing",
+    points: [
+      "Error message ဖတ်နည်းနဲ့ အမှားရှာနည်း",
+      "Code မှန်မမှန် ရိုးရိုးရှင်းရှင်း test လုပ်နည်း",
+    ],
+  },
+  {
+    title: "Libraries နဲ့ APIs",
+    points: [
+      "pip နဲ့ library တွေ ထည့်သုံးခြင်း",
+      "Python ကနေ API ခေါ်ခြင်း၊ AI API ကို ကိုယ့် program ထဲကနေ ခေါ်သုံးခြင်း",
+    ],
+  },
+  {
+    title: "လက်တွေ့ Project လေးတွေ",
+    points: [
+      "အသုံးစရိတ် မှတ်တမ်း (CSV နဲ့)",
+      "File တွေကို အလိုအလျောက် စီပေးတဲ့ script",
+      "Telegram bot လေးတစ်ခု",
+      "AI နဲ့ စာသား အနှစ်ချုပ်ပေးတဲ့ tool",
+    ],
+  },
+  {
+    title: "Final project",
+    points: ["ကိုယ်ပိုင် tool လေးတစ်ခုကို AI နဲ့ တွဲပြီး အစအဆုံး ကိုယ်တိုင် တည်ဆောက်ခြင်း"],
+  },
+];
+
+const experienceOptions = [
+  { value: "none", label: "လုံးဝ မရှိသေးပါ" },
+  { value: "little", label: "နည်းနည်း ရှိပါတယ်" },
+  { value: "experienced", label: "ရှိပါတယ်" },
+];
+
+// Same field styling as request-course.astro.
+const inputClass =
+  "box-border w-full rounded-xl border border-gray-300 bg-white px-4 py-3 [font:inherit] text-base text-gray-900 placeholder:text-gray-500 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/30 dark:border-stone-700 dark:bg-stone-900 dark:text-white dark:placeholder:text-stone-400";
+const labelClass = "block text-sm font-semibold text-gray-900 dark:text-gray-100 mb-2";
+const required = '<span aria-hidden="true" class="text-orange-700 dark:text-orange-400">*</span>';
+const optional = '<span class="font-normal text-gray-500 dark:text-gray-400">(မဖြည့်လည်း ရပါတယ်)</span>';
+---
+
+<StandaloneLayout
+  title="Programming with AI"
+  description="Python နဲ့ AI ကို တွဲသုံးပြီး Programming ကို အခြေခံကနေ လေ့လာမယ့် အတန်းသစ် မကြာခင် ဖွင့်ပါမယ်။ Course fee 300,000 MMK။ စိတ်ဝင်စားရင် စာရင်းပေးထားပါ။"
+>
+  <div class="neo-page">
+    <section class="neo-hero relative overflow-hidden">
+      <div class="absolute inset-0 dot-pattern opacity-50"></div>
+      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 lg:pt-24 text-center">
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-500/10 text-orange-700 dark:text-orange-400">
+            New class · Opening soon
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-500/10 text-orange-700 dark:text-orange-400">
+            Online class · အွန်လိုင်း သင်တန်း
+          </span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-5 leading-relaxed">
+          Programming with <span class="text-orange-600 dark:text-orange-500">AI</span>
+        </h1>
+        <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
+          Python ကို အခြေခံကနေ စပြီး AI tools တွေကို coding partner အဖြစ် အသုံးချတတ်အောင် လက်တွေ့ project လေးတွေနဲ့ သင်ပေးမယ့် အတန်းသစ်ကို မကြာခင် ဖွင့်ပါမယ်။
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <span class="inline-flex items-center gap-2 rounded-2xl border border-orange-500/30 bg-white/80 dark:bg-stone-900/80 px-5 py-3 text-base font-semibold text-gray-900 dark:text-white">
+            Course fee <span class="text-orange-700 dark:text-orange-400">{FEE}</span>
+            <span class="text-sm font-normal text-gray-600 dark:text-gray-400">({FEE_MY})</span>
+          </span>
+          <a
+            href="#register"
+            class="neo-btn inline-flex items-center gap-2 rounded-2xl bg-orange-700 hover:bg-orange-800 px-6 py-3 text-base font-semibold text-white no-underline"
+          >
+            စာရင်းပေးမယ်
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="neo-alt">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white text-center mt-0 mb-10">
+          ဘယ်သူတွေအတွက်လဲ
+        </h2>
+        <ul class="m-0 list-none p-0 grid grid-cols-1 sm:grid-cols-2 gap-5" role="list">
+          {
+            audience.map((item) => (
+              <li class="neo-card p-6">
+                <h3 class="mt-0 mb-2 text-lg font-bold text-gray-900 dark:text-white">{item.title}</h3>
+                <p class="m-0 text-gray-600 dark:text-gray-400 leading-relaxed">{item.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white text-center mt-0 mb-3">
+          ဘာတွေ သင်ယူရမလဲ
+        </h2>
+        <p class="text-center text-gray-600 dark:text-gray-400 mt-0 mb-10">
+          Python အခြေခံကနေ AI နဲ့ တွဲပြီး ကိုယ်ပိုင် tool တည်ဆောက်နိုင်တဲ့အထိ
+        </p>
+        <ol class="m-0 list-none p-0 space-y-4" role="list">
+          {
+            modules.map((module, index) => (
+              <li class="neo-card p-5 sm:p-6 flex gap-4">
+                <span
+                  class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-orange-700 font-mono text-sm font-bold text-white"
+                  aria-hidden="true"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div class="min-w-0">
+                  <h3 class="mt-1 mb-2 text-lg font-bold text-gray-900 dark:text-white">{module.title}</h3>
+                  <ul class="m-0 pl-5 space-y-1 text-gray-600 dark:text-gray-400 leading-relaxed">
+                    {module.points.map((point) => <li>{point}</li>)}
+                  </ul>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="text-center text-sm text-gray-600 dark:text-gray-400 mt-8 mb-0">
+          အတန်းမစခင် သင်ခန်းစာ အသေးစိတ်ကို ပြန်လည် ပြင်ဆင်နိုင်ပါတယ်။
+        </p>
+      </div>
+    </section>
+
+    <section class="neo-alt" id="register">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white text-center mt-0 mb-4">
+          မကြာခင် ဖွင့်ပါမယ်
+        </h2>
+        <p class="text-center text-gray-600 dark:text-gray-400 leading-relaxed mt-0 mb-3">
+          စိတ်ဝင်စားရင် အောက်က form မှာ စာရင်းပေးထားပါ။ အတန်းစမယ့်အချိန်နဲ့ အသေးစိတ်တွေကို ဆက်သွယ်ပြီး အသိပေးပါမယ်။
+        </p>
+        <p class="text-center text-gray-900 dark:text-white font-semibold mt-0 mb-1">
+          Course fee: <span class="text-orange-700 dark:text-orange-400">{FEE}</span> ({FEE_MY})
+        </p>
+        <p class="text-center text-gray-900 dark:text-white font-semibold mt-0 mb-1">
+          Online class · ဒီအတန်းက အွန်လိုင်း သင်တန်း ဖြစ်ပါတယ်။
+        </p>
+        <p class="text-center text-gray-900 dark:text-white font-semibold mt-0 mb-1">
+          သင်ကြားမည့်သူ (Instructor): <span class="text-orange-700 dark:text-orange-400">Waiyan Phyoaung</span>
+        </p>
+        <p class="text-center text-sm text-gray-600 dark:text-gray-400 mt-0 mb-10">
+          စာရင်းပေးတာ အခမဲ့ပါ။ အခု ငွေပေးစရာ မလိုသေးပါဘူး။
+        </p>
+
+        {
+          endpoint ? (
+            <div class="neo-card p-6 sm:p-8">
+              <form
+                id="class-interest-form"
+                action={endpoint}
+                method="POST"
+                data-endpoint={endpoint}
+                class="space-y-6"
+              >
+                <div>
+                  <label for="ci-name" class={labelClass}>
+                    အမည် <Fragment set:html={required} />
+                  </label>
+                  <input id="ci-name" name="name" type="text" required maxlength="100" autocomplete="name" class={inputClass} />
+                </div>
+
+                <div>
+                  <label for="ci-phone" class={labelClass}>
+                    ဖုန်းနံပါတ် <Fragment set:html={required} />
+                  </label>
+                  <input
+                    id="ci-phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    maxlength="20"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    placeholder="ဥပမာ - 09 123 456 789"
+                    class={inputClass}
+                  />
+                </div>
+
+                <div>
+                  <label for="ci-email" class={labelClass}>
+                    Email <Fragment set:html={optional} />
+                  </label>
+                  <input
+                    id="ci-email"
+                    name="email"
+                    type="email"
+                    maxlength="254"
+                    autocomplete="email"
+                    inputmode="email"
+                    class={inputClass}
+                  />
+                </div>
+
+                <div>
+                  <label for="ci-contact" class={labelClass}>
+                    Telegram သို့မဟုတ် Viber <Fragment set:html={optional} />
+                  </label>
+                  <input
+                    id="ci-contact"
+                    name="contact"
+                    type="text"
+                    maxlength="100"
+                    placeholder="ဥပမာ - @username"
+                    class={inputClass}
+                  />
+                </div>
+
+                <fieldset class="mx-0 min-w-0 p-0 border-0">
+                  <legend class={`${labelClass} p-0`}>
+                    Coding အတွေ့အကြုံ <Fragment set:html={optional} />
+                  </legend>
+                  <p class="mt-0 mb-3 text-sm text-gray-600 dark:text-gray-400">
+                    မသေချာရင် ဘာမှ မရွေးဘဲ ချန်ထားလို့ ရပါတယ်။ (Not sure? You can skip this.)
+                  </p>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {experienceOptions.map((option) => (
+                      <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-gray-300 dark:border-stone-700 px-4 py-3 text-gray-900 dark:text-gray-100 has-[:checked]:border-orange-600 has-[:checked]:bg-orange-50 dark:has-[:checked]:bg-orange-950/30">
+                        <input
+                          type="radio"
+                          name="experience"
+                          value={option.value}
+                          class="m-0 h-4 w-4 accent-orange-700"
+                        />
+                        <span>{option.label}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+
+                <div>
+                  <label for="ci-message" class={labelClass}>
+                    မေးချင်တာ သို့မဟုတ် ပြောချင်တာ <Fragment set:html={optional} />
+                  </label>
+                  <textarea
+                    id="ci-message"
+                    name="message"
+                    maxlength="1000"
+                    rows="4"
+                    class={`${inputClass} resize-y min-h-28`}
+                  ></textarea>
+                </div>
+
+                {/* Spam trap: hidden from people and screen readers, so only
+                    bots fill it. The n8n workflow drops any request where it
+                    has a value. */}
+                <div class="absolute -left-[10000px] w-px h-px overflow-hidden" aria-hidden="true">
+                  <label for="ci-website">Website</label>
+                  <input id="ci-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <p class="text-sm text-gray-600 dark:text-gray-400">
+                  ဒီအချက်အလက်တွေကို ဒီအတန်းနဲ့ ပတ်သက်ပြီး ဆက်သွယ်ဖို့အတွက်ပဲ သုံးပါမယ်။
+                </p>
+
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <button
+                    type="submit"
+                    class="neo-btn box-border inline-flex items-center justify-center px-6 py-3 [font:inherit] text-base font-semibold text-white bg-orange-700 hover:bg-orange-800 border-0 cursor-pointer disabled:cursor-wait disabled:opacity-70"
+                  >
+                    စာရင်းပေးမယ်
+                  </button>
+                  <p id="class-interest-status" role="status" tabindex="-1" class="m-0 text-sm font-medium focus:outline-none"></p>
+                </div>
+              </form>
+            </div>
+          ) : (
+            <div class="neo-card p-6 sm:p-8 text-center">
+              <h3 class="mt-0 mb-3 text-lg font-bold text-gray-900 dark:text-white">စာရင်းသွင်းခြင်းကို မကြာခင် ဖွင့်ပါမယ်</h3>
+              <p class="m-0 text-gray-600 dark:text-gray-400 leading-relaxed">
+                Registration မဖွင့်ရသေးပါ။ ဖွင့်တာနဲ့
+                <a href={SOCIAL.facebook} target="_blank" rel="noopener noreferrer" class="font-semibold text-orange-700 dark:text-orange-400">
+                  Facebook Page
+                </a>
+                မှာ အသိပေးပါမယ်။
+              </p>
+            </div>
+          )
+        }
+      </div>
+    </section>
+  </div>
+</StandaloneLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#class-interest-form");
+  const status = document.querySelector<HTMLElement>("#class-interest-status");
+  const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+  const MESSAGES = {
+    sending: "ပို့နေပါတယ်...",
+    sent: "ကျေးဇူးတင်ပါတယ်! စာရင်းပေးပြီးပါပြီ။ အတန်းအသေးစိတ်ကို ဆက်သွယ်ပြီး အသိပေးပါမယ်။",
+    duplicate: "ဒီဖုန်းနံပါတ်နဲ့ စာရင်းပေးပြီးသားပါ။ ဆက်သွယ်ပြီး အသိပေးပါမယ်။ (You're already registered. We'll contact you.)",
+    limited: "ပို့တာ များနေလို့ ခဏစောင့်ပြီး ပြန်ကြိုးစားကြည့်ပါ။ (Too many tries. Please wait a bit and try again.)",
+    invalid: "ဖြည့်ထားတဲ့ အချက်အလက်တချို့ မှားနေပါတယ်။ ပြန်စစ်ပြီး ထပ်ပို့ကြည့်ပါ။",
+    failed: "ပို့လို့ မရသေးပါ။ Internet ချိတ်ဆက်မှုကို စစ်ပြီး ထပ်ကြိုးစားကြည့်ပါ။",
+    closed: "Registration မဖွင့်ရသေးပါ။ နောက်မှ ပြန်လာကြည့်ပါ။",
+  };
+  type Kind = keyof typeof MESSAGES;
+
+  const show = (kind: Kind) => {
+    if (!status) return;
+    const good = kind === "sent" || kind === "duplicate";
+    const bad = kind === "invalid" || kind === "failed" || kind === "closed" || kind === "limited";
+    status.textContent = MESSAGES[kind];
+    status.classList.toggle("text-green-700", good);
+    status.classList.toggle("dark:text-green-400", good);
+    status.classList.toggle("text-red-700", bad);
+    status.classList.toggle("dark:text-red-400", bad);
+    if (kind !== "sending") status.focus();
+  };
+
+  // Same limits as the n8n workflow, so the page and the server agree.
+  const PHONE_CHARS = /^[0-9+()\-\s]{6,20}$/;
+  const phoneProblem = (value: string) =>
+    PHONE_CHARS.test(value) && value.replace(/\D/g, "").length >= 6
+      ? ""
+      : "ဖုန်းနံပါတ်ကို ဂဏန်းနဲ့ မှန်မှန်ကန်ကန် ဖြည့်ပါ။ ဥပမာ - 09 123 456 789";
+
+  const phone = form?.querySelector<HTMLInputElement>('input[name="phone"]');
+  // Clear the error as soon as the number changes; submit checks it again.
+  for (const type of ["input", "change"]) phone?.addEventListener(type, () => phone.setCustomValidity(""));
+
+  const value = (name: string) => {
+    const field = form?.elements.namedItem(name);
+    if (field instanceof RadioNodeList) return field.value;
+    return field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement ? field.value : "";
+  };
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    // Trim first, so a field holding only spaces counts as empty.
+    for (const field of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+      'input[type="text"], input[type="tel"], input[type="email"], textarea',
+    )) {
+      field.value = field.value.trim();
+    }
+    if (phone && phone.value) phone.setCustomValidity(phoneProblem(phone.value));
+    if (!form.reportValidity()) return;
+
+    const payload = {
+      name: value("name"),
+      phone: value("phone"),
+      email: value("email"),
+      contact: value("contact"),
+      experience: value("experience"),
+      message: value("message"),
+      website: value("website"),
+    };
+
+    // A filled spam trap means a bot. Show success and send nothing.
+    if (payload.website) {
+      form.reset();
+      show("sent");
+      return;
+    }
+
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) {
+      show("closed");
+      return;
+    }
+
+    if (submit) submit.disabled = true;
+    show("sending");
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 15000);
+    try {
+      // The n8n webhook allows this site's origin (CORS), so the reply is
+      // readable: 200 means saved (or already registered when the body says
+      // duplicate: true), 400 a rejected field, 429 too many tries from this
+      // connection. On 429 the typed details stay in the form.
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+      if (response.ok) {
+        const result: { duplicate?: boolean } = await response.json().catch(() => ({}));
+        form.reset();
+        show(result.duplicate === true ? "duplicate" : "sent");
+      } else if (response.status === 429) {
+        show("limited");
+      } else {
+        show(response.status === 400 ? "invalid" : "failed");
+      }
+    } catch {
+      show("failed");
+    } finally {
+      window.clearTimeout(timer);
+      if (submit) submit.disabled = false;
+    }
+  });
+</script>
