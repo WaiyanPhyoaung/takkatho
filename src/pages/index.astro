@@ -3,6 +3,7 @@ import StandaloneLayout from "../layouts/StandaloneLayout.astro";
 import { coursesData } from "@/components/CoursesListing";
 import { courseDirOf, lessonCountFor, totalLessons } from "../lib/course-stats.mjs";
 import { CHEATSHEET_DATA, TOTAL_COMMANDS } from "../data/cheatsheets";
+import { SHOW_PROGRAMMING_WITH_AI_HOMEPAGE_BANNER } from "../config/site.mjs";
 
 // Lesson counts on the hand-built cards below come from the sidebar, so they
 // stay right when lessons are added. They were hand-typed and had drifted
@@ -375,7 +376,7 @@ const OVERVIEW_LEVEL_UP = [
       </div>
     </section>
 
-    <!-- New class announcement: "Programming with AI" (interest check, see /programming-with-ai) -->
+    {SHOW_PROGRAMMING_WITH_AI_HOMEPAGE_BANNER && (
     <section class="py-10 dark:bg-[#0c0a09] relative overflow-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-transparent border border-orange-500/20 backdrop-blur-xl shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
@@ -410,6 +411,7 @@ const OVERVIEW_LEVEL_UP = [
         </div>
       </div>
     </section>
+    )}
 
     <!-- Where to Start Diagram Overview Section -->
     <section class="py-16 dark:bg-[#0c0a09] neo-alt relative">

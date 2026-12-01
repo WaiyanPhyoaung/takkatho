@@ -55,3 +55,9 @@ export const COURSE_REQUEST_FORM = {
  * set at build time, overrides it.
  */
 export const CLASS_FORM_WEBHOOK = "https://workflows.takkatho.dev/webhook/programming-with-ai-signup";
+
+/**
+ * Shows the "Programming with AI" promo banner on the homepage. Set to false to
+ * hide it; /programming-with-ai and its signup form stay available either way.
+ */
+export const SHOW_PROGRAMMING_WITH_AI_HOMEPAGE_BANNER = false;
