@@ -1,29 +1,29 @@
 ---
 title: "Docker ဆိုတာ ဘာလဲ? (Containers vs Virtual Machines)"
-description: "Docker ၏ အခြေခံ သဘောတရားများ၊ Container Technology ၏ အကျိုးကျေးဇူးများနှင့် Virtual Machines တို့နှင့် နှိုင်းယှဉ်ချက်"
+description: "Docker ရဲ့ အခြေခံ သဘောတရားတွေ၊ Container Technology ရဲ့ အားသာချက်တွေနဲ့ Virtual Machines နဲ့ နှိုင်းယှဉ်ချက်"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 import Quiz from "../../../../components/mdx/Quiz";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  "Works on my machine" (ငါ့စက်ထဲမှာတော့ အလုပ်လုပ်တယ်) ဟူသော ပြဿနာကို ဖြေရှင်းပေးသည့် **Docker** နှင့် **Containerization Technology** ၏ အခြေခံ သဘောတရားများကို နားလည်စေရန် ဖြစ်ပါတယ်။
+  "Works on my machine" (ငါ့စက်ထဲမှာတော့ အလုပ်လုပ်တယ်) ဆိုတဲ့ ပြဿနာကို ဖြေရှင်းပေးတဲ့ **Docker** နဲ့ **Containerization Technology** ရဲ့ အခြေခံ သဘောတရားတွေကို နားလည်စေဖို့ ဖြစ်ပါတယ်။
 </Aside>
 
 ## "Works on my Machine" ပြဿနာ
 
-Developer တိုင်း ကြုံတွေ့ရလေ့ရှိသော ပြဿနာတစ်ခု ရှိပါတယ်:
+Developer တိုင်း ကြုံရလေ့ရှိတဲ့ ပြဿနာတစ်ခု ရှိပါတယ် —
 
-၁။ ခင်ဗျား၏ Laptop ထဲတွင် Code ရေးဆွဲစဉ် အရာရာတိုင်း ချောမွေ့စွာ အလုပ်လုပ်နေသည်။
-၂။ Server (သို့မဟုတ်) အခြား Developer ၏ စက်ထဲသို့ Code ရွှေ့လိုက်သောအခါ Node version မတူခြင်း၊ Dependency မကိုက်ညီခြင်း သို့မဟုတ် OS Environment ပြဿနာများကြောင့် Error တက်သွားသည်။
+၁။ ခင်ဗျား Laptop ထဲမှာ Code ရေးနေတုန်းကတော့ အကုန် ချောချောမွေ့မွေ့ အလုပ်လုပ်နေတယ်။
+၂။ ဒါပေမဲ့ Server ပေါ် ဒါမှမဟုတ် တခြား Developer တစ်ယောက်ရဲ့ စက်ထဲကို Code ရွှေ့လိုက်တဲ့အခါ Node version မတူတာ၊ Dependency မကိုက်တာ ဒါမှမဟုတ် OS Environment ကွာဟချက်တွေကြောင့် Error တက်သွားပါတယ်။
 
-**Docker** သည် ဤပြဿနာကို **Containerization** နည်းပညာဖြင့် အပြည့်အဝ ဖြေရှင်းပေးပါတယ်။
+**Docker** က ဒီပြဿနာကို **Containerization** နည်းပညာနဲ့ အပြည့်အဝ ဖြေရှင်းပေးပါတယ်။
 
 ---
 
 ## Docker ဆိုတာ ဘာလဲ?
 
-**Docker** ဆိုသည်မှာ Application တစ်ခုနှင့် ၎င်း အလုပ်လုပ်ရန် လိုအပ်သော Environment (Code, Runtime, Libraries, Dependencies, System Tools) အားလုံးကို **Container** ဟုခေါ်သော သီးသန့် အလုံပိတ် အထုပ်ငယ်လေးအဖြစ် ထုပ်ပိုးပေးသည့် Open-source Platform ဖြစ်ပါတယ်။
+**Docker** ဆိုတာ Application တစ်ခုနဲ့ အဲဒီ App အလုပ်လုပ်ဖို့ လိုအပ်တဲ့ Environment (Code, Runtime, Libraries, Dependencies, System Tools) အားလုံးကို **Container** လို့ခေါ်တဲ့ သီးသန့် အလုံပိတ် အထုပ်ငယ်လေးတစ်ခုအဖြစ် ထုပ်ပိုးပေးတဲ့ Open-source Platform ဖြစ်ပါတယ်။
 
 ```mermaid
 graph TD
@@ -39,18 +39,18 @@ graph TD
 
 | အင်္ဂါရပ် | Containers (Docker) | Virtual Machines (VMware / VirtualBox) |
 |---|---|---|
-| **Architecture** | Host OS ၏ Kernel ကို မျှဝေသုံးစွဲသည် (Lightweight) | VM တိုင်းတွင် Guest OS သီးသန့် ပါဝင်သည် (Heavyweight) |
-| **Boot Time** | စက္ကန့်ပိုင်းအတွင်း (Instant) | မိနစ်ပိုင်းကြာမြင့်သည် |
-| **Resource Consumed** | MB အနည်းငယ်သာ သုံးစွဲသည် | GB ပေါင်းများစွာ သုံးစွဲရသည် |
-| **Performance** | Native Performance နီးပါး မြန်ဆန်သည် | Hypervisor ကြောင့် Performance အနည်းငယ် ကျဆင်းသည် |
+| **Architecture** | Host OS ရဲ့ Kernel ကို မျှသုံးတယ် (Lightweight) | VM တိုင်းမှာ Guest OS သီးသန့် တစ်ခုစီ ပါတယ် (Heavyweight) |
+| **Boot Time** | စက္ကန့်ပိုင်းပဲ ကြာတယ် (Instant) | မိနစ်ပိုင်းလောက် ကြာတယ် |
+| **Resource Consumed** | MB အနည်းငယ်ပဲ သုံးတယ် | GB ပေါင်းများစွာ သုံးရတယ် |
+| **Performance** | Native Performance နီးပါး မြန်တယ် | Hypervisor ခံနေရလို့ Performance နည်းနည်း ကျတယ် |
 
 ---
 
 ## Docker ရဲ့ အဓိက အားသာချက် ၃ ခု
 
-1. **Consistency (ညီညွတ်မှု):** Developer ၏ စက်တွင် run သော Container သည် Staging နှင့် Production Server ပေါ်တွင် ၁၀၀% တူညီစွာ အလုပ်လုပ်သည်။
-2. **Isolation (သီးခြား ကင်းလွတ်မှု):** Container တစ်ခုအတွင်း ဖြစ်ပေါ်သော Error သည် အခြား Container များ သို့မဟုတ် Host OS ကို ထိခိုက်မှု မရှိပါ။
-3. **Efficiency (ထိရောက်မှု):** Resource သုံးစွဲမှု အလွန် နည်းပါးသဖြင့် Server တစ်ခုတည်းတွင် Containers များစွာ ပြိုင်တူ Run နိုင်သည်။
+1. **Consistency (တစ်သမတ်တည်း ရှိမှု):** ခင်ဗျားစက်ထဲမှာ run တဲ့ Container ဟာ Staging နဲ့ Production Server ပေါ်မှာလည်း ၁၀၀% တူညီစွာ အလုပ်လုပ်ပါတယ်။
+2. **Isolation (သီးခြား ခွဲထုတ်နိုင်မှု):** Container တစ်ခုထဲမှာ Error တက်သွားရင်တောင် တခြား Container တွေ ဒါမှမဟုတ် Host OS ကို လုံးဝ မထိခိုက်ပါဘူး။
+3. **Efficiency (ထိရောက်မှု):** Resource သုံးစွဲမှု အရမ်းနည်းတာကြောင့် Server တစ်လုံးတည်းပေါ်မှာ Containers တွေ အများကြီး တစ်ပြိုင်နက် Run နိုင်ပါတယ်။
 ---
 
 ## 🧠 အသိပညာ စစ်ဆေးမှု (Quiz)
@@ -61,27 +61,27 @@ graph TD
   questions={[
     {
       id: "q1",
-      question: "Docker Container နှင့် Virtual Machine (VM) တို့၏ အဓိက ကွာခြားချက်မှာ အဘယ်နည်း?",
+      question: "Docker Container နဲ့ Virtual Machine (VM) တို့ရဲ့ အဓိက ကွာခြားချက်က ဘာလဲ?",
       options: [
-        "Container သည် Host OS ၏ Kernel ကို မျှဝေသုံးစွဲသဖြင့် အလွန်ပေါ့ပါးပြီး စက္ကန့်ပိုင်းအတွင်း ချက်ချင်း စတင်နိုင်သည်",
-        "Virtual Machine သည် Container ထက် ပိုမိုပေါ့ပါးသည်",
-        "Container တိုင်းတွင် သီးသန့် Guest OS အပြည့်အစုံ ပါဝင်သည်",
-        "Container သည် Windows တွင်သာ အလုပ်လုပ်ပြီး VM သည် Linux တွင်သာ အလုပ်လုပ်သည်"
+        "Container က Host OS ရဲ့ Kernel ကို မျှသုံးတာကြောင့် အရမ်းပေါ့ပါးပြီး စက္ကန့်ပိုင်းအတွင်း ချက်ချင်း စတင်နိုင်တယ်",
+        "Virtual Machine က Container ထက် ပိုပေါ့ပါးတယ်",
+        "Container တိုင်းမှာ သီးသန့် Guest OS အပြည့်အစုံ ပါဝင်တယ်",
+        "Container က Windows မှာပဲ အလုပ်လုပ်ပြီး VM က Linux မှာပဲ အလုပ်လုပ်တယ်"
       ],
       correctIndex: 0,
-      explanation: "Container သည် သီးသန့် Guest OS မပါဘဲ Host OS Kernel ကို မျှဝေသုံးစွဲသောကြောင့် MB အနည်းငယ်သာ သုံးစွဲပြီး Instant boot ဖြစ်ပါသည်။"
+      explanation: "Container ဟာ သီးသန့် Guest OS မပါဘဲ Host OS Kernel ကို မျှသုံးတာကြောင့် MB အနည်းငယ်ပဲ သုံးပြီး စက္ကန့်ပိုင်းအတွင်း Instant boot ဖြစ်ပါတယ်။"
     },
     {
       id: "q2",
-      question: "Docker သည် 'Works on my machine' ပြဿနာကို မည်သို့ ဖြေရှင်းပေးသနည်း?",
+      question: "Docker က 'Works on my machine' ပြဿနာကို ဘယ်လို ဖြေရှင်းပေးသလဲ?",
       options: [
-        "Developer ၏ Laptop ကို Cloud ပေါ်သို့ တင်ပေးခြင်းဖြင့်",
-        "Code သာမက ၎င်း အလုပ်လုပ်ရန် လိုအပ်သော Runtime, Libraries, Dependencies အားလုံးကို Container အဖြစ် တစ်ပြေးညီ ထုပ်ပိုးပေးခြင်းဖြင့်",
-        "Operating System အားလုံးကို အလိုအလျောက် Update လုပ်ပေးခြင်းဖြင့်",
-        "Node.js version များကို အလိုအလျောက် ရွေးချယ်ပေးခြင်းဖြင့်"
+        "Developer ရဲ့ Laptop ကို Cloud ပေါ် တင်ပေးလိုက်ခြင်းအားဖြင့်",
+        "Code အပြင် သူအလုပ်လုပ်ဖို့ လိုအပ်တဲ့ Runtime, Libraries, Dependencies အားလုံးကို Container အဖြစ် တစ်ပုံစံတည်း ထုပ်ပိုးပေးခြင်းအားဖြင့်",
+        "Operating System အားလုံးကို အလိုအလျောက် Update လုပ်ပေးခြင်းအားဖြင့်",
+        "Node.js version တွေကို အလိုအလျောက် ရွေးချယ်ပေးခြင်းအားဖြင့်"
       ],
       correctIndex: 1,
-      explanation: "Containerization နည်းပညာသည် Environment တစ်ခုလုံးကို Package ပြုလုပ်ထားသဖြင့် Developer စက်တွင် run သောပုံစံနှင့် Production Server ပေါ်တွင် run သောပုံစံ ၁၀၀% တူညီစေပါသည်။"
+      explanation: "Containerization နည်းပညာဟာ Environment တစ်ခုလုံးကို Package လုပ်ထားတာကြောင့် Developer စက်ထဲမှာ run တဲ့ပုံစံနဲ့ Production Server ပေါ်မှာ run တဲ့ပုံစံ ၁၀၀% တူညီစေပါတယ်။"
     }
   ]}
 />

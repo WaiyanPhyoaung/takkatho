@@ -75,14 +75,14 @@ export const CHEATSHEET_DATA: CheatSection[] = [
       },
       {
         command: "git restore --staged <file>",
-        descBurmese: "git add လုပ်ထားသော ဖိုင်ကို unstaged အဖြစ် ပြန်ပြောင်းမည်",
+        descBurmese: "git add လုပ်ထားသော File ကို unstaged အဖြစ် ပြန်ပြောင်းမည်",
         lang: "shell",
         tag: "Undo",
       },
       {
         command: "git restore <file>",
         descBurmese:
-          "ဖိုင်တစ်ခု၏ သိမ်းမထားသော ပြင်ဆင်ချက်များကို နောက်ဆုံး commit အတိုင်း ပြန်လည်ရုပ်သိမ်းမည်",
+          "File တစ်ခု၏ သိမ်းမထားသော ပြင်ဆင်ချက်များကို နောက်ဆုံး commit အတိုင်း ပြန်လည်ရုပ်သိမ်းမည်",
         lang: "shell",
         tag: "Undo",
       },
@@ -136,7 +136,7 @@ export const CHEATSHEET_DATA: CheatSection[] = [
       {
         command: "git pull --rebase origin main",
         descBurmese:
-          "Remote အပြောင်းအလဲများကို merge commit မထည့်ဘဲ မိမိ commit များအောက်တွင် ထပ်ဆင့်ယူမည်",
+          "Remote အပြောင်းအလဲများကို merge commit မထည့်ဘဲ ကိုယ့် commit များအောက်တွင် ထပ်ဆင့်ယူမည်",
         lang: "shell",
         tag: "Remote",
       },
@@ -150,7 +150,7 @@ export const CHEATSHEET_DATA: CheatSection[] = [
       {
         command: "git blame <file>",
         descBurmese:
-          "ဖိုင်၏ စာကြောင်းတိုင်းကို နောက်ဆုံး ပြင်ဆင်သူနှင့် commit ကို လိုက်ရှာမည်",
+          "File ၏ စာကြောင်းတိုင်းကို နောက်ဆုံး ပြင်ဆင်သူနှင့် commit ကို လိုက်ရှာမည်",
         lang: "shell",
         tag: "Review",
       },
@@ -251,7 +251,7 @@ export const CHEATSHEET_DATA: CheatSection[] = [
       },
       {
         command: "docker cp <container_id>:/app/log.txt ./log.txt",
-        descBurmese: "Container အတွင်းမှ ဖိုင်ကို Host machine ပေါ်သို့ ကူးယူမည်",
+        descBurmese: "Container အတွင်းမှ File ကို Host machine ပေါ်သို့ ကူးယူမည်",
         lang: "shell",
         tag: "Debug",
       },
@@ -280,21 +280,21 @@ export const CHEATSHEET_DATA: CheatSection[] = [
       {
         command: "ls -lah",
         descBurmese:
-          "ဖိုင်အရွယ်အစား (MB/GB)၊ hidden files နှင့် permissions အားလုံးကို စာရင်းကြည့်မည်",
+          "File အရွယ်အစား (MB/GB)၊ hidden files နှင့် permissions အားလုံးကို စာရင်းကြည့်မည်",
         lang: "shell",
         tag: "CLI",
       },
       {
         command: "grep -rin 'search_text' ./src",
         descBurmese:
-          "Folder အတွင်းရှိ ဖိုင်အားလုံးထဲမှ စာလုံးကို စာကြောင်းနံပါတ်ဖြင့် လိုက်ရှာမည် (စာလုံးအကြီးအသေး ခွဲမည်မဟုတ်)",
+          "Folder အတွင်းရှိ File အားလုံးထဲမှ စာလုံးကို စာကြောင်းနံပါတ်ဖြင့် လိုက်ရှာမည် (စာလုံးအကြီးအသေး ခွဲမည်မဟုတ်)",
         lang: "shell",
         tag: "Search",
       },
       {
         command: "find . -name '*.log' -type f",
         descBurmese:
-          "လက်ရှိ folder နှင့် အောက်ခံ folder အားလုံးမှ .log ဖိုင်များကို လိုက်ရှာမည်",
+          "လက်ရှိ folder နှင့် အောက်ခံ folder အားလုံးမှ .log File များကို လိုက်ရှာမည်",
         lang: "shell",
         tag: "Search",
       },
@@ -356,7 +356,7 @@ export const CHEATSHEET_DATA: CheatSection[] = [
       {
         command: "ps aux | grep node",
         descBurmese:
-          "Run နေသော Node.js process များနှင့် ၎င်းတို့၏ PID ကို လိုက်ရှာမည်",
+          "Run နေသော Node.js process များနှင့် သူတို့၏ PID ကို လိုက်ရှာမည်",
         lang: "shell",
         tag: "Process",
       },
@@ -389,20 +389,20 @@ export const CHEATSHEET_DATA: CheatSection[] = [
       },
       {
         command: "scp ./backup.zip user@1.2.3.4:/home/user/",
-        descBurmese: "Local ဖိုင်ကို Remote Server ပေါ်သို့ လုံခြုံစွာ ကူးတင်မည်",
+        descBurmese: "Local File ကို Remote Server ပေါ်သို့ လုံခြုံစွာ ကူးတင်မည်",
         lang: "shell",
         tag: "Transfer",
       },
       {
         command: "rsync -avz --progress ./dist/ user@1.2.3.4:/var/www/html/",
         descBurmese:
-          "ပြောင်းလဲသော ဖိုင်များကိုသာ ရွေးချယ်ကူးယူ၍ Server ပေါ်သို့ မြန်ဆန်စွာ deploy လုပ်မည်",
+          "ပြောင်းလဲသော File များကိုသာ ရွေးချယ်ကူးယူ၍ Server ပေါ်သို့ မြန်ဆန်စွာ deploy လုပ်မည်",
         lang: "shell",
         tag: "Transfer",
       },
       {
         command: "tar -czvf backup.tar.gz ./my-folder",
-        descBurmese: "Folder တစ်ခုလုံးကို ချုံ့၍ backup ဖိုင် တစ်ဖိုင်တည်း ပြုလုပ်မည်",
+        descBurmese: "Folder တစ်ခုလုံးကို ချုံ့၍ backup File တစ်ခုတည်း ပြုလုပ်မည်",
         lang: "shell",
         tag: "Archive",
       },
@@ -418,7 +418,7 @@ export const CHEATSHEET_DATA: CheatSection[] = [
   {
     id: "sql",
     title: "SQL & Database Queries",
-    titleBurmese: "SQL ဒေတာဘေ့စ် မေးခွန်းထုတ်မှုများ",
+    titleBurmese: "SQL Database Query များ",
     sigil: "sql",
     items: [
       {

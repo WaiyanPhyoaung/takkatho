@@ -8,10 +8,10 @@ import ContentImage from '@/components/Content-image.astro';
 import selectImage from '@/assets/html/select.png'
 
 <Aside title="ရည်ရွယ်ချက်">
-ဒီအခန်းမှာတော့ Dropdown Menu (`<select>`), Textarea, Button တွေကို ဘယ်လို အသုံးပြုရမလဲဆိုတာရယ်၊ Form တွေမှာ Validation Attribute တွေကို ဘယ်လို ထည့်ရမလဲဆိုတာကို လေ့လာကြပါမယ် ခင်ဗျာ။
+ဒီအခန်းမှာတော့ Dropdown Menu (`<select>`), Textarea, Button တွေကို ဘယ်လို အသုံးပြုရမလဲဆိုတာရယ်၊ Form တွေမှာ Validation Attribute တွေကို ဘယ်လို ထည့်ရမလဲဆိုတာ လေ့လာကြပါမယ်။
 </Aside>
 
-Dropdown menu တွေ ဖန်တီးဖို့အတွက် `<select>` ကို သုံးပြီး၊ အထဲက ရွေးချယ်စရာလေးတွေအတွက် `<option>` ကို သုံးပါတယ် ခင်ဗျာ။
+Dropdown menu တွေ ဖန်တီးဖို့အတွက် `<select>` ကို သုံးပြီး အထဲက ရွေးချယ်စရာလေးတွေအတွက် `<option>` ကို သုံးပါတယ်။
 
 ```html
 <label for="country">Country:</label>
@@ -33,13 +33,13 @@ Dropdown menu တွေ ဖန်တီးဖို့အတွက် `<select>`
 <ContentImage src={selectImage} alt="select, input and textarea" height={400}/>
 
 ## Buttons
-Form တွေမှာ Data တွေကို Submit လုပ်ဖို့ (ပို့ဖို့) ဒါမှမဟုတ် Reset လုပ်ဖို့ (အစက ပြန်ဖျက်ဖို့) Button တွေ လိုအပ်ပါတယ်-
+Form တွေမှာ Data တွေကို Submit လုပ်ဖို့ (ပို့ဖို့) ဒါမှမဟုတ် Reset လုပ်ဖို့ (အစက ပြန်ဖျက်ဖို့) Button တွေ လိုအပ်ပါတယ် -
 
-- `submit`: Form data တွေကို Server ဆီ ပို့ပေးတယ်။
+- `submit` - Form data တွေကို Server ဆီ ပို့ပေးတယ်။
 
-- `reset`: Input field တွေထဲက ဖြည့်ထားတဲ့ Data အားလုံးကို ရှင်းပေးတယ်။
+- `reset` - Input field တွေထဲ ဖြည့်ထားတဲ့ Data အားလုံးကို ရှင်းပေးတယ်။
 
-- `button`: JavaScript နဲ့ ချိတ်ဆက်ပြီး သီးသန့် အလုပ်လုပ်ဖို့် ခလုတ်။
+- `button` - JavaScript နဲ့ ချိတ်ဆက်ပြီး သီးသန့် အလုပ်လုပ်ဖို့ ခလုတ်။
 
 ```html
 <input type="submit" value="Send">
@@ -47,7 +47,7 @@ Form တွေမှာ Data တွေကို Submit လုပ်ဖို့ 
 ```
 
 <Aside type="tip" title="အနှစ်ချုပ်">
-- Form တွေက User data တွေကို စုဆောင်းပြီး Server ဆီကို ပို့ပေးပါတယ်။
+- Form တွေက User data တွေကို စုဆောင်းပြီး Server ဆီ ပို့ပေးပါတယ်။
 
 - `<form>` tag က `action` နဲ့ `method` attribute တွေနဲ့အတူ အဓိက Container အဖြစ် အလုပ်လုပ်ပါတယ်။
 
@@ -59,5 +59,5 @@ Form တွေမှာ Data တွေကို Submit လုပ်ဖို့ 
 
 - Button တွေ (`submit`, `reset`) က Form submit လုပ်တာနဲ့ Input value ရှင်းတာတွေအတွက် ဖြစ်ပါတယ်။
 
-- ရှင်းလင်းလွယ်ကူမှုနဲ့ အသုံးပြုရ လွယ်အောင် Form field တွေကို Label အမြဲတပ်ပြီး Validation စစ်သင့်ပါတယ် ခင်ဗျာ။
+- ရှင်းလင်းလွယ်ကူမှုနဲ့ အသုံးပြုရ လွယ်အောင် Form field တွေကို Label အမြဲတပ်ပြီး Validation စစ်သင့်ပါတယ်။
 </Aside>

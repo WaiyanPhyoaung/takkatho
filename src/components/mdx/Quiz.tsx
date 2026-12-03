@@ -57,7 +57,7 @@ export const Quiz: React.FC<QuizProps> = ({ title = "သင်ခန်းစာ
         </div>
         <div>
           <h2 className="text-xl font-bold text-gray-900 dark:text-white">{title}</h2>
-          <p className="text-xs text-gray-600 dark:text-stone-400">မေးခွန်းများကို ဖြေဆိုပြီး မိမိ၏ နားလည်မှုကို စစ်ဆေးပါ</p>
+          <p className="text-xs text-gray-600 dark:text-stone-400">မေးခွန်းတွေကို ဖြေကြည့်ပြီး ခင်ဗျား ဘယ်လောက် နားလည်သွားပြီလဲ စစ်ဆေးကြည့်ပါ</p>
         </div>
       </div>
 

@@ -15,7 +15,7 @@ function greet(name: string, age: number, options?: { verbose: boolean }): void 
 type GreetParams = Parameters<typeof greet>; 
 // ရလာမယ့် Type: [name: string, age: number, options?: { verbose: boolean }] (ဒါကို Tuple လို့ ခေါ်ပါတယ်)
 
-// GreetParams ကို အသုံးပြုပြီး Function အသစ်တစ်ခု ရေးမယ်
+// GreetParams ကို သုံးပြီး Function အသစ်တစ်ခု ရေးမယ်
 function callGreetWithStoredParams(args: GreetParams) {
   greet(...args); // Tuple အနေနဲ့ လက်ခံထားတဲ့ args တွေကို၊ သီးခြား Arguments တွေအဖြစ် ခွဲပို့ဖို့ Spread Operator (...) ကို သုံးတယ်
 }
@@ -67,38 +67,38 @@ displayUser();
 `;
 
 <Aside title="💡 ရည်ရွယ်ချက်" type="tip">
-  Functions တွေနဲ့ Promises တွေဆီကနေ ကိုယ်လိုချင်တဲ့ Type အချက်အလက်တွေကို အလိုအလျောက် ထုတ်ယူ (Extract) ပေးနိုင်တဲ့ အဆင့်မြင့် Utility Types တွေကို အသုံးပြုတတ်လာစေဖို့ ဖြစ်ပါတယ်။
+  Functions တွေနဲ့ Promises တွေဆီကနေ ကိုယ်လိုချင်တဲ့ Type အချက်အလက်တွေကို အလိုအလျောက် ထုတ်ယူ (Extract) ပေးနိုင်တဲ့ အဆင့်မြင့် Utility Types တွေကို သုံးတတ်လာစေဖို့ ဖြစ်ပါတယ်။
 </Aside>
 
 ## `Parameters<T>`: Function ရဲ့ Parameter Types တွေကို ရယူခြင်း
 
 - **ဘာလုပ်ပေးသလဲ**: `Parameters<Type>` ဟာ Function တစ်ခုကနေ လက်ခံမယ့် Parameters တွေရဲ့ Types တွေကို အစဉ်လိုက် စုစည်းထားတဲ့ Tuple Type (Array ပုံစံ Type) တစ်ခုအနေနဲ့ ဖန်တီးပေးပါတယ်။
 - **ဘယ်လို သုံးမလဲ**: `Parameters<typeof myFunction>` 
-  - (မှတ်ချက်: `typeof` ကို Variable ဒါမှမဟုတ် Function ရဲ့ Type ကို ရယူဖို့အတွက် TypeScript မှာ အသုံးပြုတာ ဖြစ်ပါတယ်)
+  - (မှတ်ချက်: `typeof` ကို Variable ဒါမှမဟုတ် Function ရဲ့ Type ကို ယူဖို့ TypeScript မှာ သုံးတာပါ)
 
 <Code lang="typescript" code={parameters} title="index.ts" />
 
-- **ဘယ်အခါသုံးမလဲ**: Functions တွေကို Parameter အနေနဲ့ လက်ခံပြီး ထပ်ဆင့်ခေါ်ပေးတဲ့ Higher-Order Functions တွေ၊ Decorators တွေ တည်ဆောက်တဲ့ နေရာမျိုးမှာ အရမ်း အသုံးဝင်ပါတယ်။ ဒါမှမဟုတ် တခြား ရှိပြီးသား Function တစ်ခုရဲ့ Parameter ပုံစံ (Signature) အတိုင်း နောက်ထပ် Function အသစ်တစ်ခု လိုက်ရေးချင်တဲ့အခါ၊ ဒါမှမဟုတ် Parameters တွေကို Type စည်းကမ်းချက်ပါတဲ့ Tuple (Array) တစ်ခု အဖြစ် ခေတ္တ သိမ်းဆည်းထားချင်တဲ့ အခါမျိုးမှာ သုံးနိုင်ပါတယ်။
+- **ဘယ်အခါသုံးမလဲ**: Functions တွေကို Parameter အနေနဲ့ လက်ခံပြီး ထပ်ဆင့်ခေါ်ပေးတဲ့ Higher-Order Functions တွေ၊ Decorators တွေ တည်ဆောက်တဲ့ နေရာမျိုးမှာ အရမ်း အသုံးဝင်ပါတယ်။ ဒါမှမဟုတ် တခြား ရှိပြီးသား Function တစ်ခုရဲ့ Parameter ပုံစံ (Signature) အတိုင်း နောက်ထပ် Function အသစ်တစ်ခု လိုက်ရေးချင်တဲ့အခါ၊ ဒါမှမဟုတ် Parameters တွေကို Type စည်းကမ်းချက်ပါတဲ့ Tuple (Array) တစ်ခု အဖြစ် ခေတ္တ သိမ်းထားချင်တဲ့ အခါမျိုးမှာ သုံးနိုင်ပါတယ်။
 
 ## `ReturnType<T>`: Function ကနေ ပြန်လာမယ့် (Return) Type ကို ရယူခြင်း
 
-- **ဘာလုပ်ပေးသလဲ**: `ReturnType<Type>` ဟာ Function Type တစ်ခုကနေ ပြန်လည် ထုတ်ပေးမယ့် (Return လုပ်မယ့်) Result ရဲ့ Type ကို အလိုအလျောက် ရယူပြီး Type အသစ်တစ်ခု အဖြစ် ဖန်တီးပေးပါတယ်။
+- **ဘာလုပ်ပေးသလဲ**: `ReturnType<Type>` ဟာ Function Type တစ်ခုကနေ ပြန်ထုတ်ပေးမယ့် (Return လုပ်မယ့်) Result ရဲ့ Type ကို အလိုအလျောက် ယူပြီး Type အသစ်တစ်ခု အဖြစ် ဖန်တီးပေးပါတယ်။
 - **ဘယ်လို သုံးမလဲ**: `ReturnType<typeof myFunction>`
 
 <Code lang="typescript" code={returnType} title="index.ts" />
 
-- **ဘယ်အခါသုံးမလဲ**: Function တစ်ခုရဲ့ Result ကို လက်ခံ သိမ်းဆည်းမယ့် Variable တစ်ခုကို Type အတိအကျ သတ်မှတ်ပေးချင်တဲ့အခါ အသုံးဝင်ပါတယ်။ ဒါမှမဟုတ် Function တစ်ခုရဲ့ Return Type ဟာ အလွန် ရှုပ်ထွေးနေလို့ ကိုယ်တိုင် လိုက်ရေးဖို့ (Manually type) ခက်ခဲနေတဲ့ အခါမျိုးတွေ၊ Generic Functions တွေနဲ့ တွဲဖက် အလုပ်လုပ်တဲ့ အခါမျိုးတွေမှာ အထူး အထောက်အကူ ပြုပါတယ်။
+- **ဘယ်အခါသုံးမလဲ**: Function တစ်ခုရဲ့ Result ကို လက်ခံ သိမ်းဆည်းမယ့် Variable တစ်ခုကို Type အတိအကျ သတ်မှတ်ပေးချင်တဲ့အခါ အသုံးဝင်ပါတယ်။ ဒါမှမဟုတ် Function တစ်ခုရဲ့ Return Type က အရမ်း ရှုပ်ထွေးနေလို့ ကိုယ်တိုင် လိုက်ရေးဖို့ (Manually type) ခက်ခဲနေတဲ့ အခါမျိုးတွေ၊ Generic Functions တွေနဲ့ တွဲဖက် အလုပ်လုပ်တဲ့ အခါမျိုးတွေမှာ အထူး အထောက်အကူ ပြုပါတယ်။
 
 ## `Awaited<T>`: Promise ရဲ့ အထဲက (Resolved) Type ကို ရယူခြင်း
 
 - **ဘာလုပ်ပေးသလဲ**: `Awaited<Type>` ဟာ Asynchronous လုပ်ငန်းစဉ်တွေမှာ သုံးတဲ့ Promise Type တွေကို အဆင့်ဆင့် Unwraps (အဖုံးတွေ ခွာပြီး အထဲက တကယ့် Type ကို ဆွဲထုတ်) လုပ်ပေးပါတယ်။
 
   - ဥပမာ - Type က `Awaited<Promise<string>>` ဆိုရင် `string` ကိုပဲ ရပါမယ်။
-  - အကယ်၍ Type က Promise မဟုတ်ဘူး ဆိုရင်တော့၊ မူရင်း ထည့်ပေးလိုက်တဲ့ Type ကိုပဲ ပြန်ပေးပါမယ်။
-  - Nested Promises တွေ (ဆိုလိုတာက Promise ထဲမှာမှ Promise ထပ်ပါနေတာမျိုး ဥပမာ - `Promise<Promise<number>>`) ဆိုရင်လည်း အထဲဆုံးက တကယ့် Data Type ကို ရောက်တဲ့အထိ ဆွဲထုတ်ပေးနိုင်စွမ်း ရှိပါတယ်။
+  - တကယ်လို့ Type က Promise မဟုတ်ဘူး ဆိုရင်တော့ မူရင်း ထည့်ပေးလိုက်တဲ့ Type ကိုပဲ ပြန်ပေးပါမယ်။
+  - Nested Promises တွေ (ဆိုလိုတာက Promise ထဲမှာမှ Promise ထပ်ပါနေတာမျိုး ဥပမာ - `Promise<Promise<number>>`) ဆိုရင်လည်း အထဲဆုံးက တကယ့် Data Type ကို ရောက်တဲ့အထိ ဆွဲထုတ်ပေးနိုင်ပါတယ်။
 
 - **ဘယ်လို သုံးမလဲ**: `Awaited<PromiseType>` ဒါမှမဟုတ် `Awaited<ReturnType<typeof myAsyncFunction>>`
 
 <Code lang="typescript" code={awaited} title="index.ts" />
 
-- **ဘယ်အခါသုံးမလဲ**: Asynchronous Operations တွေ (ဥပမာ - Server ဆီကနေ API လှမ်းခေါ်တာတွေ) ကနေ ပြန်လာမယ့် Promise ကြီးရဲ့ အထဲက တကယ့် Data ရဲ့ Value Type အစစ်ကို သိချင်တဲ့အခါ အရမ်းကို အရေးကြီးပါတယ်။ အထူးသဖြင့် Promise Type ကိုယ်တိုင်က Generic ဖြစ်နေရင် ဒါမှမဟုတ် Promise တွေ အထပ်ထပ် ဖြစ်နေရင်၊ အထဲက လိုချင်တဲ့ Data Type ကို အလွယ်တကူ ဆွဲထုတ်ဖို့ ကူညီပေးပါတယ်။
+- **ဘယ်အခါသုံးမလဲ**: Asynchronous Operations တွေ (ဥပမာ - Server ဆီကနေ API လှမ်းခေါ်တာတွေ) ကနေ ပြန်လာမယ့် Promise ကြီးရဲ့ အထဲက တကယ့် Data ရဲ့ Value Type အစစ်ကို သိချင်တဲ့အခါ အရမ်း အရေးကြီးပါတယ်။ အထူးသဖြင့် Promise Type ကိုယ်တိုင်က Generic ဖြစ်နေရင် ဒါမှမဟုတ် Promise တွေ အထပ်ထပ် ဖြစ်နေရင် အထဲက လိုချင်တဲ့ Data Type ကို အလွယ်တကူ ဆွဲထုတ်ဖို့ ကူညီပေးပါတယ်။

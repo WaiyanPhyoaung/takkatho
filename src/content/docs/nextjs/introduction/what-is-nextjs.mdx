@@ -1,17 +1,17 @@
 ---
 title: "Next.js ဆိုတာ ဘာလဲ? (Full-Stack React Framework)"
-description: "Next.js ၏ အခြေခံ သဘောတရားများ၊ Client-side React နှင့် Full-Stack Next.js နှိုင်းယှဉ်ချက်နှင့် အဓိက အားသာချက်များ"
+description: "Next.js ရဲ့ အခြေခံ သဘောတရားတွေ၊ Client-side React နဲ့ Full-Stack Next.js နှိုင်းယှဉ်ချက်နဲ့ အဓိက အားသာချက်တွေ"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  Modern Web Development တွင် လူကြိုက်အများဆုံး Full-Stack React Framework ဖြစ်သည့် **Next.js** ၏ အခြေခံ သဘောတရားများနှင့် Vite / Plain React တို့ထက် သာလွန်သော အချက်များကို နားလည်စေရန် ဖြစ်ပါတယ်။
+  Modern Web Development မှာ လူကြိုက်အများဆုံး Full-Stack React Framework ဖြစ်တဲ့ **Next.js** ရဲ့ အခြေခံ သဘောတရားတွေနဲ့ Vite / Plain React တို့ထက် ဘာတွေ ပိုသာသလဲဆိုတာ နားလည်စေဖို့ ဖြစ်ပါတယ်။
 </Aside>
 
 ## React သက်သက် (Vite) vs. Next.js Full-Stack
 
-Plain React (Vite/CRA) သည် **Single Page Application (SPA)** ရေးဆွဲရန်အတွက် Client-side UI Library တစ်ခုသာ ဖြစ်ပါတယ်။
+Plain React (Vite/CRA) ဆိုတာက **Single Page Application (SPA)** ရေးဆွဲဖို့အတွက် Client-side UI Library တစ်ခုသာ ဖြစ်ပါတယ်။
 
 ```mermaid
 graph TD
@@ -30,17 +30,17 @@ graph TD
 
 ## Next.js ရဲ့ အဓိက အားသာချက် ၅ ခု
 
-1. **Server-Side Rendering (SSR) & Static Site Generation (SSG):** Page များကို Server ဘက်တွင် Pre-render လုပ်ပေးသဖြင့် **SEO အလွန် ကောင်းမွန်ခြင်း** နှင့် Initial Load Speed မြန်ဆန်ခြင်း။
-2. **App Router File-System Routing:** Folder Structure ကို အခြေခံ၍ Nested Routes, Layouts နှင့် Shared Templates များကို အလိုအလျောက် သတ်မှတ်ပေးခြင်း။
-3. **Full-Stack Capabilities:** Separate Backend API မလိုအပ်ဘဲ Route Handlers (`api/route.ts`) နှင့် **Server Actions** များကို တိုက်ရိုက် ရေးသားနိုင်ခြင်း။
-4. **Built-in Image & Font Optimization:** `<Image />` Component ဖြင့် ပုံများကို WebP Format သို့ အလိုအလျောက် ပြောင်းလဲခြင်းနှင့် Google Fonts များကို Zero-layout-shift ဖြစ်အောင် သိုလှောင်ပေးခြင်း။
-5. **Zero Config Production Setup:** TypeScript, TailwindCSS, ESLint နှင့် SWC Compiler တို့ကို အသင့်ပါဝင်ပြီးဖြစ်၍ Setup ပြုလုပ်ရ လွယ်ကူခြင်း။
+1. **Server-Side Rendering (SSR) & Static Site Generation (SSG):** Page တွေကို Server ဘက်မှာ ကြိုတင် Pre-render လုပ်ပေးထားတာကြောင့် **SEO အရမ်းကောင်းပြီး** Page စဖွင့်ချိန် (Initial Load Speed) လည်း မြန်ဆန်ပါတယ်။
+2. **App Router File-System Routing:** Folder Structure ကို အခြေခံပြီး Nested Routes, Layouts နဲ့ Shared Templates တွေကို အလိုအလျောက် သတ်မှတ်ပေးပါတယ်။
+3. **Full-Stack Capabilities:** Separate Backend API သီးသန့် မလိုဘဲ Route Handlers (`api/route.ts`) နဲ့ **Server Actions** တွေကို တိုက်ရိုက် ရေးသားနိုင်ပါတယ်။
+4. **Built-in Image & Font Optimization:** `<Image />` Component နဲ့ ပုံတွေကို WebP Format အဖြစ် အလိုအလျောက် ပြောင်းပေးသလို Google Fonts တွေကိုလည်း Layout မရွေ့သွားအောင် (Zero-layout-shift) Optimize လုပ်ပေးပါတယ်။
+5. **Zero Config Production Setup:** TypeScript, TailwindCSS, ESLint နဲ့ SWC Compiler တို့ အသင့်ပါပြီးသား ဖြစ်လို့ Setup လုပ်ရတာ အရမ်းလွယ်ကူပါတယ်။
 
 ---
 
 ## Next.js App စတင် ဖန်တီးနည်း (`create-next-app`)
 
-Terminal တွင် Command တစ်ကြောင်းတည်း ရိုက်နှိပ်၍ Project အသစ် စတင်နိုင်ပါတယ်:
+Terminal ထဲမှာ Command တစ်ကြောင်းတည်း ရိုက်ပြီး Project အသစ် စတင်နိုင်ပါတယ်:
 
 ```bash
 npx create-next-app@latest my-next-app \

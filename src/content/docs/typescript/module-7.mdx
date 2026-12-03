@@ -5,13 +5,13 @@ description: "TypeScript ကို အသုံးပြု၍ Todo List ၏ အ
 
 import Quiz from "@/components/mdx/Quiz";
 
-ဒီ Course မှာ သင်ယူခဲ့တဲ့ TypeScript အခြေခံတွေ (Types, Interfaces, Functions, Arrays) ကို ပေါင်းစပ်ပြီး **Todo List** တစ်ခုရဲ့ နောက်ကွယ်က အလုပ်လုပ်ပုံ (Logic) ကို ရေးကြည့်ရအောင်။
+ဒီ Course မှာ လေ့လာခဲ့တဲ့ TypeScript အခြေခံတွေ (Types, Interfaces, Functions, Arrays) ကို ပေါင်းစပ်ပြီး **Todo List** တစ်ခုရဲ့ နောက်ကွယ်က အလုပ်လုပ်ပုံ (Logic) ကို ရေးကြည့်ရအောင်။
 
 ဒီ Project မှာ အောက်ပါ လုပ်ဆောင်ချက်တွေ ပါဝင်ပါမယ်။
 1. Todo အသစ် ထည့်ခြင်း (Add Todo)
 2. Todo ပြီးစီးကြောင်း မှတ်သားခြင်း (Toggle Todo)
-3. Todo များကို ကြည့်ရှုခြင်း (View Todos)
-4. ပြီးစီးသွားသော Todo များကို ဖျက်ခြင်း (Clear Completed)
+3. Todo တွေကို ကြည့်ရှုခြင်း (View Todos)
+4. ပြီးစီးသွားတဲ့ Todo တွေကို ဖျက်ခြင်း (Clear Completed)
 
 ---
 
@@ -34,7 +34,7 @@ let nextId: number = 1; // နောက်ထပ် ဝင်လာမယ့် 
 
 ---
 
-## အဆင့် (2): လုပ်ဆောင်ချက်များ (Functions) ရေးသားခြင်း
+## အဆင့် (2): လုပ်ဆောင်ချက်တွေ (Functions) ရေးသားခြင်း
 
 ### 1. Todo အသစ် ထည့်ခြင်း
 
@@ -66,18 +66,18 @@ function toggleTodo(id: number): void {
         todo.isCompleted = !todo.isCompleted;
         
         const status = todo.isCompleted ? "ပြီးစီး" : "မပြီးသေး";
-        console.log(`🔄 ပြောင်းလဲပြီး: "${todo.task}" သည် [${status}] ဖြစ်သွားပါပြီ။`);
+        console.log(`🔄 ပြောင်းလဲပြီး: "${todo.task}" က [${status}] ဖြစ်သွားပါပြီ။`);
     } else {
-        console.log(`❌ အမှား: ID ${id} ဖြင့် Todo မတွေ့ပါ။`);
+        console.log(`❌ အမှား: ID ${id} နဲ့ Todo မတွေ့ပါ။`);
     }
 }
 ```
 
-### 3. Todo များကို ကြည့်ရှုခြင်း
+### 3. Todo တွေကို ကြည့်ရှုခြင်း
 
 ```typescript
 function viewTodos(): void {
-    console.log("\n--- သင့်ရဲ့ Todo စာရင်း ---");
+    console.log("\n--- ခင်ဗျားရဲ့ Todo စာရင်း ---");
     
     if (todos.length === 0) {
         console.log("မှတ်သားထားတာ ဘာမှ မရှိသေးပါ။");
@@ -93,13 +93,13 @@ function viewTodos(): void {
 }
 ```
 
-### 4. ပြီးစီးသွားသော Todo များကို ဖျက်ခြင်း
+### 4. ပြီးစီးသွားတဲ့ Todo တွေကို ဖျက်ခြင်း
 
 ```typescript
 function clearCompleted(): void {
     // isCompleted က false ဖြစ်နေတဲ့ (မပြီးသေးတဲ့) ဟာတွေကိုပဲ စစ်ထုတ်ပြီး ပြန်သိမ်းပါတယ်
     todos = todos.filter(todo => !todo.isCompleted);
-    console.log("🗑️ ပြီးစီးသွားသော အလုပ်များကို ဖျက်လိုက်ပါပြီ။");
+    console.log("🗑️ ပြီးစီးသွားတဲ့ အလုပ်တွေကို ဖျက်လိုက်ပါပြီ။");
 }
 ```
 
@@ -118,7 +118,7 @@ addTodo("ဈေးဝယ်ရန်");
 // 2. စာရင်းကို ကြည့်မယ်
 viewTodos();
 /*
---- သင့်ရဲ့ Todo စာရင်း ---
+--- ခင်ဗျားရဲ့ Todo စာရင်း ---
 1. [ ] TypeScript လေ့လာရန်
 2. [ ] React Project ရေးရန်
 3. [ ] ဈေးဝယ်ရန်
@@ -132,7 +132,7 @@ toggleTodo(3); // ဈေးဝယ်ရန် ပြီးသွားပြီ
 // 4. စာရင်းကို ပြန်ကြည့်မယ်
 viewTodos();
 /*
---- သင့်ရဲ့ Todo စာရင်း ---
+--- ခင်ဗျားရဲ့ Todo စာရင်း ---
 1. [X] TypeScript လေ့လာရန်
 2. [ ] React Project ရေးရန်
 3. [X] ဈေးဝယ်ရန်
@@ -145,7 +145,7 @@ clearCompleted();
 // 6. နောက်ဆုံး အခြေအနေကို ကြည့်မယ်
 viewTodos();
 /*
---- သင့်ရဲ့ Todo စာရင်း ---
+--- ခင်ဗျားရဲ့ Todo စာရင်း ---
 2. [ ] React Project ရေးရန်
 -------------------------
 */
@@ -153,7 +153,7 @@ viewTodos();
 
 ## နိဂုံးချုပ်
 
-ဂုဏ်ယူပါတယ်။ သင်ဟာ TypeScript ရဲ့ အခြေခံတွေကို နားလည်သွားရုံသာမက၊ အဲ့ဒီ အခြေခံတွေကို ပေါင်းစပ်ပြီး အသုံးဝင်တဲ့ Logic တစ်ခုကိုပါ ကိုယ်တိုင် ရေးသားနိုင်သွားပါပြီ။ 
+ဂုဏ်ယူပါတယ်။ ခင်ဗျားဟာ TypeScript ရဲ့ အခြေခံတွေကို နားလည်သွားရုံသာမက၊ အဲဒီ အခြေခံတွေကို ပေါင်းစပ်ပြီး အသုံးဝင်တဲ့ Logic တစ်ခုကိုပါ ကိုယ်တိုင် ရေးသားနိုင်သွားပါပြီ။
 
 ဒီ Logic တွေကို React လို Frontend Framework တွေနဲ့ တွဲသုံးလိုက်ရင် တကယ့် အသုံးဝင်တဲ့ Web Application တစ်ခု ဖြစ်လာပါလိမ့်မယ်။ TypeScript လောကထဲကို ဝင်ရောက်လာတဲ့အတွက် ကြိုဆိုပါတယ်။ ဆက်လက် လေ့လာသွားဖို့ တိုက်တွန်းပါတယ်။
 
@@ -162,7 +162,7 @@ viewTodos();
   title="TypeScript Fundamentals Final Quiz"
   questions={[
     {
-      question: "Interface တစ်ခုထဲတွင် မဖြစ်မနေ ထည့်စရာမလိုသော Optional Property ကို မည်သို့ ရေးသားသနည်း?",
+      question: "Interface တစ်ခုထဲမှာ မဖြစ်မနေ ထည့်စရာမလိုတဲ့ Optional Property ကို ဘယ်လို ရေးသားရမလဲ?",
       options: [
         "description!: string",
         "description?: string",
@@ -170,10 +170,10 @@ viewTodos();
         "description: string | null"
       ],
       correctIndex: 1,
-      explanation: "Property နာမည်နောက်တွင် ? (Question mark) ထည့်ပေးခြင်းဖြင့် အဲ့ဒီ Property ကို Optional (string | undefined) အဖြစ် သတ်မှတ်နိုင်ပါတယ်။"
+      explanation: "Property နာမည်နောက်မှာ ? (Question mark) ထည့်ပေးလိုက်ရင် အဲဒီ Property ကို Optional (string | undefined) အဖြစ် သတ်မှတ်နိုင်ပါတယ်။"
     },
     {
-      question: "Union Type (`type Status = 'pending' | 'done'`) ၏ အားသာချက်က ဘာလဲ?",
+      question: "Union Type (`type Status = 'pending' | 'done'`) ရဲ့ အားသာချက်က ဘာလဲ?",
       options: [
         "သတ်မှတ်ထားသော တန်ဖိုးများထဲမှ တစ်ခုသာ လက်ခံစေပြီး Typo Error များကို Compile time တွင် ကာကွယ်ပေးခြင်း",
         "Variable ကို Runtime တွင် Number အဖြစ် အလိုအလျောက် ပြောင်းပေးခြင်း",
@@ -181,7 +181,7 @@ viewTodos();
         "any type နှင့် အတူတူပင် ဖြစ်ခြင်း"
       ],
       correctIndex: 0,
-      explanation: "Literal Union Type သည် 'pending' သို့မဟုတ် 'done' မှလွဲ၍ အခြားမှားယွင်းသော စာလုံးပေါင်းများကို TypeScript က ချက်ချင်း Error ပြတားဆီးပေးပါတယ်။"
+      explanation: "Literal Union Type က 'pending' ဒါမှမဟုတ် 'done' ကလွဲပြီး တခြား မှားယွင်းတဲ့ စာလုံးပေါင်းတွေကို TypeScript က ချက်ချင်း Error ပြပြီး တားဆီးပေးပါတယ်။"
     }
   ]}
 />

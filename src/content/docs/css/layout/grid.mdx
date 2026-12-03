@@ -13,11 +13,11 @@ import gridNamed from '@/assets/css/named-grid.png'
 import gridAlignment from '@/assets/css/grid-layout.jpeg'
 
 <Aside title="2D Layout">
-Flexbox ဟာ တစ်တန်းတည်းသွားတဲ့ 1D Layout တွေအတွက် ကောင်းမွန်ပေမဲ့၊ Grid ကတော့ **အတန်း (Rows) ရော၊ ဒေါင်လိုက် (Columns) ရော** ပါဝင်တဲ့ ရှုပ်ထွေးတဲ့ Layout တွေ ဖန်တီးဖို့အတွက် အကောင်းဆုံး ဖြစ်ပါတယ်။ ဒါကြောင့် Website တစ်ခုလုံးရဲ့ Main Layout ကြီးကို ချတော့မယ်ဆိုရင် Grid ကို သုံးတာက ပိုပြီး သင့်တော်ပါတယ် ခင်ဗျာ။
+Flexbox က တစ်တန်းတည်းသွားတဲ့ 1D Layout တွေအတွက် ကောင်းပေမဲ့ Grid ကတော့ **အတန်း (Rows) ရော၊ ဒေါင်လိုက် (Columns) ရော** ပါဝင်တဲ့ ရှုပ်ထွေးတဲ့ Layout တွေ ဖန်တီးဖို့ အကောင်းဆုံး ဖြစ်ပါတယ်။ ဒါကြောင့် Website တစ်ခုလုံးရဲ့ Main Layout ကြီးကို ချတော့မယ်ဆိုရင် Grid ကို သုံးတာက ပိုသင့်တော်ပါတယ်။
 </Aside>
 
 ## Grid စသုံးမယ်
-Grid ကို စတင်အသုံးပြုဖို့အတွက် အဓိက Parent Element (Container) မှာ `display: grid;` ဆိုပြီး ကြေညာပေးရပါတယ်။
+Grid ကို စသုံးဖို့ အဓိက Parent Element (Container) မှာ `display: grid;` ဆိုပြီး ကြေညာပေးရပါတယ်။
 
 ```css
 .container {
@@ -43,8 +43,8 @@ Grid တစ်ခုကို တည်ဆောက်တဲ့အခါ ဒေ�
 
 <ContentImage src={gridLayout} alt="CSS Grid Layout Example"  />
 
-### 2. Fraction Unit (fr)
-Layout အကျယ်ကို Pixel တွေနဲ့ အသေ မသတ်မှတ်ချင်ဘူးဆိုရင်တော့ Grid ရဲ့ သီးသန့် Unit ဖြစ်တဲ့ `fr` (Fraction) ကို အသုံးပြုနိုင်ပါတယ်။ `fr` ဆိုတာကတော့ "ကျန်ရှိနေတဲ့ နေရာလွတ်ကို အချိုးကျ ခွဲဝေယူမယ်" လို့ အဓိပ္ပာယ်ရပါတယ်။
+### 2. Fraction Unit (`fr`)
+Layout အကျယ်ကို Pixel တွေနဲ့ အသေ မသတ်မှတ်ချင်ဘူးဆိုရင် Grid ရဲ့ သီးသန့် Unit ဖြစ်တဲ့ `fr` (Fraction) ကို သုံးနိုင်ပါတယ်။ `fr` ဆိုတာကတော့ `"ကျန်ရှိနေတဲ့ နေရာလွတ်ကို အချိုးကျ ခွဲဝေယူမယ်"` လို့ အဓိပ္ပာယ်ရပါတယ်။
 
 ```css
 .container {
@@ -55,7 +55,7 @@ Layout အကျယ်ကို Pixel တွေနဲ့ အသေ မသတ်�
 ```
 
 ### 3. Repeat Function
-တူညီတဲ့ အရွယ်အစားတွေ ရှိတဲ့ ကော်လံတွေကို ထပ်ခါထပ်ခါ အများကြီး ရေးနေရတဲ့ ဒုက္ခက သက်သာအောင် `repeat()` Function ကို အသုံးပြုနိုင်ပါတယ်။
+တူညီတဲ့ အရွယ်အစားတွေ ရှိတဲ့ ကော်လံတွေကို ထပ်ခါထပ်ခါ အများကြီး ရေးနေရတဲ့ ဒုက္ခက သက်သာအောင် `repeat()` Function ကို သုံးနိုင်ပါတယ်။
 
 ```css
 .container {
@@ -79,7 +79,7 @@ Column တွေ Row တွေ ကြားမှာ Margin တွေ တွက�
 <ContentImage src={gridGap} alt="grid gap"  />
 
 ### 5. Grid Template Areas (ဧရိယာ သတ်မှတ်ခြင်း)
-Grid Layout ထဲက ဧရိယာတွေကို မိမိစိတ်ကြိုက် နာမည်လေးတွေ ပေးပြီး စီမံချင်တဲ့အခါမှာ ဒါက အရမ်းကို အသုံးဝင်ပါတယ်။
+Grid Layout ထဲက ဧရိယာတွေကို ကိုယ့်စိတ်ကြိုက် နာမည်လေးတွေ ပေးပြီး စီမံချင်တဲ့အခါ ဒါက အရမ်း အသုံးဝင်ပါတယ်။
 
 ```css
 .container {
@@ -118,7 +118,7 @@ Grid ထဲက Item တစ်ခုကို ဘယ် Line နံပါတ်�
 <ContentImage src={gridArea} alt="grid area"  />
 
 ### 2. Span (ထပ်ပေါင်းခြင်း)
-Line နံပါတ်တွေကို သေချာ မမှတ်မိဘူးဆိုရင်လည်း၊ လွယ်လွယ်ကူကူ ဘယ်နှကွက် နေရာယူမလဲ ဆိုတာကို `span` ကို သုံးပြီး သတ်မှတ်ပေးလို့ ရပါသေးတယ်။
+Line နံပါတ်တွေကို သေချာ မမှတ်မိဘူးဆိုရင်လည်း လွယ်လွယ်ကူကူ ဘယ်နှကွက် နေရာယူမလဲ ဆိုတာကို `span` သုံးပြီး သတ်မှတ်ပေးလို့ ရပါသေးတယ်။
 
 ```css
 .item {
@@ -127,10 +127,10 @@ Line နံပါတ်တွေကို သေချာ မမှတ်မိ�
 ```
 
 ### 3. Grid Area (နာမည်ဖြင့် နေရာချခြင်း)
-ရှေ့မှာ Container ကြီးအတွက် `grid-template-areas` ကို သုံးပြီး ဧရိယာ နာမည်တွေ သတ်မှတ်ခဲ့တာ မှတ်မိတယ်မလား။ အခု အဲဒီ သတ်မှတ်ခဲ့တဲ့ နာမည်တွေကို Item လေးတွေမှာ ပြန်ချိတ်ဆက်ပြီး ခေါ်သုံးတာ ဖြစ်ပါတယ်။
+ရှေ့မှာ Container ကြီးအတွက် `grid-template-areas` ကို သုံးပြီး ဧရိယာ နာမည်တွေ သတ်မှတ်ခဲ့တာ မှတ်မိမှာပါ။ အခု အဲဒီ သတ်မှတ်ခဲ့တဲ့ နာမည်တွေကို Item လေးတွေမှာ ပြန်ချိတ်ဆက်ပြီး ခေါ်သုံးတာ ဖြစ်ပါတယ်။
 
-ဥပမာအနေနဲ့ ပြောရရင် - Container မှာ `"header header header"` ဆိုပြီး နေရာပေးခဲ့တယ်ဆိုပါစို့။ အဲဒါဆိုရင် Header Element လေးမှာ `grid-area: header;` လို့ ပေးလိုက်တာနဲ့ သူက အဲဒီနေရာကို အလိုလို ရောက်သွားမှာ ဖြစ်ပါတယ်။ Line နံပါတ်တွေ ခေါင်းရှုပ်ခံပြီး လိုက်မှတ်နေစရာ မလိုတော့ဘူးပေါ့။
-> header class ရှိတဲ့ html element က header လို့ သတ်မှတ်ထားတဲ့ နေရာအကုန် (ဒီမှာဆိုရင် Container ရဲ့ အပေါ်ဆုံး အတန်း)ကို နေရာယူပါမယ်။
+ဥပမာပြောရရင် Container မှာ `"header header header"` ဆိုပြီး နေရာပေးခဲ့တယ်ဆိုပါစို့။ အဲဒါဆိုရင် Header Element လေးမှာ `grid-area: header;` လို့ ပေးလိုက်တာနဲ့ သူက အဲဒီနေရာကို အလိုလို ရောက်သွားမှာ ဖြစ်ပါတယ်။ Line နံပါတ်တွေ ခေါင်းရှုပ်ခံပြီး လိုက်မှတ်နေစရာ မလိုတော့ဘူးပေါ့။
+> `.header` Class ရှိတဲ့ HTML Element က `header` လို့ သတ်မှတ်ထားတဲ့ နေရာအကုန် (ဒီမှာဆိုရင် Container ရဲ့ အပေါ်ဆုံး အတန်း) ကို နေရာယူပါမယ်။
 
 ```css
 .header {
@@ -150,12 +150,12 @@ Line နံပါတ်တွေကို သေချာ မမှတ်မိ�
 
 ## Alignment (ညှိခြင်း)
 
-Flexbox မှာ Item တွေကို Alignment ညှိလို့ရသလိုမျိုးပဲ၊ Grid မှာလည်း မိမိစိတ်ကြိုက် နေရာညှိလို့ ရပါတယ်။
+Flexbox မှာ Item တွေကို Alignment ညှိလို့ရသလိုမျိုးပဲ Grid မှာလည်း ကိုယ့်စိတ်ကြိုက် နေရာညှိလို့ ရပါတယ်။
 
 *   `justify-content`: Grid တစ်ခုလုံးကို Container အတွင်း ဘယ်ညာ ညှိခြင်း
 *   `align-content`: Grid တစ်ခုလုံးကို Container အတွင်း အပေါ်အောက် ညှိခြင်း
-*   `justify-items`: Cell အတွင်းက Content ကို ဘယ်ညာ ညှိခြင်း (start, end, center, stretch)
-*   `align-items`: Cell အတွင်းက Content ကို အပေါ်အောက် ညှိခြင်း (start, end, center, stretch)
+*   `justify-items`: Cell အတွင်းက Content ကို ဘယ်ညာ ညှိခြင်း (`start`, `end`, `center`, `stretch`)
+*   `align-items`: Cell အတွင်းက Content ကို အပေါ်အောက် ညှိခြင်း (`start`, `end`, `center`, `stretch`)
 
 <ContentImage src={gridAlignment} alt="grid alignment"  />
 
@@ -163,12 +163,12 @@ Flexbox မှာ Item တွေကို Alignment ညှိလို့ရသ�
 <Aside type="tip">
 **Flexbox vs Grid:**
 *   **Flexbox:** ရိုးရှင်းတဲ့ 1D အတန်းလိုက် Layout တွေ (ဥပမာ - Navbar, Button Group) တည်ဆောက်တဲ့အခါနဲ့ Content အပေါ်မူတည်ပြီး အကြီးအသေးကို ပြောင်းလွယ်ပြင်လွယ် ဖြစ်စေချင်တဲ့အခါ သုံးပါ။
-*   **Grid:** ရှုပ်ထွေးတဲ့ 2D Layout ကြီးတွေ (ဥပမာ - Photo Gallery, Dashboard, တစ်မျက်နှာလုံးစာ Page Layout) နဲ့ အကျယ်အဝန်းကို အတိအကျ Layout ချချင်တဲ့အခါမျိုးမှာ သုံးပါတယ် ခင်ဗျာ။
+*   **Grid:** ရှုပ်ထွေးတဲ့ 2D Layout ကြီးတွေ (ဥပမာ - Photo Gallery, Dashboard, တစ်မျက်နှာလုံးစာ Page Layout) နဲ့ အကျယ်အဝန်းကို အတိအကျ Layout ချချင်တဲ့အခါမျိုးမှာ သုံးပါတယ်။
 </Aside>
 
 ## ကိုယ်တိုင် စမ်းသပ်ရေးသားကြည့်ရန် (CSS Grid Playground)
 
-`grid-template-columns` ကို `repeat(2, 1fr)` သို့မဟုတ် `1fr 2fr 1fr` စသဖြင့် ပြောင်းလဲစမ်းသပ်ကြည့်ပါ ခင်ဗျာ။
+`grid-template-columns` ကို `repeat(2, 1fr)` ဒါမှမဟုတ် `1fr 2fr 1fr` စသဖြင့် ပြောင်းလဲစမ်းကြည့်ပါ။
 
 <CodePlayground
   client:idle

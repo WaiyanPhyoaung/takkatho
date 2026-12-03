@@ -1,18 +1,18 @@
 ---
-title: "Ubuntu Package Management (apt) နှင့် Software တပ်ဆင်ခြင်း"
-description: "Ubuntu/Debian APT Package Manager၊ Update vs Upgrade ခြားနားချက်၊ Official External Repositories ထည့်သွင်းနည်းနှင့် Disk Cleanup"
+title: "Ubuntu Package Management (apt) နဲ့ Software Install လုပ်ပုံ"
+description: "Ubuntu/Debian APT Package Manager၊ Update vs Upgrade ခြားနားချက်၊ Official External Repositories ထည့်နည်းနဲ့ Disk Cleanup"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 import Quiz from "../../../../components/mdx/Quiz";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  Linux Server ပေါ်တွင် Node.js, Python, Git, Docker, Nginx ကဲ့သို့သော Software များကို စနစ်တကျ Install လုပ်ခြင်း၊ လုံခြုံရေး Patch များ Update ပြုလုပ်ခြင်းနှင့် Package Repository များကို စီမံခန့်ခွဲရာတွင် **`apt` (Advanced Package Tool)** ကို မဖြစ်မနေ သုံးစွဲရပါမည်။
+  Linux Server ပေါ်မှာ Node.js, Python, Git, Docker, Nginx တို့လို Software တွေကို စနစ်တကျ Install လုပ်ဖို့၊ Security Patch တွေ Update လုပ်ဖို့နဲ့ Package Repository တွေကို ထိန်းသိမ်းဖို့ **`apt` (Advanced Package Tool)** ကို မဖြစ်မနေ သုံးတတ်ရပါမယ်။
 </Aside>
 
 ## APT Package Manager ဆိုတာ ဘာလဲ?
 
-Windows တွင် `.exe` သို့မဟုတ် macOS တွင် `.dmg` ဖိုင်များကို Download ဆွဲ၍ Install လုပ်ရသကဲ့သို့ မဟုတ်ဘဲ Linux တွင် **App Store** ကဲ့သို့ ဗဟို Repository များမှတစ်ဆင့် လုံခြုံစိတ်ချရသော Software များကို Command တစ်ကြောင်းတည်းဖြင့် တပ်ဆင်နိုင်ပါတယ်:
+Windows မှာ `.exe` ဒါမှမဟုတ် macOS မှာ `.dmg` File တွေကို Browser ကနေ Download ဆွဲပြီး Install လုပ်ရသလို မဟုတ်ဘဲ၊ Linux မှာက ဖုန်းထဲက **App Store** လိုမျိုး စိတ်ချရတဲ့ ဗဟို Repository တွေဆီကနေ Command တစ်ကြောင်းတည်းနဲ့ တိုက်ရိုက် Install လုပ်နိုင်ပါတယ်:
 
 ```mermaid
 graph LR
@@ -21,89 +21,89 @@ graph LR
     RepoServer["Ubuntu Official Repository (Cloud Servers)"]
     
     UserCLI --> APT
-    APT -->|စစ်ဆေးပြီး ဒေါင်းလုဒ်ဆွဲသည်| RepoServer
-    APT -->|စက်ထဲသို့ တပ်ဆင်သည်| System["Ubuntu Server"]
+    APT -->|စစ်ဆေးပြီး Download ဆွဲတယ်| RepoServer
+    APT -->|စက်ထဲ Install လုပ်တယ်| System["Ubuntu Server"]
 ```
 
 ---
 
-## `apt update` vs `apt upgrade` (အရေးကြီးသော ခြားနားချက်)
+## `apt update` vs `apt upgrade` (အရေးကြီးတဲ့ ခြားနားချက်)
 
-Developer အများစု အမြဲရောထွေးလေ့ရှိသော အဓိက Command နှစ်ခု ဖြစ်ပါတယ်:
+Developer အများစု အမြဲ ရောထွေးတတ်တဲ့ Command နှစ်ခု ဖြစ်ပါတယ်:
 
 ```mermaid
 graph TD
-    Update["sudo apt update<br/>(Package စာရင်းသစ်များကိုသာ ဆွဲယူသည် - Software အဟောင်းများကို မထိပါ)"]
-    Upgrade["sudo apt upgrade -y<br/>(စက်ထဲရှိ Software အဟောင်းများကို Version အသစ်သို့ အမှန်တကယ် ပြောင်းလဲတင်ပေးသည်)"]
+    Update["sudo apt update<br/>(Package စာရင်းသစ်တွေကိုပဲ ဆွဲယူတယ် - Software အဟောင်းတွေကို မထိဘူး)"]
+    Upgrade["sudo apt upgrade -y<br/>(စက်ထဲက Software အဟောင်းတွေကို Version အသစ်ဆီ တကယ် Upgrade တင်ပေးတယ်)"]
     
     Update --> Upgrade
 ```
 
 ### ၁။ `sudo apt update`
-Ubuntu ၏ Repository Server များဆီမှ နောက်ဆုံးထွက် Software များ၏ **Version စာရင်း (Package Index Metadata)** ကိုသာ Download ဆွဲယူခြင်း ဖြစ်ပြီး၊ စက်ထဲရှိ မည်သည့် Software ကိုမှ Install သို့မဟုတ် Version မမြှင့်သေးပါ။
+App Store ကို ဖွင့်ပြီး ဘယ် App တွေ Version အသစ် ထွက်နေပြီလဲဆိုတဲ့ **စာရင်း (Package Index Metadata)** ကို Refresh လုပ်တာမျိုးပါ။ စက်ထဲက ဘယ် Software ကိုမှ Install မလုပ်သေးသလို Version လည်း မတင်သေးပါဘူး။
 
 ### ၂။ `sudo apt upgrade -y`
-`apt update` ဖြင့် ရရှိလာသော စာရင်းသစ်အရ စက်ထဲတွင် လက်ရှိ Install လုပ်ထားသည့် Software အဟောင်းများကို နောက်ဆုံး Version သို့ အမှန်တကယ် **အဆင့်မြှင့်တင် (Upgrade)** ပေးခြင်း ဖြစ်ပါတယ်။
+`apt update` နဲ့ ရထားတဲ့ စာရင်းအသစ်အတိုင်း စက်ထဲမှာ Install လုပ်ထားပြီးသား Software အဟောင်းတွေကို နောက်ဆုံး Version ဆီ တကယ် **Upgrade (Update All)** လုပ်ပေးတာ ဖြစ်ပါတယ်။
 
 ```bash
-# Server အသစ် စတင်ဖွင့်တိုင်း ဤအစဉ်လိုက်အတိုင်း အမြဲ Run ရပါမည်:
+# Server အသစ် စဖွင့်တိုင်း ဒီအစဉ်လိုက်အတိုင်း အမြဲ Run ပေးပါ:
 sudo apt update && sudo apt upgrade -y
 ```
 
 ---
 
-## အခြေခံ လိုအပ်သော Development Tools များ တပ်ဆင်ခြင်း
+## အခြေခံ လိုအပ်တဲ့ Development Tools တွေ Install လုပ်ခြင်း
 
-Server အသစ်တစ်လုံး စတင်အသုံးပြုပါက မရှိမဖြစ် လိုအပ်သော Tools များကို အောက်ပါအတိုင်း တစ်ပြိုင်နက် Install ပြုလုပ်နိုင်ပါတယ်:
+Server အသစ်တစ်လုံး စသုံးပြီဆိုတာနဲ့ မရှိမဖြစ် လိုအပ်တဲ့ Tools တွေကို ဒီလို တစ်ခါတည်း Install လုပ်ထားနိုင်ပါတယ်:
 
 ```bash
 sudo apt install -y curl wget git ufw htop build-essential unzip
 ```
 
-### အဓိက Tools များ၏ အသုံးဝင်ပုံ:
-- **`curl` & `wget`:** Internet မှ ဖိုင်များနှင့် APIs များကို Command Line ဖြင့် Download ဆွဲယူရန်။
-- **`git`:** Source code များကို GitHub/GitLab မှ Clone ချရန်။
-- **`htop`:** Server CPU, RAM နှင့် Running Processes များကို Graphic interface ဖြင့် ကြည့်ရန်။
-- **`build-essential`:** `gcc`, `make` အစရှိသော C/C++ compilation tools များ (Node.js native modules များ build ရန် လိုအပ်ပါသည်)။
+### အဓိက Tools တွေရဲ့ အသုံးဝင်ပုံ:
+- **`curl` & `wget`:** Internet ကနေ File တွေနဲ့ API Response တွေကို Command Line ကနေ Download ဆွဲဖို့။
+- **`git`:** Source code တွေကို GitHub/GitLab ကနေ Clone ချဖို့။
+- **`htop`:** Server ရဲ့ CPU, RAM နဲ့ Run နေတဲ့ Process တွေကို Interactive Interface နဲ့ ကြည့်ဖို့။
+- **`build-essential`:** `gcc`, `make` စတဲ့ C/C++ Compile Tools တွေ (Node.js native package တချို့ Build လုပ်တဲ့အခါ လိုအပ်ပါတယ်)။
 
 ---
 
-## Package ဖယ်ရှားခြင်းနှင့် Disk Cleanup ပြုလုပ်ခြင်း
+## Package ဖယ်ရှားနည်းနဲ့ Disk Cleanup လုပ်နည်း
 
-Server တွင် မလိုအပ်တော့သော Software များနှင့် Cache ဖိုင်များကြောင့် Disk Space မပြည့်စေရန်:
+Server မှာ မလိုတော့တဲ့ Software တွေနဲ့ Cache File တွေကြောင့် Disk Space မပြည့်သွားအောင် ဒီ Command တွေနဲ့ ရှင်းထုတ်နိုင်ပါတယ်:
 
 ```bash
-# 1. Package တစ်ခုကို ဖယ်ရှားမည် (Config ဖိုင်များ ချန်ထားမည်)
+# 1. Package တစ်ခုကို ဖယ်ရှားမယ် (Config File တွေကိုတော့ ချန်ထားမယ်)
 sudo apt remove apache2
 
-# 2. Package ရော ၎င်း၏ Config ဖိုင်များပါ အပြီးသတ် ဖျက်ထုတ်မည်
+# 2. Package ရော သူ့ Config File တွေပါ အပြီး ဖျက်ထုတ်မယ်
 sudo apt purge apache2
 
-# 3. မလိုအပ်တော့သော Dependency ဖိုင်ဟောင်းများကို အလိုအလျောက် သန့်ရှင်းမည်
+# 3. မလိုတော့တဲ့ Dependency File ဟောင်းတွေကို Auto ရှင်းပစ်မယ်
 sudo apt autoremove -y
 
-# 4. ဒေါင်းလုဒ်ဆွဲထားသော .deb installation cache များကို ရှင်းထုတ်မည်
+# 4. Download ဆွဲထားတဲ့ .deb install cache တွေကို ရှင်းထုတ်မယ်
 sudo apt clean
 ```
 
 ---
 
-## External Repositories (PPAs & Third-party Sources) ထည့်သွင်းခြင်း
+## External Repositories (PPAs & Third-party Sources) ထည့်သွင်းနည်း
 
-Ubuntu ၏ မူလ Repository တွင် ပါဝင်သော Software များသည် တည်ငြိမ်မှု (Stability) ကို ဦးစားပေးသဖြင့် Node.js ကဲ့သို့ Version မြန်မြန်တက်သော နည်းပညာများသည် Version အနည်းငယ် နောက်ကျနေတတ်ပါတယ်။
+Ubuntu ရဲ့ မူလ Repository ထဲက Software တွေက တည်ငြိမ်မှု (Stability) ကို ဦးစားပေးထားလို့ Node.js တို့လို Update မြန်တဲ့ နည်းပညာတွေဆိုရင် Version နည်းနည်း နောက်ကျနေတတ်ပါတယ်။
 
-ထို့ကြောင့် **Official NodeSource Repository** ကဲ့သို့ တရားဝင် External Source များကို ထည့်သွင်းရန် လိုအပ်ပါတယ်:
+ဒါကြောင့် **Official NodeSource Repository** လိုမျိုး တရားဝင် External Source တွေကို ထည့်ပြီးမှ Install လုပ်ဖို့ လိုအပ်ပါတယ်:
 
-### Node.js (LTS Version) တပ်ဆင်နည်း ဥပမာ:
+### Node.js (LTS Version) Install လုပ်နည်း ဥပမာ:
 
 ```bash
-# 1. NodeSource Official Setup Script ကို ဒေါင်းလုဒ်ဆွဲ၍ Run မည် (ဥပမာ Node.js 22 LTS)
+# 1. NodeSource Official Setup Script ကို Download ဆွဲပြီး Run မယ် (ဥပမာ Node.js 22 LTS)
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 
-# 2. Node.js နှင့် NPM ကို Install ပြုလုပ်မည်
+# 2. Node.js နဲ့ NPM ကို Install လုပ်မယ်
 sudo apt install -y nodejs
 
-# 3. Version မှန်ကန်စွာ တပ်ဆင်ပြီးစီးခြင်း ရှိမရှိ စစ်ဆေးမည်
+# 3. Version မှန်မမှန် စစ်ကြည့်မယ်
 node -v
 npm -v
 ```
@@ -112,10 +112,10 @@ npm -v
 
 ## 🎯 သင်ခန်းစာ အနှစ်ချုပ် Checklist
 
-- [ ] `sudo apt update` ဖြင့် Package list သစ်များကို အမြဲ အရင် ဆွဲယူပါ။
-- [ ] ပုံမှန် လုံခြုံရေး Patch များ ရရှိစေရန် `sudo apt upgrade -y` ပြုလုပ်ပါ။
-- [ ] Server တွင် Disk Space ရှင်းလင်းရန် `sudo apt autoremove -y` ကို အခါအားလျော်စွာ သုံးပါ။
-- [ ] နောက်ဆုံးထွက် Runtime (Node.js/Docker) များအတွက် Official External Repository ထည့်သွင်းနည်းကို သုံးပါ။
+- [ ] `sudo apt update` နဲ့ Package list အသစ်ကို အမြဲ အရင် ဆွဲယူပါ။
+- [ ] ပုံမှန် Security Patch တွေ ရနေအောင် `sudo apt upgrade -y` လုပ်ပေးပါ။
+- [ ] Server မှာ Disk Space ရှင်းဖို့ `sudo apt autoremove -y` ကို တစ်ခါတလေ Run ပေးပါ။
+- [ ] နောက်ဆုံးထွက် Runtime (Node.js/Docker) တွေအတွက် Official External Repository ထည့်နည်းကို သုံးပါ။
 
 ## 🧠 အသိပညာ စစ်ဆေးမှု (Quiz)
 
@@ -125,19 +125,19 @@ npm -v
   questions={[
     {
       id: "q1",
-      question: "'sudo apt update' နှင့် 'sudo apt upgrade' တို့၏ အဓိက ခြားနားချက်မှာ အဘယ်နည်း?",
+      question: "'sudo apt update' နဲ့ 'sudo apt upgrade' ရဲ့ အဓိက ခြားနားချက်က ဘာလဲ?",
       options: [
-        "update သည် package များ၏ version metadata စာရင်းသစ်ကိုသာ ဆွဲယူပြီး၊ upgrade သည် လက်ရှိ software များကို version သစ်သို့ အမှန်တကယ် ပြောင်းလဲတင်ပေးခြင်း ဖြစ်သည်",
-        "update သည် OS တစ်ခုလုံးကို ပြန် install လုပ်ပြီး၊ upgrade သည် RAM ကို ရှင်းလင်းပေးသည်",
-        "နှစ်ခုလုံးသည် အတူတူပင် ဖြစ်ပြီး မည်သည့်အရာကို သုံးသုံး ရနိုင်သည်",
-        "upgrade ကို အရင် run ပြီးမှ update ကို run ရသည်"
+        "update က package တွေရဲ့ version metadata စာရင်းသစ်ကိုပဲ ဆွဲယူပြီး၊ upgrade က လက်ရှိ software တွေကို version အသစ်ဆီ တကယ် ပြောင်းတင်ပေးတာ ဖြစ်တယ်",
+        "update က OS တစ်ခုလုံးကို ပြန် install လုပ်ပြီး၊ upgrade က RAM ကို ရှင်းပေးတယ်",
+        "နှစ်ခုလုံး အတူတူပဲ ဖြစ်ပြီး ဘယ်ဟာ သုံးသုံး ရတယ်",
+        "upgrade ကို အရင် run ပြီးမှ update ကို run ရတယ်"
       ],
       correctIndex: 0,
-      explanation: "update သည် repository server များဆီမှ package catalog အသစ်ကိုသာ download ဆွဲယူခြင်းဖြစ်ပြီး၊ software များကို အမှန်တကယ် install/upgrade မလုပ်သေးပါ။ upgrade ကသာ အသစ်တင်ပေးခြင်း ဖြစ်ပါသည်။"
+      explanation: "update က repository server တွေဆီက package catalog အသစ်ကိုပဲ download ဆွဲယူတာ ဖြစ်ပြီး software တွေကို တကယ် install/upgrade မလုပ်သေးပါဘူး။ upgrade ကမှ အသစ်တင်ပေးတာပါ။"
     },
     {
       id: "q2",
-      question: "Server တွင် မလိုအပ်တော့သော library ဖိုင်ဟောင်းများနှင့် dependencies များကို ရှင်းထုတ်ရန် မည်သည့် command ကို သုံးရမည်နည်း?",
+      question: "Server မှာ မလိုအပ်တော့တဲ့ library File ဟောင်းတွေနဲ့ dependencies တွေကို ရှင်းထုတ်ဖို့ ဘယ် command ကို သုံးရမလဲ?",
       options: [
         "sudo apt clean-all",
         "sudo apt autoremove -y",
@@ -145,7 +145,7 @@ npm -v
         "sudo rm -rf /etc/apt"
       ],
       correctIndex: 1,
-      explanation: "apt autoremove သည် အခြား package များနှင့် ဆက်နွယ်မှု မရှိတော့သည့် orphaned packages များကို အလိုအလျောက် သန့်ရှင်းဖယ်ရှားပေးပါသည်။"
+      explanation: "apt autoremove က တခြား package တွေနဲ့ မသက်ဆိုင်တော့တဲ့ orphaned packages တွေကို အလိုအလျောက် ရှင်းလင်းဖယ်ရှားပေးပါတယ်။"
     }
   ]}
 />

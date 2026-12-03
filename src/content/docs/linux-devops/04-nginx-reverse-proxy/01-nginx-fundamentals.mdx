@@ -1,20 +1,20 @@
 ---
-title: "Nginx Web Server အခြေခံနှင့် Static Web Hosting"
-description: "Nginx Event-driven Architecture၊ Installation၊ Server Blocks (Virtual Hosts) ဖွဲ့စည်းပုံနှင့် Static Websites များ Host လုပ်နည်း"
+title: "Nginx Web Server အခြေခံနဲ့ Static Web Hosting"
+description: "Nginx Event-driven Architecture၊ Install လုပ်ပုံ၊ Server Blocks (Virtual Hosts) ဖွဲ့စည်းပုံနဲ့ Static Websites တွေ Host လုပ်နည်း"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 import Quiz from "../../../../components/mdx/Quiz";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  **Nginx (Engine-X)** သည် ကမ္ဘာ့အသုံးအများဆုံး High-performance Web Server နှင့် Reverse Proxy ဖြစ်ပါတယ်။ ဤသင်ခန်းစာတွင် Nginx ၏ Architecture၊ Server Blocks ဖွဲ့စည်းပုံနှင့် HTML/React/Astro Static Builds များကို Server ပေါ်တွင် စနစ်တကျ Host လုပ်နည်းကို လေ့လာပါမည်။
+  **Nginx (Engine-X)** ဆိုတာ ကမ္ဘာ့အသုံးအများဆုံး High-performance Web Server နဲ့ Reverse Proxy ဖြစ်ပါတယ်။ ဒီသင်ခန်းစာမှာ Nginx ရဲ့ Architecture၊ Server Blocks တည်ဆောက်ပုံနဲ့ HTML/React/Astro Static Builds တွေကို Server ပေါ်မှာ စနစ်တကျ Host လုပ်နည်းကို လေ့လာသွားပါမယ်။
 </Aside>
 
 ## Nginx ဆိုတာ ဘာလဲ? (Event-driven Architecture)
 
-ရိုးရာ Apache Web Server သည် ဝင်လာသော User Request တစ်ခုချင်းစီအတွက် Process/Thread အသစ်တစ်ခုစီ ဖွင့်ရသဖြင့် Memory အလွန်ကုန်ကျပါတယ်။
+ရိုးရာ Apache Web Server က ဝင်လာတဲ့ User Request တစ်ခုချင်းစီအတွက် Process/Thread အသစ်တစ်ခုစီ ဖွင့်ပေးရလို့ Memory အရမ်း ကုန်ပါတယ်။
 
-**Nginx** သည် **Asynchronous, Non-blocking Event-driven Architecture** ကို အသုံးပြုထားသောကြောင့် Server RAM နည်းနည်းဖြင့် User Request သိန်းပေါင်းများစွာကို တစ်ပြိုင်နက်တည်း အလွန် လျင်မြန်စွာ လက်ခံဖြေကြားပေးနိုင်ပါတယ်:
+**Nginx** ကတော့ **Asynchronous, Non-blocking Event-driven Architecture** ကို သုံးထားတာမို့ Server RAM နည်းနည်းလေးနဲ့တင် User Request သိန်းပေါင်းများစွာကို တစ်ပြိုင်နက်တည်း မြန်မြန်ဆန်ဆန် ကိုင်တွယ်ပေးနိုင်ပါတယ်:
 
 ```mermaid
 graph TD
@@ -27,56 +27,56 @@ graph TD
 
 ---
 
-## Nginx တပ်ဆင်ခြင်းနှင့် စစ်ဆေးခြင်း
+## Nginx Install လုပ်ခြင်းနဲ့ စစ်ဆေးခြင်း
 
 ```bash
-# 1. Nginx Install ပြုလုပ်မည်
+# 1. Nginx ကို Install လုပ်မယ်
 sudo apt update
 sudo apt install -y nginx
 
-# 2. Nginx Service စတင်ပြီး အခြေအနေ စစ်ဆေးမည်
+# 2. Nginx Service ကို စ Run ပြီး အခြေအနေ စစ်မယ်
 sudo systemctl enable --now nginx
 sudo systemctl status nginx
 ```
 
-မိမိ Browser မှ `http://YOUR_VPS_IP` ဟု ရိုက်ထည့်ကြည့်ပါက **"Welcome to nginx!"** မူလ စာမျက်နှာကို တွေ့မြင်ရပါမည်။
+Browser မှာ `http://YOUR_VPS_IP` လို့ ရိုက်ထည့်ကြည့်လိုက်ရင် **"Welcome to nginx!"** ဆိုတဲ့ မူလစာမျက်နှာကို တွေ့ရပါလိမ့်မယ်။
 
 ---
 
 ## Nginx Configuration Directory ဖွဲ့စည်းပုံ
 
-Nginx ၏ အဓိက ဖိုင်များသည် `/etc/nginx/` အောက်တွင် တည်ရှိပါတယ်:
+Nginx ရဲ့ အဓိက Config File တွေက `/etc/nginx/` အောက်မှာ ရှိပါတယ်:
 
 ```
 /etc/nginx/
 ├── nginx.conf                 # Global Master Configuration
-├── sites-available/           # မိမိ ရေးဆွဲထားသော Domain Config အားလုံး သိမ်းဆည်းရာနေရာ
-└── sites-enabled/             # အမှန်တကယ် Live ဖြစ်နေသော Config Symlinks များ
+├── sites-available/           # ကိုယ် ရေးထားတဲ့ Domain Config အားလုံး သိမ်းထားတဲ့ နေရာ
+└── sites-enabled/             # တကယ် Live Run နေတဲ့ Config Symlinks တွေ
 ```
 
 ### Sites-Available vs Sites-Enabled စနစ်:
-- **`sites-available`** တွင် Config ဖိုင်အသစ်များ ရေးဆွဲထားနိုင်ပါသည်။
-- **`sites-enabled`** ထဲသို့ **Symbolic Link (`ln -s`)** ဖြင့် ချိတ်ဆက်ပေးလိုက်မှသာ Nginx က အဆိုပါ Website ကို စတင် အလုပ်လုပ်ပေးပါသည်။
+- **`sites-available`** ထဲမှာ Config File အသစ်တွေ ရေးပြီး သိမ်းထားနိုင်ပါတယ်။
+- **`sites-enabled`** ထဲကို **Symbolic Link (`ln -s`)** နဲ့ ချိတ်ပေးလိုက်မှ Nginx က အဲဒီ Website ကို စတင် ဖွင့်ပေးပါတယ်။
 
 ---
 
-## Static Website (React / Astro Build) Host ပြုလုပ်နည်း
+## Static Website (React / Astro Build) Host လုပ်နည်း
 
-Astro သို့မဟုတ် React ဖြင့် `npm run build` လုပ်ထားသော `dist` Folder ကို Server ပေါ်တွင် Host ပြုလုပ်ပါမည်:
+Astro ဒါမှမဟုတ် React နဲ့ `npm run build` လုပ်ထားတဲ့ `dist` Folder ကို Server ပေါ်မှာ Host လုပ်ကြည့်ရအောင်:
 
-### အဆင့် ၁: Website Files များအတွက် Folder ဆောက်ခြင်း
+### အဆင့် ၁: Website Files တွေအတွက် Folder ဆောက်ခြင်း
 ```bash
 sudo mkdir -p /var/www/mysite/html
 sudo chown -R ubuntu:ubuntu /var/www/mysite/html
 ```
-(မိမိစက်မှ Build ထွက်လာသော HTML/CSS/JS ဖိုင်များကို ဤ Folder ထဲသို့ ထည့်သွင်းပါ)
+(ကိုယ့်စက်က Build ထွက်လာတဲ့ HTML/CSS/JS File တွေကို ဒီ Folder ထဲ ထည့်ပေးပါ)
 
-### အဆင့် ၂: Server Block (Virtual Host) ဖိုင် ရေးဆွဲခြင်း
+### အဆင့် ၂: Server Block (Virtual Host) File ရေးခြင်း
 ```bash
 sudo nano /etc/nginx/sites-available/mysite.conf
 ```
 
-အောက်ပါ Configuration ကို ထည့်သွင်းပါ:
+အောက်က Configuration ကို ထည့်ရေးပါ:
 
 ```nginx
 server {
@@ -93,7 +93,7 @@ server {
         try_files $uri $uri/ /index.html;
     }
 
-    # Gzip Compression အမြန်နှုန်းမြှင့်တင်ခြင်း
+    # Gzip Compression မြန်နှုန်းမြှင့်တင်ခြင်း
     gzip on;
     gzip_types text/plain text/css application/json application/javascript text/xml;
 
@@ -107,23 +107,23 @@ server {
 
 ---
 
-## အဆင့် ၃: Site ကို Enable လုပ်ခြင်းနှင့် Syntax စစ်ဆေးခြင်း
+## အဆင့် ၃: Site ကို Enable လုပ်ပြီး Syntax စစ်ဆေးခြင်း
 
 ```bash
-# 1. sites-enabled သို့ Symbolic Link ချိတ်ဆက်မည်
+# 1. sites-enabled ထဲ Symbolic Link ချိတ်မယ်
 sudo ln -s /etc/nginx/sites-available/mysite.conf /etc/nginx/sites-enabled/
 
-# 2. မူလ Default Configuration ကို ဖြုတ်ပစ်မည်
+# 2. မူလ Default Configuration ကို ဖြုတ်ပစ်မယ်
 sudo rm /etc/nginx/sites-enabled/default
 
-# 3. Nginx Syntax အမှားပါမပါ အမြဲ စစ်ဆေးရပါမည် (CRITICAL STEP)
+# 3. Nginx Syntax အမှား ရှိမရှိ အမြဲ စစ်ဆေးရပါမယ် (CRITICAL STEP)
 sudo nginx -t
 ```
 
-Output တွင် `syntax is ok` နှင့် `test is successful` ဟု ပေါ်လာပါက:
+Output မှာ `syntax is ok` နဲ့ `test is successful` လို့ ပေါ်လာပြီဆိုရင်:
 
 ```bash
-# 4. Nginx ကို Reload လုပ်ပြီး Live တင်ပါ
+# 4. Nginx ကို Reload လုပ်ပြီး Live တင်လိုက်ပါ
 sudo systemctl reload nginx
 ```
 
@@ -137,27 +137,27 @@ sudo systemctl reload nginx
   questions={[
     {
       id: "q1",
-      question: "Nginx configuration ဖိုင်အသစ် ရေးဆွဲပြီးတိုင်း reload မလုပ်မီ 'sudo nginx -t' ကို အဘယ်ကြောင့် အမြဲ run ရသနည်း?",
+      question: "Nginx configuration File အသစ် ရေးပြီးတိုင်း reload မလုပ်ခင် 'sudo nginx -t' ကို ဘာကြောင့် အမြဲ run ရတာလဲ?",
       options: [
-        "Website ၏ SSL Certificate ကို refresh လုပ်ရန်",
-        "Nginx config ဖိုင်တွင် syntax အမှား သို့မဟုတ် semicolon (;) ကျန်ခဲ့ခြင်း ရှိမရှိ စစ်ဆေးပြီး Web Server ရပ်တန့်မသွားစေရန်",
-        "Nginx process ကို background သို့ ပို့ဆောင်ရန်",
-        "Browser cache များကို ရှင်းထုတ်ရန်"
+        "Website ရဲ့ SSL Certificate ကို refresh လုပ်ဖို့",
+        "Nginx config File မှာ syntax အမှား ဒါမှမဟုတ် semicolon (;) ကျန်ခဲ့တာ ရှိမရှိ စစ်ဆေးပြီး Web Server ရပ်မသွားအောင် ကာကွယ်ဖို့",
+        "Nginx process ကို background ဆီ ပို့ဖို့",
+        "Browser cache တွေကို ရှင်းထုတ်ဖို့"
       ],
       correctIndex: 1,
-      explanation: "nginx -t သည် syntax testing command ဖြစ်ပြီး syntax မှားယွင်းနေပါက reload လုပ်မိသည့်အခါ Web Server တစ်ခုလုံး crash ဖြစ်သွားခြင်းမှ ကြိုတင် ကာကွယ်ပေးပါသည်။"
+      explanation: "nginx -t ဆိုတာ syntax testing command ဖြစ်ပြီး syntax မှားနေရင် reload လုပ်မိတဲ့အခါ Web Server တစ်ခုလုံး crash မဖြစ်သွားအောင် ကြိုစစ်ပေးတာ ဖြစ်ပါတယ်။"
     },
     {
       id: "q2",
-      question: "React သို့မဟုတ် Vue SPA (Single Page Application) ကို Nginx ဖြင့် host ရာတွင် 'try_files $uri $uri/ /index.html;' ကို မထည့်သွင်းပါက မည်သည့် ပြဿနာ ဖြစ်ပေါ်နိုင်သနည်း?",
+      question: "React ဒါမှမဟုတ် Vue SPA (Single Page Application) ကို Nginx နဲ့ host တဲ့အခါ 'try_files $uri $uri/ /index.html;' မထည့်ထားရင် ဘာပြဿနာ ဖြစ်နိုင်လဲ?",
       options: [
-        "Website အရောင်များ ပျက်သွားနိုင်သည်",
-        "User များက Inner page (ဥပမာ /about သို့မဟုတ် /dashboard) တွင် Page Refresh နှိပ်လိုက်ပါက 404 Not Found error တက်သွားနိုင်သည်",
-        "Database ချိတ်ဆက်မှု ပြတ်တောက်သွားမည်",
-        "Server Disk Space ပြည့်သွားမည်"
+        "Website အရောင်တွေ ပျက်သွားနိုင်တယ်",
+        "User တွေက Inner page (ဥပမာ /about ဒါမှမဟုတ် /dashboard) မှာ Page Refresh နှိပ်လိုက်ရင် 404 Not Found error တက်သွားနိုင်တယ်",
+        "Database ချိတ်ဆက်မှု ပြတ်တောက်သွားမယ်",
+        "Server Disk Space ပြည့်သွားမယ်"
       ],
       correctIndex: 1,
-      explanation: "SPA များတွင် routing ကို client JavaScript က ထိန်းချုပ်ထားသဖြင့် server ပေါ်တွင် ထို folder အမှန်တကယ် မရှိပါက 404 တက်တတ်ပါသည်။ try_files က index.html ဆီသို့ အမြဲ fallback ပြန်လွှဲပေးပါသည်။"
+      explanation: "SPA တွေမှာ routing ကို client JavaScript က ထိန်းချုပ်ထားတာမို့ server ပေါ်မှာ အဲဒီ folder တကယ် မရှိရင် 404 တက်တတ်ပါတယ်။ try_files က index.html ဆီ အမြဲ fallback ပြန်လွှဲပေးပါတယ်။"
     }
   ]}
 />

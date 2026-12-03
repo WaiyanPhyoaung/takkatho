@@ -1,13 +1,13 @@
 ---
 title: "Capstone Project: Automated Price Tracker & Telegram Bot"
-description: "Python Web Scraping, SQLite Price History Storage နှင့် Telegram Bot Alert Notification စနစ် အပြည့်အစုံ တည်ဆောက်ခြင်း"
+description: "Python Web Scraping, SQLite Price History Storage နဲ့ Telegram Bot Alert Notification စနစ် အပြည့်အစုံ တည်ဆောက်ပုံ"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 import Quiz from "@/components/mdx/Quiz";
 
 <Aside title="💡 Capstone ရည်ရွယ်ချက်">
-  ဒီ Course တစ်ခုလုံးမှာ သင်ယူခဲ့တဲ့ `requests`, `BeautifulSoup`, Data Cleaning, Local Database Persistence (`sqlite3`) နဲ့ **Telegram Bot API** တွေကို ပေါင်းစပ်ပြီး ဈေးနှုန်းကျဆင်းသွားတာနဲ့ ခင်ဗျားရဲ့ Telegram ဆီ ချက်ချင်း Alert ပို့ပေးမယ့် **Automated Price Tracker** တစ်ခု တည်ဆောက်ကြည့်ပါမယ်။
+  ဒီ Course တစ်ခုလုံးမှာ သင်ယူခဲ့တဲ့ `requests`, `BeautifulSoup`, Data Cleaning, Local Database Persistence (`sqlite3`) နဲ့ **Telegram Bot API** တွေကို ပေါင်းစပ်ပြီး ဈေးနှုန်း ကျသွားတာနဲ့ ခင်ဗျားရဲ့ Telegram ဆီ ချက်ချင်း Alert ပို့ပေးမယ့် **Automated Price Tracker** တစ်ခု တည်ဆောက်ကြည့်ရအောင်။
 </Aside>
 
 ## System Architecture
@@ -22,9 +22,9 @@ graph LR
 
 ---
 
-## 1. Price History သိမ်းဆည်းမည့် SQLite Helper & Telegram Alert
+## 1. Price History သိမ်းမယ့် SQLite Helper & Telegram Alert
 
-Python မှာ Built-in **`sqlite3`** ပါပြီးသားဖြစ်လို့ Extra database install စရာမလိုဘဲ Previous price တွေကို သိမ်းထားနိုင်ပါတယ်။
+Python မှာ Built-in **`sqlite3`** ပါပြီးသားဖြစ်လို့ Extra database install စရာမလိုဘဲ အရင်ဈေးနှုန်းတွေကို သိမ်းထားနိုင်ပါတယ်:
 
 ```python
 # price_tracker.py
@@ -108,7 +108,7 @@ if __name__ == "__main__":
 
 ---
 
-## 2. Pandas ဖြင့် စုဆောင်းထားသော Data များကို Report ထုတ်ခြင်း
+## 2. Pandas နဲ့ စုဆောင်းထားတဲ့ Data တွေကို Report ထုတ်ခြင်း
 
 ခင်ဗျား စုဆောင်းထားတဲ့ CSV/SQLite history တွေကို Pandas နဲ့ ဖတ်ပြီး **Matplotlib** chart ထုတ်ကာ ဈေးနှုန်း Trend ကိုပါ Analyze လုပ်နိုင်ပါပြီ:
 
@@ -126,7 +126,7 @@ with sqlite3.connect("price_history.db") as conn:
   title="Python Automation & Capstone Final Quiz"
   questions={[
     {
-      question: "Dynamic JavaScript (SPA) Website တစ်ခုမှ Data Scrape လုပ်ရာတွင် Hidden API မတွေ့ပါက Headless Browser Automation အတွက် မည်သည့် Python Tool ကို သုံးသင့်သနည်း?",
+      question: "Dynamic JavaScript (SPA) Website တစ်ခုကနေ Data Scrape လုပ်တဲ့အခါ Hidden API မတွေ့ရင် Headless Browser Automation အတွက် ဘယ် Python Tool ကို သုံးသင့်လဲ?",
       options: [
         "NumPy",
         "Matplotlib",
@@ -134,29 +134,29 @@ with sqlite3.connect("price_history.db") as conn:
         "sqlite3"
       ],
       correctIndex: 2,
-      explanation: "Playwright သည် Chromium browser ကို Headless mode ဖြင့် Run ပြီး JavaScript render ပြီးမှ DOM elements များကို Auto-wait ဖြင့် တိကျစွာ ဖတ်ယူပေးနိုင်ပါတယ်။"
+      explanation: "Playwright က Chromium browser ကို Headless mode နဲ့ Run ပြီး JavaScript render ပြီးမှ DOM elements တွေကို Auto-wait နဲ့ တိတိကျကျ ဖတ်ယူပေးနိုင်ပါတယ်။"
     },
     {
-      question: "Automated Bot တစ်ခုကို GitHub Actions ပေါ်တွင် Scheduled Cron အဖြစ် Run ရာ၌ `TELEGRAM_BOT_TOKEN` ကို မည်သည့်နေရာတွင် သိမ်းဆည်းသင့်သနည်း?",
+      question: "Automated Bot တစ်ခုကို GitHub Actions ပေါ်မှာ Scheduled Cron အဖြစ် Run တဲ့အခါ `TELEGRAM_BOT_TOKEN` ကို ဘယ်နေရာမှာ သိမ်းသင့်လဲ?",
       options: [
-        "Python code ထဲတွင် String အဖြစ် တိုက်ရိုက်ရေးထည့်ခြင်း",
-        "Repository Secrets (GitHub Actions Secrets) ထဲတွင် သိမ်းဆည်းပြီး Environment Variable မှ ဖတ်ယူခြင်း",
-        "Public README.md ထဲတွင် ရေးထားခြင်း",
-        "CSV ဖိုင်ထဲတွင် သိမ်းထားခြင်း"
+        "Python code ထဲမှာ String အဖြစ် တိုက်ရိုက်ရေးထည့်ခြင်း",
+        "Repository Secrets (GitHub Actions Secrets) ထဲမှာ သိမ်းပြီး Environment Variable ကနေ ဖတ်ယူခြင်း",
+        "Public README.md ထဲမှာ ရေးထားခြင်း",
+        "CSV File ထဲမှာ သိမ်းထားခြင်း"
       ],
       correctIndex: 1,
-      explanation: "Bot Tokens နှင့် API Keys များကို Code ထဲ Hardcode မလုပ်ဘဲ GitHub Secrets / .env variables များမှတစ်ဆင့်သာ ဖတ်ယူအသုံးပြုရပါတယ်။"
+      explanation: "Bot Tokens နဲ့ API Keys တွေကို Code ထဲ Hardcode မလုပ်ဘဲ GitHub Secrets / .env variables တွေကနေပဲ ဖတ်ယူသုံးစွဲရပါတယ်။"
     },
     {
-      question: "Price Tracker Bot တွင် `sqlite3` (သို့) JSON storage ထဲ၌ ယခင်ဈေးနှုန်းကို သိမ်းထားရခြင်း၏ အဓိက ရည်ရွယ်ချက်က ဘာလဲ?",
+      question: "Price Tracker Bot မှာ `sqlite3` (ဒါမှမဟုတ်) JSON storage ထဲမှာ အရင်ဈေးနှုန်းကို သိမ်းထားရခြင်းရဲ့ အဓိက ရည်ရွယ်ချက်က ဘာလဲ?",
       options: [
-        "CSS styles များ မှတ်ထားရန်",
-        "ယခင်ဈေးနှုန်းနှင့် ယခုဈေးနှုန်း နှိုင်းယှဉ်ပြီး ဈေးတကယ်ကျမှသာ Telegram Notification ပို့နိုင်ရန်",
-        "Website server ကို ပိတ်ပစ်ရန်",
-        "HTML code များကို Compress လုပ်ရန်"
+        "CSS styles တွေ မှတ်ထားဖို့",
+        "အရင်ဈေးနှုန်းနဲ့ အခုဈေးနှုန်း နှိုင်းယှဉ်ပြီး ဈေးတကယ်ကျမှပဲ Telegram Notification ပို့နိုင်ဖို့",
+        "Website server ကို ပိတ်ပစ်ဖို့",
+        "HTML code တွေကို Compress လုပ်ဖို့"
       ],
       correctIndex: 1,
-      explanation: "State persistence (sqlite3) မရှိပါက Run တိုင်း Duplicate alerts များ ထပ်ခါတလဲလဲ ပို့နေမည်ဖြစ်ပြီး ဈေးကျ/တက် နှိုင်းယှဉ်ချက် မလုပ်နိုင်ပါ။"
+      explanation: "State persistence (sqlite3) မရှိရင် Run တိုင်း Duplicate alerts တွေ ထပ်ခါတလဲလဲ ပို့နေမှာ ဖြစ်သလို ဈေးကျ/တက် နှိုင်းယှဉ်ချက်လည်း လုပ်နိုင်မှာ မဟုတ်ပါဘူး။"
     }
   ]}
 />

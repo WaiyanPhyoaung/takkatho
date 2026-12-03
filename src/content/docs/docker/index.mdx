@@ -1,23 +1,23 @@
 ---
 title: "Docker & Containerization မိတ်ဆက် (Course Overview)"
-description: "Containers vs VMs, Docker CLI, Multi-stage Dockerfile, Docker Compose Multi-container Systems နှင့် Production Security Best Practices"
+description: "Containers vs VMs, Docker CLI, Multi-stage Dockerfile, Docker Compose Multi-container Systems နဲ့ Production Security Best Practices"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="👋 ကြိုဆိုပါတယ်">
-  **Docker & Containerization** သင်ရိုးမှ ကြိုဆိုပါတယ်။ "ငါ့စက်ထဲမှာတော့ အလုပ်လုပ်တယ်" ဆိုတဲ့ ပြဿနာကို အပြီးတိုင် ဖြေရှင်းပေးပြီး Cloud VPS ပေါ်တွင် App များကို တစ်ပြေးညီ Run နိုင်မည့် Docker နည်းပညာကို ခင်ဗျား လက်တွေ့ လေ့လာရမှာ ဖြစ်ပါတယ်။
+  **Docker & Containerization** သင်ရိုးမှ ကြိုဆိုပါတယ်။ "ငါ့စက်ထဲမှာတော့ အလုပ်လုပ်တယ်" ဆိုတဲ့ ပြဿနာကို အပြီးတိုင် ဖြေရှင်းပေးပြီး Cloud VPS ပေါ်မှာ App တွေကို တစ်ပုံစံတည်း Run နိုင်မယ့် Docker နည်းပညာကို ခင်ဗျား လက်တွေ့ လေ့လာရမှာ ဖြစ်ပါတယ်။
 </Aside>
 
-## 📚 သင်ရိုးတွင် ပါဝင်သည့် အဓိက Modules များ
+## 📚 သင်ရိုးမှာ ပါဝင်တဲ့ အဓိက Modules တွေ
 
-1. **Docker & Container Concept** — Containers vs Virtual Machines နှိုင်းယှဉ်ချက်။
-2. **Containers & Images CLI** — `docker run`, `ps`, `exec`, `logs`, `pull` နှင့် Lifecycle management။
-3. **Building Custom Images (`Dockerfile`)** — Layers, Caching နှင့် Multi-stage Production Builds။
-4. **Docker Compose** — App + Database + Redis များကို YAML တစ်ဖိုင်တည်းဖြင့် တွဲဖက် Run ခြင်း။
-5. **Production Best Practices** — Volumes persistence, Non-root user နှင့် Pruning။
-6. **Docker Networking** — Bridge network, Internal DNS နှင့် Network isolation။
-7. **Multi-stage Builds** — Image size 90% နီးပါး လျှော့ချခြင်းနှင့် Layer caching။
-8. **Debugging & Healthchecks** — `docker exec`, `logs`, OOM monitoring နှင့် Auto-restart policies။
+1. **Docker & Container Concept** — Containers နဲ့ Virtual Machines နှိုင်းယှဉ်ချက်။
+2. **Containers & Images CLI** — `docker run`, `ps`, `exec`, `logs`, `pull` နဲ့ Lifecycle management။
+3. **Building Custom Images (`Dockerfile`)** — Layers, Caching နဲ့ Multi-stage Production Builds။
+4. **Docker Compose** — App + Database + Redis တွေကို YAML File တစ်ခုတည်းနဲ့ တွဲပြီး Run ခြင်း။
+5. **Production Best Practices** — Volumes persistence, Non-root user နဲ့ Pruning။
+6. **Docker Networking** — Bridge network, Internal DNS နဲ့ Network isolation။
+7. **Multi-stage Builds** — Image size 90% နီးပါး လျှော့ချနည်းနဲ့ Layer caching။
+8. **Debugging & Healthchecks** — `docker exec`, `logs`, OOM monitoring နဲ့ Auto-restart policies။
 
-👉 **[Lesson 1: Docker ဆိုတာ ဘာလဲ? သို့ စတင်မည် →](/docker/introduction/what-is-docker)**
+👉 **[Lesson 1: Docker ဆိုတာ ဘာလဲ? ကို စတင်လေ့လာမယ် →](/docker/introduction/what-is-docker)**

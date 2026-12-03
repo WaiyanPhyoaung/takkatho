@@ -1,11 +1,11 @@
 ---
 title: "Mini Project: Simple REST API"
-description: "Express.js ကို အသုံးပြု၍ စာအုပ်များ စီမံခန့်ခွဲသည့် REST API အသေးစား ရေးသားခြင်း"
+description: "Express.js သုံးပြီး စာအုပ်တွေ စီမံခန့်ခွဲတဲ့ REST API အသေးစား တည်ဆောက်ပုံ"
 ---
 
-ဒီ Course မှာ သင်ယူခဲ့တဲ့ Node.js နဲ့ Express.js အခြေခံတွေကို ပေါင်းစပ်ပြီး **Book Management API** (စာအုပ်များ စီမံခန့်ခွဲသည့် API) အသေးစားလေး တစ်ခု ရေးကြည့်ရအောင်။
+ဒီ Course မှာ သင်ယူခဲ့တဲ့ Node.js နဲ့ Express.js အခြေခံတွေကို ပေါင်းစပ်ပြီး **Book Management API** (စာအုပ်တွေ စီမံခန့်ခွဲတဲ့ API) အသေးစားလေး တစ်ခု ရေးကြည့်ရအောင်။
 
-ဒီ API မှာ အောက်ပါ လုပ်ဆောင်ချက် (၄) ခု (CRUD Operations) ပါဝင်ပါမယ်။
+ဒီ API မှာ အောက်ပါ လုပ်ဆောင်ချက် (၄) ခု (CRUD Operations) ပါဝင်ပါမယ်:
 1. **C**reate: စာအုပ်အသစ် ထည့်ခြင်း (`POST`)
 2. **R**ead: စာအုပ်စာရင်း ကြည့်ခြင်း (`GET`)
 3. **U**pdate: စာအုပ် အချက်အလက် ပြင်ခြင်း (`PUT`)
@@ -15,7 +15,7 @@ description: "Express.js ကို အသုံးပြု၍ စာအုပ�
 
 ## အဆင့် (1): Project Setup
 
-အရင်ဆုံး Project အသစ်တစ်ခု စတင်ပြီး လိုအပ်တဲ့ Package တွေ Install လုပ်ပါမယ်။
+အရင်ဆုံး Project အသစ်တစ်ခု စပြီး လိုအပ်တဲ့ Package တွေ Install လုပ်ပါမယ်:
 
 ```bash
 mkdir book-api
@@ -25,7 +25,7 @@ npm install express
 npm install nodemon --save-dev
 ```
 
-`package.json` ထဲမှာ `"type": "module"` နဲ့ `dev` script လေး ထည့်ပေးပါ။
+`package.json` ထဲမှာ `"type": "module"` နဲ့ `dev` script လေး ထည့်ပေးပါ:
 
 ```json
 {
@@ -40,7 +40,7 @@ npm install nodemon --save-dev
 
 ## အဆင့် (2): API ရေးသားခြင်း
 
-`app.js` ဖိုင်တစ်ခု ဖန်တီးပြီး အောက်ပါ Code တွေကို ရေးပါ။ (Database အစစ် မသုံးသေးဘဲ Array ထဲမှာပဲ ယာယီ သိမ်းထားပါမယ်)။
+`app.js` File တစ်ခု ဆောက်ပြီး အောက်က Code တွေကို ရေးပါ။ (Database အစစ် မသုံးသေးဘဲ Array ထဲမှာပဲ ယာယီ သိမ်းထားပါမယ်):
 
 ```javascript
 // app.js
@@ -81,7 +81,7 @@ app.get('/api/books/:id', (req, res) => {
 // ---------------------------------------------------------
 app.post('/api/books', (req, res) => {
     const newBook = {
-        id: books.length + 1, // ID အသစ် ဖန်တီးခြင်း
+        id: books.length + 1, // ID အသစ် ထည့်ခြင်း
         title: req.body.title,
         author: req.body.author
     };
@@ -89,7 +89,7 @@ app.post('/api/books', (req, res) => {
     // Array ထဲကို ထည့်ခြင်း
     books.push(newBook);
     
-    // Status 201 (Created) နဲ့ အတူ ထည့်လိုက်တဲ့ စာအုပ်ကို ပြန်ပို့ခြင်း
+    // Status 201 (Created) နဲ့အတူ ထည့်လိုက်တဲ့ စာအုပ်ကို ပြန်ပို့ခြင်း
     res.status(201).json(newBook);
 });
 
@@ -104,7 +104,7 @@ app.put('/api/books/:id', (req, res) => {
         return res.status(404).json({ message: "စာအုပ် ရှာမတွေ့ပါ" });
     }
 
-    // အချက်အလက် အသစ်များဖြင့် အစားထိုးခြင်း
+    // အချက်အလက် အသစ်တွေနဲ့ အစားထိုးခြင်း
     book.title = req.body.title || book.title;
     book.author = req.body.author || book.author;
 
@@ -143,9 +143,9 @@ app.listen(PORT, () => {
 
 Terminal မှာ `npm run dev` လို့ ရိုက်ပြီး Server ကို ဖွင့်ပါ။
 
-ဒီ API ကို စမ်းသပ်ဖို့ Browser ကနေ `GET` request တွေကိုပဲ စမ်းလို့ရပါတယ်။ `POST`, `PUT`, `DELETE` တွေကို စမ်းဖို့အတွက် **Postman** သို့မဟုတ် **Thunder Client** (VS Code Extension) လိုမျိုး API Testing Tool တစ်ခုခုကို အသုံးပြုရပါမယ်။
+Browser ကနေဆိုရင် `GET` request တွေကိုပဲ တိုက်ရိုက် စမ်းလို့ရပါတယ်။ `POST`, `PUT`, `DELETE` တွေကို စမ်းဖို့အတွက် **Postman** ဒါမှမဟုတ် **Thunder Client** (VS Code Extension) လိုမျိုး API Testing Tool တစ်ခုခုကို သုံးရပါမယ်။
 
-ဥပမာ - Postman ဖြင့် စာအုပ်အသစ် ထည့်ကြည့်ခြင်း (POST):
+ဥပမာ - Postman နဲ့ စာအုပ်အသစ် ထည့်ကြည့်မယ်ဆိုရင် (POST):
 - URL: `http://localhost:3000/api/books`
 - Method: `POST`
 - Body (JSON):
@@ -158,6 +158,6 @@ Terminal မှာ `npm run dev` လို့ ရိုက်ပြီး Server
 
 ## နိဂုံးချုပ်
 
-ဂုဏ်ယူပါတယ်။ သင်ဟာ Node.js နဲ့ Express.js ကို သုံးပြီး တကယ့် လက်တွေ့အသုံးဝင်တဲ့ REST API တစ်ခုကို ကိုယ်တိုင် ရေးသားနိုင်သွားပါပြီ။ 
+ဂုဏ်ယူပါတယ်။ ခင်ဗျားက Node.js နဲ့ Express.js ကို သုံးပြီး တကယ့် လက်တွေ့အသုံးဝင်တဲ့ REST API တစ်ခုကို ကိုယ်တိုင် ရေးသားနိုင်သွားပါပြီ။
 
-ဒီ Project လေးကို ဆက်ပြီး တိုးချဲ့ချင်ရင် Array အစား **MongoDB** လိုမျိုး တကယ့် Database တစ်ခုခုနဲ့ ချိတ်ဆက်ပြီး Data တွေကို အမြဲတမ်း သိမ်းဆည်းထားနိုင်အောင် ကြိုးစားကြည့်ဖို့ တိုက်တွန်းပါတယ်။ Node.js လောကထဲကို ဝင်ရောက်လာတဲ့အတွက် ကြိုဆိုပါတယ်။
+ဒီ Project လေးကို ဆက်ပြီး တိုးချဲ့ချင်ရင် Array အစား **MongoDB** လိုမျိုး တကယ့် Database တစ်ခုခုနဲ့ ချိတ်ဆက်ပြီး Data တွေ အမြဲတမ်း သိမ်းထားနိုင်အောင် ကြိုးစားကြည့်ဖို့ တိုက်တွန်းပါတယ်။ နောက် Module တွေမှာ Production အဆင့် Middleware၊ Auth နဲ့ Database Connection တွေကို ဆက်လေ့လာသွားရအောင်။

@@ -1,31 +1,31 @@
 ---
 title: "React Server Components (RSC) & Data Fetching"
-description: "React Server Components (RSC) နှင့် Client Components ('use client') တို့၏ ကွာခြားချက်များ၊ Data Fetching နှင့် Caching Strategies"
+description: "React Server Components (RSC) နဲ့ Client Components ('use client') တို့ရဲ့ ကွာခြားချက်တွေ၊ Data Fetching နဲ့ Caching Strategies"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 import Quiz from "@/components/mdx/Quiz";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  Next.js App Router ၏ အနှစ်သာရဖြစ်သော **React Server Components (RSC)** နှင့် **Client Components** တို့၏ ကွာခြားချက်များကို ရှင်းလင်းစွာ ခွဲခြားနိုင်ပြီး၊ Server-side Data Fetching ကို ကျွမ်းကျင်စွာ ပြုလုပ်ရန် ဖြစ်ပါတယ်။
+  Next.js App Router ရဲ့ အဓိက အနှစ်သာရဖြစ်တဲ့ **React Server Components (RSC)** နဲ့ **Client Components** တို့ရဲ့ ကွာခြားချက်တွေကို ရှင်းရှင်းလင်းလင်း ခွဲခြားတတ်ပြီး၊ Server-side Data Fetching ကို ကျွမ်းကျွမ်းကျင်ကျင် သုံးတတ်စေဖို့ ဖြစ်ပါတယ်။
 </Aside>
 
 ## React Server Components (RSC) vs. Client Components
 
-Next.js App Router တွင် Component တိုင်းသည် Default အားဖြင့် **Server Component** ဖြစ်ပါတယ်။
+Next.js App Router မှာ Component တိုင်းဟာ Default အားဖြင့် **Server Component** ဖြစ်ပါတယ်။
 
 | အင်္ဂါရပ် | Server Components (Default) | Client Components (`'use client'`) |
 |---|---|---|
-| **Run ရာနေရာ** | Server ပေါ်တွင်သာ Run သည် (Zero JS bundle to client) | Browser (Client) ပေါ်တွင် Hydrate ဖြစ်သည် |
-| **Direct DB Access** | Database / API Secrets များကို တိုက်ရိုက် ခေါ်ယူနိုင်သည် | Direct DB Access မရပါ (API / Action မှတစ်ဆင့် ခေါ်ရသည်) |
-| **React Hooks** | `useState`, `useEffect`, `onClick` သုံး၍ **မရပါ** | `useState`, `useEffect`, `onClick` သုံး၍ **ရပါသည်** |
-| **Security** | API Keys များ Leak မဖြစ်ဘဲ လုံခြုံသည် | Bundle ထဲ ပါသဖြင့် Public ဖြစ်နိုင်သည် |
+| **Run တဲ့နေရာ** | Server ပေါ်မှာပဲ Run တယ် (Client ဆီ JS bundle မပို့ဘူး) | Browser (Client) ပေါ်မှာ Hydrate ဖြစ်တယ် |
+| **Direct DB Access** | Database / API Secrets တွေကို တိုက်ရိုက် ခေါ်သုံးနိုင်တယ် | Direct DB Access မရပါ (API / Action ကနေတစ်ဆင့် ခေါ်ရတယ်) |
+| **React Hooks** | `useState`, `useEffect`, `onClick` သုံးလို့ **မရပါ** | `useState`, `useEffect`, `onClick` သုံးလို့ **ရပါတယ်** |
+| **Security** | API Keys တွေ Leak မဖြစ်ဘဲ လုံခြုံတယ် | Bundle ထဲ ပါသွားတာကြောင့် Public ဖြစ်နိုင်တယ် |
 
 ---
 
-## 1. Server Component တွင် Data Fetching ပြုလုပ်ပုံ
+## 1. Server Component ထဲမှာ Data Fetching လုပ်ပုံ
 
-`async/await` ကို Component တိုက်ရိုက် တွင် ရေးသားနိုင်ပါတယ်:
+`async/await` ကို Component ထဲမှာ တိုက်ရိုက် ရေးသားနိုင်ပါတယ်:
 
 ```tsx
 // app/users/page.tsx (Server Component)
@@ -35,9 +35,9 @@ interface User {
 }
 
 export default async function UsersPage() {
-  // Server ဘက်မှ တိုက်ရိုက် Fetching ပြုလုပ်ခြင်း
+  // Server ဘက်ကနေ တိုက်ရိုက် Fetching လုပ်တာ
   const res = await fetch("https://jsonplaceholder.typicode.com/users", {
-    next: { revalidate: 3600 }, // 1 နာရီတိုင်း Cache ပြန်လည် Revalidate လုပ်မည်
+    next: { revalidate: 3600 }, // 1 နာရီတိုင်း Cache ကို Revalidate ပြန်လုပ်မယ်
   });
   const users: User[] = await res.json();
 
@@ -58,7 +58,7 @@ export default async function UsersPage() {
 
 ## 2. ဘယ်အချိန်မှာ `'use client'` ကို သုံးရမလဲ?
 
-Interactive ဖြစ်သော Event Handler များ၊ Form Input State များ သို့မဟုတ် Browser APIs (`localStorage`, `window`) များကို သုံးလိုပါက File ၏ အပေါ်ဆုံးတွင် `'use client'` ထည့်သွင်းပေးရပါမည်:
+Interactive ဖြစ်တဲ့ Event Handler တွေ၊ Form Input State တွေ ဒါမှမဟုတ် Browser APIs (`localStorage`, `window`) တွေကို သုံးချင်ရင် File ရဲ့ ထိပ်ဆုံးမှာ `'use client'` ထည့်ပေးရပါမယ်:
 
 ```tsx
 "use client";
@@ -77,7 +77,7 @@ export default function Counter() {
 ```
 
 <Aside title="💡 Best Practice">
-  Component များကို တတ်နိုင်သမျှ **Server Component** အဖြစ်သာ ထားရှိပြီး၊ `onClick` သို့မဟုတ် State လိုအပ်သော ခလုတ်/Form သီးသန့် အစိတ်အပိုင်း သေးသေးလေးများကိုသာ Leaf Client Component အဖြစ် `'use client'` ခွဲထုတ် ရေးသားပါ။
+  Component တွေကို တတ်နိုင်သမျှ **Server Component** အဖြစ်ပဲ ထားပြီး၊ `onClick` ဒါမှမဟုတ် State လိုအပ်တဲ့ ခလုတ်/Form အစိတ်အပိုင်း သေးသေးလေးတွေကိုပဲ Leaf Client Component အဖြစ် `'use client'` ခွဲထုတ် ရေးသားပါ။
 </Aside>
 
 <Quiz
@@ -85,7 +85,7 @@ export default function Counter() {
   title="Next.js Server vs Client Components Quiz"
   questions={[
     {
-      question: "Next.js App Router ထဲတွင် Component တစ်ခု ဖန်တီးလိုက်လျှင် Default အားဖြင့် မည်သည့် Component အမျိုးအစား ဖြစ်သနည်း?",
+      question: "Next.js App Router ထဲမှာ Component တစ်ခု ဖန်တီးလိုက်ရင် Default အားဖြင့် ဘယ် Component အမျိုးအစား ဖြစ်သလဲ?",
       options: [
         "Client Component",
         "Server Component",
@@ -93,10 +93,10 @@ export default function Counter() {
         "Edge Middleware"
       ],
       correctIndex: 1,
-      explanation: "App Router ရှိ app/ folder အတွင်းရှိ Component တိုင်းသည် ထိပ်ဆုံးတွင် 'use client' မရေးသရွေ့ Default အားဖြင့် Server Component ဖြစ်ပါတယ်။"
+      explanation: "App Router ရဲ့ app/ folder ထဲမှာ ရှိတဲ့ Component တိုင်းဟာ ထိပ်ဆုံးမှာ 'use client' မရေးသရွေ့ Default အားဖြင့် Server Component ဖြစ်ပါတယ်။"
     },
     {
-      question: "useState, useEffect သို့မဟုတ် onClick Event handler များ အသုံးပြုလိုလျှင် ဖိုင်၏ ထိပ်ဆုံးတွင် ဘာထည့်ပေးရမည်နည်း?",
+      question: "useState, useEffect ဒါမှမဟုတ် onClick Event handler တွေ အသုံးပြုချင်ရင် File ရဲ့ ထိပ်ဆုံးမှာ ဘာထည့်ပေးရမလဲ?",
       options: [
         "'use server';",
         "'use strict';",
@@ -104,7 +104,7 @@ export default function Counter() {
         "export const dynamic = true;"
       ],
       correctIndex: 2,
-      explanation: "React Hooks (useState, useEffect) နှင့် Browser Event Handlers များသည် Client-side တွင် run ရသောကြောင့် ဖိုင်ထိပ်ဆုံးတွင် 'use client' directive ထည့်ပေးရပါတယ်။"
+      explanation: "React Hooks (useState, useEffect) နဲ့ Browser Event Handlers တွေဟာ Client-side မှာ run ရတာဖြစ်လို့ File ထိပ်ဆုံးမှာ 'use client' directive ထည့်ပေးရပါတယ်။"
     }
   ]}
 />

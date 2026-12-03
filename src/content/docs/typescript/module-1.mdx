@@ -3,11 +3,11 @@ title: "Basic Types"
 description: "TypeScript တွင် အသုံးပြုသော အခြေခံ Data Types များ"
 ---
 
-TypeScript ရဲ့ အဓိက ရည်ရွယ်ချက်က Variable တွေ၊ Function တွေမှာ **"ဘာအမျိုးအစား (Type) လဲ"** ဆိုတာကို အတိအကျ သတ်မှတ်ပေးဖို့ပါ။ အဲ့ဒါကို Type Annotation လို့ ခေါ်ပါတယ်။
+TypeScript ရဲ့ အဓိက ရည်ရွယ်ချက်က Variable တွေ၊ Function တွေမှာ **"ဘာအမျိုးအစား (Type) လဲ"** ဆိုတာကို အတိအကျ သတ်မှတ်ပေးဖို့ပါ။ အဲဒါကို Type Annotation လို့ ခေါ်ပါတယ်။
 
 ---
 
-## 1. အခြေခံ Types များ (Primitives)
+## 1. အခြေခံ Types တွေ (Primitives)
 
 JavaScript မှာ ရှိတဲ့ အခြေခံ Type တွေကို TypeScript မှာ အောက်ပါအတိုင်း သတ်မှတ်လို့ ရပါတယ်။
 
@@ -23,7 +23,7 @@ let price: number = 99.99;
 let isStudent: boolean = true;
 ```
 
-အကယ်၍ သတ်မှတ်ထားတဲ့ Type မဟုတ်တာ သွားထည့်ရင် TypeScript က Error ပြပါလိမ့်မယ်။
+သတ်မှတ်ထားတဲ့ Type မဟုတ်တာ သွားထည့်ရင်တော့ TypeScript က Error ပြပါလိမ့်မယ်။
 
 ```typescript
 let count: number = 10;
@@ -34,7 +34,7 @@ count = "Ten"; // ❌ Error: Type 'string' is not assignable to type 'number'.
 
 ## 2. Type Inference (အလိုအလျောက် သိရှိခြင်း)
 
-TypeScript က အရမ်း စမတ်ကျပါတယ်။ Variable တစ်ခုကို ကြေညာတဲ့အချိန်မှာ တန်ဖိုး (Value) တစ်ခါတည်း ထည့်ပေးလိုက်ရင်၊ အဲ့ဒီ Variable ရဲ့ Type ကို သူဘာသာ အလိုအလျောက် သိသွားပါတယ်။ အဲ့ဒါကို **Type Inference** လို့ ခေါ်ပါတယ်။
+TypeScript က တော်တော် စမတ်ကျပါတယ်။ Variable တစ်ခုကို ကြေညာတဲ့အချိန်မှာ တန်ဖိုး (Value) တစ်ခါတည်း ထည့်ပေးလိုက်ရင်၊ အဲဒီ Variable ရဲ့ Type ကို သူ့ဘာသာ အလိုအလျောက် သိသွားပါတယ်။ အဲဒါကို **Type Inference** လို့ ခေါ်ပါတယ်။
 
 ```typescript
 // : string လို့ ရေးစရာ မလိုပါဘူး။ TypeScript က string မှန်း သိသွားပါပြီ။
@@ -43,7 +43,7 @@ let city = "Yangon";
 city = 123; // ❌ Error: Type 'number' is not assignable to type 'string'.
 ```
 
-ဒါကြောင့် တန်ဖိုး တစ်ခါတည်း ထည့်မယ့် နေရာတွေမှာ Type ကို ကိုယ်တိုင် လိုက်ရေးနေစရာ မလိုပါဘူး။
+ဒီတော့ တန်ဖိုး တစ်ခါတည်း ထည့်မယ့် နေရာတွေမှာ Type ကို ကိုယ်တိုင် လိုက်ရေးနေစရာ မလိုပါဘူး။
 
 ---
 
@@ -73,7 +73,7 @@ numbers.push("Six"); // ❌ Error: Argument of type 'string' is not assignable t
 let something: any = "Hello";
 something = 123;      // ✅ ရပါတယ်
 something = true;     // ✅ ရပါတယ်
-something.push(10);   // ✅ Compile Time မှာ Error မပြပါဘူး (ဒါပေမယ့် Run ရင် Error တက်ပါမယ်)
+something.push(10);   // ✅ Compile Time မှာ Error မပြပါဘူး (ဒါပေမဲ့ Run ရင် Error တက်ပါမယ်)
 ```
 
 **အကြံပြုချက်:** `any` ကို တတ်နိုင်သမျှ မသုံးပါနဲ့။ တကယ်လို့ ဘာ Type လာမလဲ လုံးဝ မသိတဲ့ အခြေအနေမျိုးမှာပဲ သုံးပါ။

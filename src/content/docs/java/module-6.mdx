@@ -1,9 +1,9 @@
 ---
 title: "Exceptions & File Handling"
-description: "Java တွင် အမှားများကို ကိုင်တွယ်ခြင်းနှင့် ဖိုင်များကို အသုံးပြုခြင်း"
+description: "Java တွင် အမှားများကို ကိုင်တွယ်ခြင်းနှင့် File များကို အသုံးပြုခြင်း"
 ---
 
-Program တစ်ခု ရေးတဲ့အခါ အမှား (Error) တွေ ဖြစ်တတ်ပါတယ်။ အဲ့ဒီ အမှားတွေကို စနစ်တကျ မကိုင်တွယ်ရင် Program ကြီး ရပ်သွားပါလိမ့်မယ်။ Java မှာ အဲ့ဒီလို အမှားတွေကို **Exceptions** လို့ ခေါ်ပြီး၊ သူတို့ကို ဘယ်လို ဖြေရှင်းမလဲ ဆိုတာ လေ့လာကြည့်ရအောင်။
+Program တစ်ခု ရေးတဲ့အခါ အမှား (Error) တွေ ဖြစ်တတ်ပါတယ်။ အဲဒီ အမှားတွေကို စနစ်တကျ မကိုင်တွယ်ရင် Program ကြီး ရပ်သွားပါလိမ့်မယ်။ Java မှာ အဲဒီလို အမှားတွေကို **Exceptions** လို့ ခေါ်ပြီး၊ သူတို့ကို ဘယ်လို ဖြေရှင်းမလဲ ဆိုတာ လေ့လာကြည့်ရအောင်။
 
 ---
 
@@ -33,7 +33,7 @@ public class Main {
 
 ## 2. Throw (အမှားကို ကိုယ်တိုင် ဖန်တီးခြင်း)
 
-တစ်ခါတစ်လေမှာ ကိုယ်တိုင် သတ်မှတ်ထားတဲ့ စည်းကမ်းနဲ့ မကိုက်ညီရင် Error တက်စေချင်တာမျိုး ရှိပါတယ်။ အဲ့ဒီအခါ `throw` ကို သုံးပါတယ်။
+တစ်ခါတလေမှာ ကိုယ်တိုင် သတ်မှတ်ထားတဲ့ စည်းကမ်းနဲ့ မကိုက်ညီရင် Error တက်စေချင်တာမျိုး ရှိပါတယ်။ အဲဒီအခါ `throw` ကို သုံးပါတယ်။
 
 ```java
 public class Main {
@@ -55,11 +55,11 @@ public class Main {
 
 ---
 
-## 3. File Handling (ဖိုင်များကို အသုံးပြုခြင်း)
+## 3. File Handling (File တွေကို အသုံးပြုခြင်း)
 
-Java မှာ ဖိုင်တွေကို ဖတ်ဖို့၊ ရေးဖို့၊ ဖျက်ဖို့ `java.io.File` class ကို သုံးပါတယ်။
+Java မှာ File တွေကို ဖတ်ဖို့၊ ရေးဖို့၊ ဖျက်ဖို့ `java.io.File` class ကို သုံးပါတယ်။
 
-### ဖိုင်အသစ် ဖန်တီးခြင်း
+### File အသစ် ဖန်တီးခြင်း
 
 ```java
 import java.io.File;
@@ -70,9 +70,9 @@ public class Main {
         try {
             File myObj = new File("filename.txt");
             if (myObj.createNewFile()) {
-                System.out.println("ဖိုင် ဖန်တီးပြီးပါပြီ: " + myObj.getName());
+                System.out.println("File ဖန်တီးပြီးပါပြီ: " + myObj.getName());
             } else {
-                System.out.println("ဖိုင် ရှိပြီးသားပါ။");
+                System.out.println("File ရှိပြီးသားပါ။");
             }
         } catch (IOException e) {
             System.out.println("အမှားဖြစ်သွားပါတယ်။");
@@ -82,7 +82,7 @@ public class Main {
 }
 ```
 
-### ဖိုင်ထဲသို့ စာရေးခြင်း
+### File ထဲ စာရေးခြင်း
 
 ```java
 import java.io.FileWriter;
@@ -103,7 +103,7 @@ public class Main {
 }
 ```
 
-### ဖိုင်ထဲမှ စာဖတ်ခြင်း
+### File ထဲက စာဖတ်ခြင်း
 
 ```java
 import java.io.File;
@@ -123,14 +123,14 @@ public class Main {
             }
             myReader.close();
         } catch (FileNotFoundException e) {
-            System.out.println("ဖိုင် ရှာမတွေ့ပါ။");
+            System.out.println("File ရှာမတွေ့ပါ။");
             e.printStackTrace();
         }
     }
 }
 ```
 
-### ဖိုင်ကို ဖျက်ခြင်း
+### File ကို ဖျက်ခြင်း
 
 ```java
 import java.io.File;
@@ -139,9 +139,9 @@ public class Main {
     public static void main(String[] args) {
         File myObj = new File("filename.txt");
         if (myObj.delete()) {
-            System.out.println("ဖျက်လိုက်တဲ့ ဖိုင်: " + myObj.getName());
+            System.out.println("ဖျက်လိုက်တဲ့ File: " + myObj.getName());
         } else {
-            System.out.println("ဖိုင် ဖျက်လို့ မရပါ။");
+            System.out.println("File ဖျက်လို့ မရပါ။");
         }
     }
 }

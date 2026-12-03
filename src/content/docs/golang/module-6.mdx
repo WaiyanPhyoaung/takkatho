@@ -20,7 +20,7 @@ type Circle struct {
     Radius float64
 }
 
-// Circle အတွက် Area Method ရေးခြင်း (Shape Interface ကို အလိုအလျောက် လိုက်နာသွားသည်)
+// Circle အတွက် Area Method ရေးခြင်း (Shape Interface ကို အလိုအလျောက် လိုက်နာသွားတယ်)
 func (c Circle) Area() float64 {
     return 3.14 * c.Radius * c.Radius
 }
@@ -35,7 +35,7 @@ func (r Rectangle) Area() float64 {
     return r.Width * r.Height
 }
 
-// Interface ကို အသုံးပြုသော Function
+// Interface ကို အသုံးပြုတဲ့ Function
 func printArea(s Shape) {
     fmt.Println("Area:", s.Area())
 }
@@ -49,7 +49,7 @@ func main() {
 }
 ```
 
-## Error Handling (အမှားများကို ကိုင်တွယ်ခြင်း)
+## Error Handling (အမှားတွေကို ကိုင်တွယ်ခြင်း)
 
 Go မှာ `try-catch` လိုမျိုး Exception Handling မရှိပါဘူး။ အဲဒီအစား Error တွေကို ပုံမှန် Return Value တစ်ခုအနေနဲ့ ပြန်ပေးပါတယ်။
 
@@ -59,19 +59,19 @@ import (
     "fmt"
 )
 
-// Error ပြန်ပေးနိုင်သော Function
+// Error ပြန်ပေးနိုင်တဲ့ Function
 func divide(a, b float64) (float64, error) {
     if b == 0 {
         // Error အသစ် ဖန်တီးခြင်း
         return 0, errors.New("cannot divide by zero")
     }
-    return a / b, nil // nil ဆိုသည်မှာ Error မရှိပါ ဟုဆိုလိုသည်
+    return a / b, nil // nil ဆိုတာ Error မရှိဘူးလို့ ဆိုလိုတာပါ
 }
 
 func main() {
     result, err := divide(10, 0)
     
-    // Error ရှိမရှိ စစ်ဆေးခြင်း (Go တွင် အလွန်အသုံးများသော ပုံစံ)
+    // Error ရှိမရှိ စစ်ဆေးခြင်း (Go မှာ တော်တော် အသုံးများတဲ့ ပုံစံ)
     if err != nil {
         fmt.Println("Error:", err)
         return
@@ -81,6 +81,6 @@ func main() {
 }
 ```
 
-<Aside type="tip" title="Go ၏ ရွှေစည်းမျဉ်း">
+<Aside type="tip" title="Go ရဲ့ ရွှေစည်းမျဉ်း">
 `if err != nil { ... }` ဆိုတဲ့ စာကြောင်းဟာ Go Code တွေမှာ အများဆုံး တွေ့ရမယ့် စာကြောင်းပါ။ Error တွေကို လျစ်လျူမရှုဘဲ ချက်ချင်း ဖြေရှင်းဖို့ Go က အားပေးပါတယ်။
 </Aside>

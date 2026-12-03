@@ -1,12 +1,12 @@
 ---
 title: "Capstone Project: E-commerce Automation System အပြည့်အစုံ"
-description: "n8n Course တစ်ခုလုံး၏ သင်ခန်းစာများကို ပေါင်းစပ်၍ Production-grade E-commerce Automation System ကြီး (Order Processing, Sales Report & AI Support) တည်ဆောက်ခြင်း"
+description: "n8n Course တစ်ခုလုံးရဲ့ သင်ခန်းစာတွေကို ပေါင်းစပ်ပြီး Production-grade E-commerce Automation System (Order Processing, Sales Report & AI Support) တည်ဆောက်ပုံ"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  EP0 မှ EP10 အထိ သင်ယူခဲ့သော သင်ခန်းစာများ (Triggers, Data Transformation, Telegram API, Sub-workflows, Error Handling, AI Agents, Database Transactions နှင့် Self-hosting) အားလုံးကို ပေါင်းစပ်၍ **Full E-commerce System ကြီး** အဖြစ် Architecture ရေးဆွဲ တည်ဆောက်ရန် ဖြစ်ပါတယ်။
+  EP0 ကနေ EP10 အထိ သင်ယူခဲ့တဲ့ သင်ခန်းစာတွေ (Triggers, Data Transformation, Telegram API, Sub-workflows, Error Handling, AI Agents, Database Transactions နဲ့ Self-hosting) အားလုံးကို ပေါင်းစပ်ပြီး **Full E-commerce System ကြီး** အဖြစ် Architecture ဆွဲ တည်ဆောက်ကြည့်ဖို့ ဖြစ်ပါတယ်။
 </Aside>
 
 ## Integrated System Architecture Map
@@ -43,28 +43,28 @@ graph TD
 
 ## 1. Workflow 1: Multi-Channel Order Processing
 
-- **Multi-channel Intake:** Telegram Bot, Website Form Webhook နှင့် TikTok Shop Partner Center API အသီးသီးမှ ဝင်ရောက်လာသော အော်ဒါများကို **Merge Node (Append Mode)** ဖြင့် စုစည်းပါ။
-- **Format Standardizer:** EP6 တွင် ဖန်တီးခဲ့သော **Execute Sub-workflow (Core: Format MM Phone)** ကို ခေါ်ယူ၍ ဖုန်းနံပါတ်များကို `+959...` ပုံစံဖြင့် Standardize ပြုလုပ်ပါ။
-- **Validation & Exception Handling:** IF Node ဖြင့် စစ်ဆေး၍ Data ချို့ယွင်းပါက Backup Sheet သို့ ပို့ဆောင်ပြီး၊ ပြည့်စုံပါက Amount > 50,000 MMK မဟုတ် စစ်ဆေး၍ VIP/Standard Tag တပ်ပါ။
-- **Atomic Database Transaction:** EP9 အတိုင်း Database (PostgreSQL/MySQL) သို့ `START TRANSACTION; INSERT INTO orders ... UPDATE products SET stock = stock - 1; COMMIT;` ပြုလုပ်ပါ။
+- **Multi-channel Intake:** Telegram Bot, Website Form Webhook နဲ့ TikTok Shop Partner Center API အသီးသီးက ဝင်လာတဲ့ Order တွေကို **Merge Node (Append Mode)** နဲ့ စုစည်းပါ။
+- **Format Standardizer:** EP6 မှာ ဆောက်ခဲ့တဲ့ **Execute Sub-workflow (Core: Format MM Phone)** ကို လှမ်းခေါ်ပြီး ဖုန်းနံပါတ်တွေကို `+959...` ပုံစံ တူညီအောင် ပြောင်းပါ။
+- **Validation & Exception Handling:** IF Node နဲ့ စစ်ပြီး Data မပြည့်စုံရင် Backup Sheet ဆီ ပို့ထားပါ။ ပြည့်စုံရင်တော့ Amount > 50,000 MMK ဟုတ်မဟုတ် စစ်ပြီး VIP/Standard Tag တပ်ပါ။
+- **Atomic Database Transaction:** EP9 အတိုင်း Database (PostgreSQL/MySQL) ထဲကို `START TRANSACTION; INSERT INTO orders ... UPDATE products SET stock = stock - 1; COMMIT;` နဲ့ သိမ်းပါ။
 
 ---
 
 ## 2. Workflow 2: Daily Sales Summary Report
 
-- **Schedule Trigger:** `Cron: 0 8 * * 1-6` (တနင်္လာ မှ စနေ၊ မနက် ၈ နာရီ)
-- **Database Query:** မနေ့က ရောင်းရသော Order အကြောင်းရေ၊ တန်ဖိုး စုစုပေါင်းနှင့် Top Selling Items များကို SQL ဖြင့် Query ဆွဲပါ။
-- **AI Executive Summary:** Gemini Chat Model ဖြင့် Data ကို ပို့ပေးပြီး မနက်ခင်းအတွက် အချက် ၂ ချက် အနှစ်ချုပ် ခိုင်းစေပါ။
-- **Multi-channel Dispatch:** တတ်ကြွစွာ ရရှိလာသော Report ကို Management Team ထံ HTML Email နှင့် Telegram Group သို့ အလိုအလျောက် ပို့ဆောင်ပေးပါ။
+- **Schedule Trigger:** `Cron: 0 8 * * 1-6` (တနင်္လာ ကနေ စနေ၊ မနက် ၈ နာရီ)
+- **Database Query:** မနေ့က ရောင်းရတဲ့ Order အရေအတွက်၊ တန်ဖိုး စုစုပေါင်းနဲ့ Top Selling Items တွေကို SQL နဲ့ Query ဆွဲပါ။
+- **AI Executive Summary:** Gemini Chat Model ဆီ Data ပို့ပေးပြီး မနက်ခင်းအတွက် အနှစ်ချုပ် အချက် ၂ ချက် ထုတ်ခိုင်းပါ။
+- **Multi-channel Dispatch:** ထွက်လာတဲ့ Report ကို Management Team ဆီ HTML Email နဲ့ Telegram Group ကနေ အလိုအလျောက် ပို့ပေးပါ။
 
 ---
 
 ## 3. Workflow 3: Multi-Channel AI Support (Hybrid Pattern)
 
-- **Input Ingestion:** Telegram Inquiry နှင့် TikTok Business API Comment Webhook များ အားလုံးကို လက်ခံပါ။
-- **Sentiment Analysis:** AI ဖြင့် မက်ဆေ့ချ်၏ Sentiment ကို စစ်ဆေးပါ:
-  - **Negative Sentiment (စိတ်ဆိုးမကျေနပ်မှု):** Telegram Admin Alert သို့ ချက်ချင်း လွှဲပြောင်း၍ **Human-in-the-Loop Approval** တောင်းခံပါ။
-  - **Positive / Standard Inquiry:** EP8 ၏ **AI Support Agent** (Order Lookup, Stock Check, FAQ Tools ပါဝင်သော) ထံသို့ လွှဲပြောင်း၍ Auto-Reply ပို့စေပြီး CRM Database တွင် Log ရေးသွင်းပါ။
+- **Input Ingestion:** Telegram Inquiry နဲ့ TikTok Business API Comment Webhook တွေ အားလုံးကို လက်ခံပါ။
+- **Sentiment Analysis:** AI နဲ့ Message ရဲ့ ခံစားချက် (Sentiment) ကို စစ်ပါ:
+  - **Negative Sentiment (စိတ်ဆိုးမကျေနပ်မှု):** Telegram Admin Alert ဆီ ချက်ချင်း လွှဲပေးပြီး **Human-in-the-Loop Approval** တောင်းခံပါ။
+  - **Positive / Standard Inquiry:** EP8 ရဲ့ **AI Support Agent** (Order Lookup, Stock Check, FAQ Tools ပါပြီးသား) ဆီ လွှဲပြီး Auto-Reply ပို့ခိုင်းကာ CRM Database ထဲ Log သိမ်းပါ။
 
 ---
 

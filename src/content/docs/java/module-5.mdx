@@ -6,13 +6,13 @@ description: "Java တွင် Data များကို စနစ်တကျ
 import ContentImage from "@/components/Content-image.astro";
 import collectionsFramework from "@/assets/java/collections-framework.svg";
 
-Data အများကြီးကို သိမ်းချင်တဲ့အခါ Array တွေကို သုံးလို့ရပေမယ့်၊ Array တွေက အရွယ်အစား (Size) ကို ကြိုသတ်မှတ်ပေးရပြီး နောက်မှ ပြင်လို့မရတဲ့ အားနည်းချက် ရှိပါတယ်။ အဲ့ဒီ ပြဿနာကို ဖြေရှင်းဖို့ Java က **Collections Framework** ဆိုတာကို ထည့်ပေးထားပါတယ်။
+Data အများကြီးကို သိမ်းချင်တဲ့အခါ Array တွေကို သုံးလို့ရပေမဲ့၊ Array တွေက အရွယ်အစား (Size) ကို ကြိုသတ်မှတ်ပေးရပြီး နောက်မှ ပြင်လို့မရတဲ့ အားနည်းချက် ရှိပါတယ်။ အဲဒီ ပြဿနာကို ဖြေရှင်းဖို့ Java က **Collections Framework** ဆိုတာကို ထည့်ပေးထားပါတယ်။
 
 <ContentImage src={collectionsFramework} alt="Java Collections Framework" />
 
 ---
 
-## 1. ArrayList (အရွယ်အစား ပြောင်းလဲနိုင်သော စာရင်း)
+## 1. ArrayList (အရွယ်အစား ပြောင်းလဲနိုင်တဲ့ စာရင်း)
 
 Python ရဲ့ List နဲ့ အတူတူပါပဲ။ Data တွေကို အစီအစဉ်တကျ သိမ်းပေးပြီး၊ လိုသလောက် အတိုးအလျှော့ လုပ်လို့ ရပါတယ်။
 
@@ -46,7 +46,7 @@ public class Main {
 
 ---
 
-## 2. HashMap (Key-Value ဖြင့် သိမ်းဆည်းခြင်း)
+## 2. HashMap (Key-Value နဲ့ သိမ်းဆည်းခြင်း)
 
 Python ရဲ့ Dictionary နဲ့ အတူတူပါပဲ။ Data တွေကို နာမည် (Key) နဲ့ တန်ဖိုး (Value) တွဲပြီး သိမ်းပါတယ်။
 
@@ -79,9 +79,9 @@ public class Main {
 
 ---
 
-## 3. HashSet (တူညီတာ မပါသော စုစည်းမှု)
+## 3. HashSet (တူညီတာ မပါတဲ့ စုစည်းမှု)
 
-Data တွေကို စုသိမ်းပေးပေမယ့်၊ **တူညီတဲ့ Data နှစ်ခု လုံးဝ မပါနိုင်ပါဘူး**။ အစဉ်လိုက်လည်း မရှိပါဘူး။
+Data တွေကို စုသိမ်းပေးပေမဲ့၊ **တူညီတဲ့ Data နှစ်ခု လုံးဝ မပါနိုင်ပါဘူး**။ အစဉ်လိုက်လည်း မရှိပါဘူး။
 
 ```java
 import java.util.HashSet;
@@ -92,7 +92,7 @@ public class Main {
         
         fruits.add("Apple");
         fruits.add("Banana");
-        fruits.add("Apple"); // ဒါကို ထပ်ထည့်ပေမယ့် လက်မခံပါဘူး
+        fruits.add("Apple"); // ဒါကို ထပ်ထည့်ပေမဲ့ လက်မခံပါဘူး
         
         System.out.println(fruits); // [Apple, Banana] ပဲ ထွက်ပါမယ်
         
@@ -106,7 +106,7 @@ public class Main {
 
 ## Wrapper Classes အကြောင်း သိကောင်းစရာ
 
-Collections တွေ (ArrayList, HashMap စတာတွေ) ထဲမှာ `int`, `double`, `boolean` စတဲ့ Primitive Type တွေကို တိုက်ရိုက် ထည့်လို့ မရပါဘူး။ အဲ့ဒီအစား သူတို့ရဲ့ Object ပုံစံဖြစ်တဲ့ **Wrapper Classes** တွေကို သုံးပေးရပါတယ်။
+Collections တွေ (ArrayList, HashMap စတာတွေ) ထဲမှာ `int`, `double`, `boolean` စတဲ့ Primitive Type တွေကို တိုက်ရိုက် ထည့်လို့ မရပါဘူး။ အဲဒီအစား သူတို့ရဲ့ Object ပုံစံဖြစ်တဲ့ **Wrapper Classes** တွေကို သုံးပေးရပါတယ်။
 
 - `int` အစား `Integer`
 - `double` အစား `Double`

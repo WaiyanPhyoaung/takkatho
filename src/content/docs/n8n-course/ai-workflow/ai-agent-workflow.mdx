@@ -1,12 +1,12 @@
 ---
-title: "AI Agent ဆောက်ခြင်းနှင့် Hybrid Workflow တည်ဆောက်နည်း"
-description: "AI Agent တွင် Tools များ၊ Memory များ တပ်ဆင်ခြင်းနှင့် Telegram Deterministic System အတွင်းသို့ AI Agent ကို Hybrid ထည့်သွင်း တည်ဆောက်ခြင်း"
+title: "AI Agent ဆောက်နည်းနဲ့ Hybrid Workflow တည်ဆောက်ပုံ"
+description: "AI Agent မှာ Tools တွေ၊ Memory တွေ ချိတ်ပုံနဲ့ Telegram Deterministic System ထဲ AI Agent ကို Hybrid ထည့်သွင်းတည်ဆောက်ပုံ"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  Customer Support အတွက် **AI Agent** တစ်ခု တည်ဆောက်ပြီး၊ ထို Agent ကို Telegram Webhook၊ Human Approval Gate နှင့် CRM Updates ပါဝင်သော **Deterministic Hybrid Workflow** အတွင်းသို့ စနစ်တကျ ထည့်သွင်း တည်ဆောက်ရန် ဖြစ်ပါတယ်။
+  Customer Support အတွက် **AI Agent** တစ်ခု ဆောက်ပြီး အဲဒီ Agent ကို Telegram Webhook၊ Human Approval Gate နဲ့ CRM Updates တွေ ပါတဲ့ **Deterministic Hybrid Workflow** ထဲမှာ စနစ်တကျ ပေါင်းစပ်တည်ဆောက်နိုင်ဖို့ ဖြစ်ပါတယ်။
 </Aside>
 
 ## Hybrid Architecture (EP0 Pattern)
@@ -24,27 +24,27 @@ graph TD
 
 ---
 
-## 1. AI Agent တွင် ပါဝင်သော Tools ၃ ခု
+## 1. AI Agent မှာ ပါဝင်မယ့် Tools ၃ ခု
 
-AI Agent ထံသို့ အောက်ပါ **Custom Tools (Sub-workflows)** များကို ချိတ်ဆက်ပေးရပါမည်:
+AI Agent ဆီ အောက်က **Custom Tools (Sub-workflows)** တွေကို ချိတ်ပေးထားရပါမယ်:
 
-1. **Order Lookup Tool (Sub-workflow):** Customer ၏ Order ID ဖြင့် Database / Sheets တွင် Status သွားရောက် စစ်ဆေးခြင်း။
-2. **Product Search Tool (Sub-workflow):** ပစ္စည်း ရရှိနိုင်မှု (Stock) နှင့် ဈေးနှုန်းများကို ရှာဖွေပေးခြင်း။
-3. **FAQ Tool (Vector Store / RAG):** ဆိုင်၏ ပို့ဆောင်ခနှင့် ပိတ်ရက် Policy များကို ပြန်လည် ဖြေကြားပေးခြင်း။
+1. **Order Lookup Tool (Sub-workflow):** Customer ရဲ့ Order ID နဲ့ Database / Sheets မှာ Status သွားစစ်ပေးတာ။
+2. **Product Search Tool (Sub-workflow):** ပစ္စည်း Stock ကျန်မကျန် နဲ့ ဈေးနှုန်းတွေ ရှာပေးတာ။
+3. **FAQ Tool (Vector Store / RAG):** ဆိုင်ရဲ့ ပို့ဆောင်ခနဲ့ ပိတ်ရက် Policy တွေကို ဖြေပေးတာ။
 
 ---
 
-## 2. Agent ကို Hybrid Workflow တွင် တပ်ဆင်ခြင်း
+## 2. Agent ကို Hybrid Workflow ထဲ ထည့်သွင်းချိတ်ဆက်ခြင်း
 
-1. **Telegram Trigger Node:** Customer မက်ဆေ့ချ်များ လက်ခံခြင်း။
-2. **Deterministic Logging Node:** ဝင်ရောက်လာသော မက်ဆေ့ချ်တိုင်းကို Database သို့ ရေးသွင်းခြင်း (AI မရောက်မီ ကြိုတင် လော့ဂ်ယူခြင်း)။
+1. **Telegram Trigger Node:** Customer Message တွေ လက်ခံမယ်။
+2. **Deterministic Logging Node:** ဝင်လာတဲ့ Message တိုင်းကို AI ဆီ မပို့ခင် Database ထဲ အရင် Log သိမ်းမယ်။
 3. **AI Agent Node:**
-   - **Chat Model:** `claude-haiku-4-5-20251001` သို့မဟုတ် `gpt-4o-mini`
+   - **Chat Model:** `claude-haiku-4-5-20251001` ဒါမှမဟုတ် `gpt-4o-mini`
    - **Memory:** Simple Memory (`Session ID = {{ $json.message.chat.id }}`)
    - **Tools:** Order Lookup, Product Search, FAQ
 4. **IF Node (Human Approval Gate):**
-   - AI Agent ၏ တုံ့ပြန်မှုတွင် Refund (ငွေပြန်အမ်းခြင်း) သို့မဟုတ် Order Cancellation ပါဝင်ပါက **Telegram Admin Group** သို့ "Approve/Reject" ခလုတ်ဖြင့် စာပို့၍ လူကိုယ်တိုင် အတည်ပြုချက် တောင်းခံပါ။
-5. **Auto Send & CRM Update:** Admin အတည်ပြုပါက သို့မဟုတ် ပုံမှန် မေးခွန်း ဖြစ်ပါက Customer ထံသို့ Auto-Reply ပို့ဆောင်ပြီး CRM (Notion / Google Sheets) တွင် Log အဆင့်မြှင့်ပါ။
+   - AI Agent ရဲ့ တုံ့ပြန်ချက်ထဲမှာ Refund (ငွေပြန်အမ်းခြင်း) ဒါမှမဟုတ် Order Cancel လုပ်တာမျိုး ပါလာရင် **Telegram Admin Group** ဆီ "Approve/Reject" ခလုတ်နဲ့ စာပို့ပြီး လူကိုယ်တိုင် အတည်ပြုချက် တောင်းပါ။
+5. **Auto Send & CRM Update:** Admin အတည်ပြုပြီးရင် (ဒါမှမဟုတ် ပုံမှန် မေးခွန်းဆိုရင်) Customer ဆီ Auto-Reply ပို့ပြီး CRM (Notion / Google Sheets) ထဲမှာ Log Update လုပ်ပါ။
 
 ---
 
@@ -52,6 +52,6 @@ AI Agent ထံသို့ အောက်ပါ **Custom Tools (Sub-workflows)
 
 | နှိုင်းယှဉ်ချက် | Pure Agent-Everything System | Hybrid System (Recommended) |
 |---|---|---|
-| **တုံ့ပြန်မှု ကြာချိန် (Latency)** | ~၅ - ၈ စက္ကန့် (နှေးကွေး) | ~၁.၅ - ၂.၅ စက္ကန့် (အလွန် မြန်ဆန်) |
+| **တုံ့ပြန်ချိန် (Latency)** | ~၅ - ၈ စက္ကန့် (နှေး) | ~၁.၅ - ၂.၅ စက္ကန့် (အရမ်း မြန်) |
 | **API Cost ကုန်ကျစရိတ်** | $0.05 / Message | $0.002 / Message (၂၅ ဆ သက်သာ) |
 | **တည်ငြိမ်မှု (Reliability)** | Non-deterministic (အမှား ပါနိုင်) | ၉၉.၉% Deterministic & Safe |

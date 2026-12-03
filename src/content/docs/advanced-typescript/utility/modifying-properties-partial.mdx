@@ -31,7 +31,7 @@ function updateUser(userId: number, updates: Partial<UserProfile>) {
   console.log(\`Updating user \${userId} with:\`, updates);
 }
 
-// userId 1 ကို username တစ်ခုတည်း ပြင်ဖို့ ပို့လိုက်တယ် (အခြားအချက်အလက်တွေ ပို့စရာမလိုဘူး)
+// userId 1 ကို username တစ်ခုတည်း ပြင်ဖို့ ပို့လိုက်တယ် (တခြားအချက်အလက်တွေ ပို့စရာမလိုဘူး)
 updateUser(1, { username: "new_username" });
 
 // userId 2 ကို email နဲ့ isActive နှစ်ခုကို ပြင်ဖို့ ပို့လိုက်တယ်
@@ -40,7 +40,7 @@ updateUser(2, { email: "new@example.com", isActive: false });
 // updateUser(3, { unknownProperty: "test" }); // Error ပြပါလိမ့်မယ်။ unknownProperty ဆိုတာ UserProfile ထဲမှာ လုံးဝ မရှိလို့ပါ!
 `
 
-ဒီ Utility Type ဥပမာတွေ အကုန်လုံးအတွက် အခြေခံ အသုံးပြုမယ့် `UserProfile` Type လေးတစ်ခုကို အရင်ဆုံး သတ်မှတ်ထားရအောင်။
+ဒီ Utility Type ဥပမာတွေ အကုန်လုံးအတွက် အခြေခံ သုံးမယ့် `UserProfile` Type လေးတစ်ခုကို အရင်ဆုံး သတ်မှတ်ထားရအောင်။
 
 <Code lang="typescript" code={userprofile} title="index.ts" />
 
@@ -52,6 +52,6 @@ updateUser(2, { email: "new@example.com", isActive: false });
 
 <Code lang="typescript" code={partial} title="index.ts" />
 
-- **ဘယ်လိုနေရာမှာ သုံးသလဲ**: User ရဲ့ အချက်အလက်တွေကို အကုန်လုံး မဟုတ်ဘဲ တစ်စိတ်တစ်ပိုင်းပဲ ပြင်ဆင် (Update) တဲ့ Function မျိုးတွေအတွက် အရမ်း အသုံးဝင်ပါတယ်။ မလိုအပ်တဲ့ Fields တွေကို ချန်ထားခဲ့ပြီး၊ ကိုယ် ပြင်ဆင်ချင်တဲ့ Field (အချက်အလက်) လေးတွေကိုပဲ ရွေးချယ် ပို့ပေးလို့ ရသွားတာပေါ့။
+- **ဘယ်လိုနေရာမှာ သုံးသလဲ**: User ရဲ့ အချက်အလက်တွေကို အကုန်လုံး မဟုတ်ဘဲ တစ်စိတ်တစ်ပိုင်းပဲ ပြင်ဆင် (Update) တဲ့ Function မျိုးတွေအတွက် အရမ်း အသုံးဝင်ပါတယ်။ မလိုအပ်တဲ့ Fields တွေကို ချန်ထားခဲ့ပြီး ကိုယ် ပြင်ချင်တဲ့ Field (အချက်အလက်) လေးတွေကိုပဲ ရွေးပို့ပေးလို့ ရသွားတာပေါ့။
 
 <Code lang="typescript" code={usage} title="index.ts" />

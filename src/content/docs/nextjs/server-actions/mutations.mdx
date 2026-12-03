@@ -1,17 +1,17 @@
 ---
 title: "Server Actions & Data Mutations"
-description: "Next.js Server Actions၊ Form Submissions၊ Data Mutations၊ `revalidatePath` နှင့် Cache Invalidation"
+description: "Next.js Server Actions၊ Form Submissions၊ Data Mutations၊ `revalidatePath` နဲ့ Cache Invalidation"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  API Route များ သီးသန့် ရေးစရာ မလိုဘဲ Form Submission နှင့် Data Mutations များကို Server ပေါ်တွင် တိုက်ရိုက် လုံခြုံစွာ လုပ်ဆောင်ပေးသည့် **Server Actions** သဘောတရားကို လေ့လာသွားရန် ဖြစ်ပါတယ်။
+  API Route တွေ သီးသန့် ရေးစရာ မလိုဘဲ Form Submission နဲ့ Data Mutations တွေကို Server ပေါ်မှာ တိုက်ရိုက် လုံခြုံစွာ လုပ်ဆောင်ပေးတဲ့ **Server Actions** သဘောတရားကို လေ့လာသွားဖို့ ဖြစ်ပါတယ်။
 </Aside>
 
 ## Server Actions ဆိုတာ ဘာလဲ?
 
-**Server Actions** ဆိုသည်မှာ Server ပေါ်တွင် အလုပ်လုပ်သော `async` Function များ ဖြစ်ပြီး၊ Client Component သို့မဟုတ် ရိုးရိုး `<form>` ၏ `action` attribute မှတစ်ဆင့် တိုက်ရိုက် လှမ်းခေါ် စေခိုင်းနိုင်သော နည်းပညာ ဖြစ်ပါတယ်။
+**Server Actions** ဆိုတာက Server ပေါ်မှာ အလုပ်လုပ်တဲ့ `async` Function တွေ ဖြစ်ပြီး၊ Client Component ဒါမှမဟုတ် ရိုးရိုး `<form>` ရဲ့ `action` attribute ကနေတစ်ဆင့် တိုက်ရိုက် လှမ်းခေါ်သုံးနိုင်တဲ့ နည်းပညာ ဖြစ်ပါတယ်။
 
 ```mermaid
 graph LR
@@ -25,7 +25,7 @@ graph LR
 
 ## 1. Server Action ရေးသားနည်း ဥပမာ
 
-`'use server'` directive ကို သုံး၍ Action ဖန်တီးပါမည်:
+`'use server'` directive ကို သုံးပြီး Action ဖန်တီးကြည့်ရအောင်:
 
 ```typescript
 // app/actions/create-post.ts
@@ -37,21 +37,21 @@ export async function createPost(formData: FormData) {
   const title = formData.get("title") as string;
   const content = formData.get("content") as string;
 
-  // 1. Database တွင် Data ရေးသွင်းခြင်း (Prisma / SQL)
+  // 1. Database ထဲမှာ Data ရေးသွင်းတာ (Prisma / SQL)
   await db.post.create({
     data: { title, content },
   });
 
-  // 2. Cache Invalidation ( UI ကို အလိုအလျောက် Update ဖြစ်စေရန်)
+  // 2. Cache Invalidation (UI ကို အလိုအလျောက် Update ဖြစ်စေဖို့)
   revalidatePath("/posts");
 }
 ```
 
 ---
 
-## 2. HTML `<form>` တွင် Server Action ကို တိုက်ရိုက် သုံးစွဲခြင်း
+## 2. HTML `<form>` ထဲမှာ Server Action ကို တိုက်ရိုက် သုံးစွဲခြင်း
 
-Progressive Enhancement ရရှိသဖြင့် JavaScript ပိတ်ထားလျှင်ပင် Form Submission အလုပ်လုပ်ပါသည်:
+Progressive Enhancement ရတာကြောင့် JavaScript ပိတ်ထားရင်တောင် Form Submission က အလုပ်လုပ်ပါတယ်:
 
 ```tsx
 // app/posts/new/page.tsx
@@ -85,7 +85,7 @@ export default function NewPostPage() {
 
 ## 3. Pending State & Action Feedback (`useActionState`)
 
-Form Submit ပြုလုပ်စဉ် Loading Spinner အသုံးပြုလိုပါက React ၏ `useActionState` Hook ဖြင့် သုံးစွဲနိုင်ပါတယ်:
+Form Submit လုပ်နေချိန် Loading Spinner ပြချင်ရင် React ရဲ့ `useActionState` Hook နဲ့ တွဲသုံးနိုင်ပါတယ်:
 
 ```tsx
 "use client";

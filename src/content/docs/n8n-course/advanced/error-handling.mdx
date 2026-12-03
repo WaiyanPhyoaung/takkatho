@@ -1,19 +1,19 @@
 ---
 title: "Error Handling & Robust Workflows (မှားရင်ဘာဖြစ်မလဲ)"
-description: "n8n Workflow များ မကျိုးမပျက်ဘဲ တည်ငြိမ်စေရန် Error Handling Strategy ၃ မျိုး၊ Retry Mechanisms နှင့် Global Error Trigger Telegram System"
+description: "n8n Workflow တွေ မပြတ်တောက်ဘဲ တည်ငြိမ်စေဖို့ Error Handling Strategy ၃ မျိုး၊ Retry Mechanisms နဲ့ Global Error Trigger Telegram System"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  Third-party API များ ခဏတာ Down သွားခြင်း သို့မဟုတ် Network Error ဖြစ်ပေါ်လာပါက Workflow မကျိုးဘဲ ဆက်လက် အလုပ်လုပ်နိုင်ရန် **Error Handling Strategy ၃ မျိုး** နှင့် **Global Error Trigger System** ကို တည်ဆောက်သွားရန် ဖြစ်ပါတယ်။
+  Third-party API တွေ ခဏ Down သွားတာ ဒါမှမဟုတ် Network Error တက်လာတဲ့အခါ Workflow တစ်ခုလုံး ရပ်မသွားဘဲ ဆက်အလုပ်လုပ်နိုင်အောင် **Error Handling Strategy ၃ မျိုး** နဲ့ **Global Error Trigger System** ကို တည်ဆောက်သွားပါမယ်။
 </Aside>
 
-## ဘာကြောင့် Error Handling လိုအပ်သလဲ?
+## ဘာကြောင့် Error Handling လိုအပ်တာလဲ?
 
-"Everything Fails, All the Time" (Amazon CTO Werner Vogels ၏ စကားအတိုင်း) Production စနစ်များတွင် Network Timeout, API 503 Overload သို့မဟုတ် Credential Throttling များ အမြဲ ဖြစ်ပေါ်နိုင်ပါတယ်။
+"Everything Fails, All the Time" (Amazon CTO Werner Vogels ရဲ့ စကားအတိုင်း) Production စနစ်တွေမှာ Network Timeout, API 503 Overload ဒါမှမဟုတ် Rate Limit တွေက အချိန်မရွေး ဖြစ်နိုင်ပါတယ်။
 
-Error Handling မပါဝင်ပါက Node တစ်ခု Crash ဖြစ်သည်နှင့် Workflow တစ်ခုလုံး ရပ်တန့်သွားပြီး အဓိက Data များ ပျောက်ဆုံးသွားနိုင်ပါတယ်။
+Error Handling မထည့်ထားရင် Node တစ်ခု Crash ဖြစ်တာနဲ့ Workflow တစ်ခုလုံး ရပ်သွားပြီး အရေးကြီး Data တွေ ပျောက်သွားနိုင်ပါတယ်။
 
 ---
 
@@ -30,12 +30,12 @@ graph TD
 ```
 
 ### Strategy 1: Continue on Fail / Error Output Port (အကောင်းဆုံး နည်းလမ်း)
-- Node ရဲ့ `Settings` -> `On Error` တွင် **Continue Using Error Output** ကို ရွေးပါ။
-- Node ၏ ညာဘက်တွင် Output ၂ ခု (Success Path / Error Path) ခွဲထွက်လာမည် ဖြစ်ပါတယ်။
-- Error Path အောက်တွင် **Backup Google Sheet Log** နှင့် **Telegram Team Alert Node** ကို ချိတ်ဆက်ပေးပါ။
+- Node ရဲ့ `Settings` -> `On Error` မှာ **Continue Using Error Output** ကို ရွေးပါ။
+- Node ရဲ့ ညာဘက်မှာ Output ၂ ခု (Success Path / Error Path) ခွဲထွက်လာပါမယ်။
+- Error Path အောက်မှာ **Backup Google Sheet Log** နဲ့ **Telegram Team Alert Node** ကို ချိတ်ထားပေးပါ။
 
-### Strategy 2: Code Node ထဲတွင် try/catch သုံးခြင်း
-- Custom JavaScript / Python ရေးသားရာတွင် unexpected errors များကို ဖြေရှင်းရန်:
+### Strategy 2: Code Node ထဲမှာ try/catch သုံးခြင်း
+- Custom JavaScript / Python ရေးတဲ့အခါ unexpected error တွေကို ဖမ်းထိန်းဖို့:
 
 ```javascript
 try {
@@ -47,7 +47,7 @@ try {
 ```
 
 ### Strategy 3: Retry On Fail (Automatic Retries)
-- Network Flaky ဖြစ်မှုများ (429 Rate Limit သို့မဟုတ် Timeout) အတွက် Node Settings တွင်:
+- Network မငြိမ်တာမျိုးတွေ (429 Rate Limit ဒါမှမဟုတ် Timeout) အတွက် Node Settings မှာ:
   - **Retry On Fail:** Enabled
   - **Max Tries:** 3 ကြိမ်
   - **Wait Between Tries:** 2000 ms (2 စက္ကန့်)
@@ -56,14 +56,14 @@ try {
 
 ## Global Error Workflow (စနစ်တစ်ခုလုံးအတွက် Error Trigger)
 
-Workflow တစ်ခုလုံး Fail ဖြစ်သွားပါက သီးသန့် အလိုအလျောက် သတိပေးမည့် **Global Error Workflow** ဖန်တီးနည်း:
+Workflow တစ်ခုခု Fail ဖြစ်သွားတာနဲ့ သီးသန့် အလိုအလျောက် သတိပေးမယ့် **Global Error Workflow** ဆောက်နည်း:
 
-1. Workflow အသစ်တစ်လုံး ဖန်တီး၍ **Error Trigger** Node ကို ထည့်ပါ။
-2. **Telegram Node** ဖြင့် ချိတ်ဆက်၍ Text တွင် အောက်ပါအတိုင်း ညွှန်းဆိုပါ:
+1. Workflow အသစ်တစ်ခု ဖွင့်ပြီး **Error Trigger** Node ကို ထည့်ပါ။
+2. **Telegram Node** နဲ့ ချိတ်ပြီး Text မှာ ဒီလို ထည့်ပေးပါ:
    ```text
-   🚨 ALERT: Workflow Fail ဖြစ်သွားပါသည်!
+   🚨 ALERT: Workflow Fail ဖြစ်သွားပါတယ်!
    • Workflow Name: {{ $json.workflow.name }}
    • Node Name: {{ $json.execution.error.node.name }}
    • Error Message: {{ $json.execution.error.message }}
    ```
-3. မိမိ တည်ဆောက်ထားသော ပုံမှန် Workflow များ၏ **Settings** -> **Error Workflow** နေရာတွင် ဤ Global Error Workflow ကို ချိတ်ဆက်ထားပေးပါ။
+3. ခင်ဗျား ဆောက်ထားတဲ့ ပုံမှန် Workflow တွေရဲ့ **Settings** -> **Error Workflow** နေရာမှာ ဒီ Global Error Workflow ကို ရွေးချိတ်ပေးထားပါ။

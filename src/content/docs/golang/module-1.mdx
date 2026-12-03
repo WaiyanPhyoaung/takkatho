@@ -7,21 +7,21 @@ import { Aside } from "@astrojs/starlight/components";
 
 ## Go ကို Install လုပ်ခြင်း
 
-Go ကို အသုံးပြုဖို့အတွက် ပထမဆုံး သင့်ကွန်ပျူတာမှာ Install လုပ်ရပါမယ်။
+Go ကို အသုံးပြုဖို့အတွက် ပထမဆုံး ခင်ဗျားရဲ့ Computer မှာ Install လုပ်ရပါမယ်။
 
-1. [golang.org/dl](https://golang.org/dl/) သို့သွားပါ။
-2. သင့် OS (Windows, macOS, Linux) နှင့် ကိုက်ညီသော Installer ကို ဒေါင်းလုဒ်ဆွဲပြီး Install လုပ်ပါ။
-3. Install လုပ်ပြီးကြောင်း သေချာစေရန် Terminal (သို့) Command Prompt တွင် အောက်ပါ Command ကို ရိုက်ထည့်ပါ။
+1. [golang.org/dl](https://golang.org/dl/) ကို သွားပါ။
+2. ခင်ဗျားရဲ့ OS (Windows, macOS, Linux) နဲ့ ကိုက်ညီတဲ့ Installer ကို Download ဆွဲပြီး Install လုပ်ပါ။
+3. Install လုပ်ပြီးပြီဆိုတာ သေချာအောင် Terminal (ဒါမှမဟုတ်) Command Prompt ထဲမှာ ဒီ Command ကို ရိုက်ကြည့်ပါ။
 
 ```bash
 go version
 ```
 
-`go version go1.21.x` စသဖြင့် ပေါ်လာပါက အောင်မြင်စွာ Install လုပ်ပြီးပါပြီ။
+`go version go1.21.x` စသဖြင့် ပေါ်လာရင်တော့ Install လုပ်တာ အောင်မြင်သွားပါပြီ။
 
 ## ပထမဆုံး Go Program (Hello World)
 
-Go မှာ Program တစ်ခုရေးဖို့ Folder အသစ်တစ်ခု တည်ဆောက်ပြီး `main.go` ဆိုတဲ့ ဖိုင်တစ်ခု ဖန်တီးပါ။
+Go မှာ Program တစ်ခုရေးဖို့ Folder အသစ်တစ်ခု တည်ဆောက်ပြီး `main.go` ဆိုတဲ့ File တစ်ခု ဖန်တီးပါ။
 
 ```go
 // main.go
@@ -46,7 +46,7 @@ Go Program ကို Run ဖို့ နည်းလမ်း (၂) ခု ရ�
 
 ### 1. `go run` (Development အတွက်)
 
-Code ကို Compile လုပ်ပြီး ချက်ချင်း Run ပေးပါတယ်။ ဖိုင်တွေ မထွက်လာပါဘူး။
+Code ကို Compile လုပ်ပြီး ချက်ချင်း Run ပေးပါတယ်။ File တွေ ထွက်မလာပါဘူး။
 
 ```bash
 go run main.go
@@ -54,13 +54,13 @@ go run main.go
 
 ### 2. `go build` (Production အတွက်)
 
-Code ကို Machine Code အဖြစ် Compile လုပ်ပြီး Executable ဖိုင် (ဥပမာ `main.exe` သို့မဟုတ် `main`) ထုတ်ပေးပါတယ်။
+Code ကို Machine Code အဖြစ် Compile လုပ်ပြီး Executable File (ဥပမာ `main.exe` ဒါမှမဟုတ် `main`) ထုတ်ပေးပါတယ်။
 
 ```bash
 go build main.go
-./main  # (Windows တွင် main.exe ဟု ရိုက်ပါ)
+./main  # (Windows မှာဆိုရင် main.exe လို့ ရိုက်ပါ)
 ```
 
 <Aside type="tip" title="မှတ်သားရန်">
-Go ဟာ **Compiled Language** ဖြစ်ပါတယ်။ သင်ရေးလိုက်တဲ့ Code တွေကို ကွန်ပျူတာ နားလည်တဲ့ Machine Code အဖြစ် တိုက်ရိုက် ပြောင်းလဲပေးတဲ့အတွက် အလွန်မြန်ဆန်ပါတယ်။
+Go ဟာ **Compiled Language** ဖြစ်ပါတယ်။ ခင်ဗျား ရေးလိုက်တဲ့ Code တွေကို Computer နားလည်တဲ့ Machine Code အဖြစ် တိုက်ရိုက် ပြောင်းပေးတဲ့အတွက် တော်တော် မြန်ဆန်ပါတယ်။
 </Aside>

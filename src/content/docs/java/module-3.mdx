@@ -3,7 +3,7 @@ title: "Methods (လုပ်ဆောင်ချက်များ)"
 description: "Java တွင် Methods များ တည်ဆောက်ခြင်းနှင့် အသုံးပြုခြင်း"
 ---
 
-တခြား Language တွေမှာ Function လို့ ခေါ်ပေမယ့်၊ Java မှာတော့ Class ထဲမှာပဲ ရေးရတဲ့အတွက် **Method** လို့ ခေါ်ပါတယ်။ Code တွေကို အစုလိုက်လေး ဖွဲ့ထားပြီး လိုအပ်တဲ့အခါ ပြန်ခေါ်သုံးဖို့ ဖြစ်ပါတယ်။
+တခြား Language တွေမှာ Function လို့ ခေါ်ပေမဲ့၊ Java မှာတော့ Class ထဲမှာပဲ ရေးရတဲ့အတွက် **Method** လို့ ခေါ်ပါတယ်။ Code တွေကို အစုလိုက်လေး ဖွဲ့ထားပြီး လိုအပ်တဲ့အခါ ပြန်ခေါ်သုံးဖို့ ဖြစ်ပါတယ်။
 
 ---
 
@@ -34,7 +34,7 @@ public class Main {
 
 ---
 
-## Parameters နှင့် Arguments (ဒေတာများ ထည့်ပေးခြင်း)
+## Parameters နဲ့ Arguments (Data တွေ ထည့်ပေးခြင်း)
 
 Method ထဲကို အပြင်ကနေ Data တွေ ထည့်ပေးလို့ ရပါတယ်။ Java မှာ Parameter ထည့်ရင်လည်း **Data Type ကို မဖြစ်မနေ ပြောပေးရပါတယ်။**
 
@@ -57,7 +57,7 @@ Parameter အများကြီးလည်း ထည့်လို့ ရ�
 
 ```java
 static void printInfo(String name, int age) {
-    System.out.println(name + " သည် အသက် " + age + " နှစ် ဖြစ်ပါသည်။");
+    System.out.println(name + " က အသက် " + age + " နှစ် ဖြစ်ပါတယ်။");
 }
 ```
 
@@ -86,9 +86,9 @@ public class Main {
 
 ---
 
-## Method Overloading (နာမည်တူ Method များ)
+## Method Overloading (နာမည်တူ Method တွေ)
 
-Java ရဲ့ အားသာချက် တစ်ခုက နာမည်တူ Method တွေကို အများကြီး ဆောက်လို့ ရတာပါပဲ။ ဒါပေမယ့် **Parameter အရေအတွက် (သို့) Data Type တော့ မတူရပါဘူး။** ဒါကို Method Overloading လို့ ခေါ်ပါတယ်။
+Java ရဲ့ အားသာချက် တစ်ခုက နာမည်တူ Method တွေကို အများကြီး ဆောက်လို့ ရတာပါပဲ။ ဒါပေမဲ့ **Parameter အရေအတွက် (ဒါမှမဟုတ်) Data Type တော့ မတူရပါဘူး။** ဒါကို Method Overloading လို့ ခေါ်ပါတယ်။
 
 ```java
 public class Main {
@@ -98,7 +98,7 @@ public class Main {
         return a + b;
     }
     
-    // double နှစ်ခု ပေါင်းတဲ့ Method (နာမည်တူပေမယ့် Type မတူပါဘူး)
+    // double နှစ်ခု ပေါင်းတဲ့ Method (နာမည်တူပေမဲ့ Type မတူပါဘူး)
     static double add(double a, double b) {
         return a + b;
     }
@@ -112,4 +112,4 @@ public class Main {
     }
 }
 ```
-ဒီလို လုပ်ခြင်းအားဖြင့် နာမည်တွေ အများကြီး မှတ်စရာ မလိုတော့ဘဲ၊ ထည့်လိုက်တဲ့ Data ပေါ် မူတည်ပြီး Java က အလိုလို ရွေးချယ် အလုပ်လုပ်သွားမှာ ဖြစ်ပါတယ်။
+ဒီလို လုပ်လိုက်တဲ့အတွက် နာမည်တွေ အများကြီး မှတ်စရာ မလိုတော့ဘဲ၊ ထည့်လိုက်တဲ့ Data ပေါ် မူတည်ပြီး Java က အလိုလို ရွေးချယ် အလုပ်လုပ်သွားမှာ ဖြစ်ပါတယ်။

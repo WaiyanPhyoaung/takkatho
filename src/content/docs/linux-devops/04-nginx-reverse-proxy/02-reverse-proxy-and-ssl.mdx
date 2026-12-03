@@ -1,18 +1,18 @@
 ---
-title: "Nginx Reverse Proxy တည်ဆောက်ခြင်းနှင့် Let's Encrypt SSL (HTTPS)"
-description: "Backend App (Node.js/Docker) များသို့ Reverse Proxy ချိတ်ဆက်ခြင်း၊ WebSocket Headers Setup၊ Certbot ဖြင့် အခမဲ့ HTTPS SSL တပ်ဆင်ခြင်းနှင့် Auto-renewal"
+title: "Nginx Reverse Proxy ဆောက်ပုံနဲ့ Let's Encrypt SSL (HTTPS)"
+description: "Backend App (Node.js/Docker) တွေဆီ Reverse Proxy ချိတ်ပုံ၊ WebSocket Headers Setup၊ Certbot နဲ့ အခမဲ့ HTTPS SSL တင်နည်းနဲ့ Auto-renewal"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 import Quiz from "../../../../components/mdx/Quiz";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  Production Server ပေါ်တွင် Node.js, Python, Go သို့မဟုတ် Docker Containers များကို Port 3000, 8080 ကဲ့သို့သော Internal Port များဖြင့်သာ Run ထားလေ့ရှိပါတယ်။ အပြင်လောကမှ User များက Standard Domain (e.g. `api.example.com`) ဖြင့် **လုံခြုံသော HTTPS (Port 443)** မှတစ်ဆင့် ချိတ်ဆက်နိုင်ရန် **Nginx Reverse Proxy** နှင့် **Certbot SSL** ကို အသုံးပြုရပါမည်။
+  Production Server ပေါ်မှာ Node.js, Python, Go ဒါမှမဟုတ် Docker Containers တွေကို Port 3000, 8080 လို Internal Port တွေနဲ့ပဲ Run ထားလေ့ ရှိပါတယ်။ အပြင်က User တွေက Domain နာမည် (e.g. `api.example.com`) ကနေ **လုံခြုံတဲ့ HTTPS (Port 443)** နဲ့ ဝင်သုံးနိုင်အောင် **Nginx Reverse Proxy** နဲ့ **Certbot SSL** ကို သုံးရပါမယ်။
 </Aside>
 
 ## Reverse Proxy Architecture အလုပ်လုပ်ပုံ
 
-Forward Proxy (VPN ကဲ့သို့) သည် Client ဘက်မှ အပြင်သို့ ထွက်ရန် ကူညီပေးသော်လည်း **Reverse Proxy** သည် Server ဘက်မှ ရပ်တည်ပြီး ဝင်လာသော User Traffic များကို သက်ဆိုင်ရာ Internal Backend Applications များဆီသို့ ညွှန်ကြားပေးပါတယ်:
+Forward Proxy (VPN တို့လို) က Client ဘက်ကနေ အပြင်ကို ထွက်ဖို့ ကူညီပေးသလို **Reverse Proxy** ကတော့ Server ဘက်ကနေ စောင့်ကြိုပြီး ဝင်လာတဲ့ User Traffic တွေကို သက်ဆိုင်ရာ Internal Backend Apps တွေဆီ လမ်းကြောင်းလွှဲပေးတာ ဖြစ်ပါတယ်:
 
 ```mermaid
 graph LR
@@ -23,9 +23,9 @@ graph LR
 
 ---
 
-## Nginx Reverse Proxy Configuration ရေးဆွဲနည်း
+## Nginx Reverse Proxy Configuration ရေးနည်း
 
-`/etc/nginx/sites-available/api.conf` တွင် အောက်ပါအတိုင်း ရေးဆွဲပါမည်:
+`/etc/nginx/sites-available/api.conf` မှာ ဒီလို ရေးပေးရပါမယ်:
 
 ```nginx
 server {
@@ -33,16 +33,16 @@ server {
     server_name api.example.com;
 
     location / {
-        # Backend Application လည်ပတ်နေသော Internal Port သို့ လမ်းကြောင်းလွှဲမည်
+        # Backend Application Run နေတဲ့ Internal Port ဆီ လမ်းကြောင်းလွှဲမယ်
         proxy_pass http://127.0.0.1:3000;
 
-        # မူလ Client ၏ IP Address နှင့် Domain Name ကို Backend သို့ လက်ဆင့်ကမ်း ပို့ပေးခြင်း
+        # မူလ Client ရဲ့ IP Address နဲ့ Domain Name ကို Backend ဆီ လက်ဆင့်ကမ်း ပို့ပေးမယ်
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
 
-        # WebSocket နှင့် Real-time Handshake ချိတ်ဆက်မှုများအတွက် Headers
+        # WebSocket နဲ့ Real-time ချိတ်ဆက်မှုတွေအတွက် Headers
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
@@ -56,7 +56,7 @@ server {
 ```
 
 ```bash
-# Symlink ချိတ်ပြီး Nginx ကို စစ်ဆေး reload လုပ်မည်
+# Symlink ချိတ်ပြီး Nginx ကို စစ်ဆေး reload လုပ်မယ်
 sudo ln -s /etc/nginx/sites-available/api.conf /etc/nginx/sites-enabled/
 sudo nginx -t
 sudo systemctl reload nginx
@@ -64,44 +64,44 @@ sudo systemctl reload nginx
 
 ---
 
-## Let's Encrypt Certbot ဖြင့် အခမဲ့ HTTPS SSL တပ်ဆင်ခြင်း
+## Let's Encrypt Certbot နဲ့ အခမဲ့ HTTPS SSL ထည့်သွင်းခြင်း
 
-ယခုအခါ Domain ကို လုံခြုံသော **HTTPS (Padlock အစိမ်းရောင်)** ဖြစ်စေရန် **EFF (Electronic Frontier Foundation)** ၏ တရားဝင် **Certbot** ကို သုံးပါမည်:
+အခု Domain ကို လုံခြုံတဲ့ **HTTPS (သော့ခလောက် အစိမ်းရောင်)** ဖြစ်အောင် **EFF (Electronic Frontier Foundation)** ရဲ့ တရားဝင် **Certbot** ကို သုံးပါမယ်:
 
 ```mermaid
 graph TD
     CertbotCLI["sudo certbot --nginx -d api.example.com"] --> LetEncrypt["Let's Encrypt CA Server"]
-    LetEncrypt -->|"Domain ပိုင်ဆိုင်မှု စစ်ဆေးသည်"| NginxConf["Nginx Config သို့ SSL Certs များ အလိုအလျောက် ထည့်ပေးသည်"]
+    LetEncrypt -->|"Domain ပိုင်ဆိုင်မှု စစ်ဆေးတယ်"| NginxConf["Nginx Config ထဲ SSL Certs တွေ Auto ထည့်ပေးတယ်"]
     NginxConf --> HTTPSLive["🔒 100% Free HTTPS Live!"]
 ```
 
-### အဆင့် ၁: Certbot တပ်ဆင်ခြင်း
+### အဆင့် ၁: Certbot ကို Install လုပ်ခြင်း
 ```bash
 sudo apt install -y certbot python3-certbot-nginx
 ```
 
-### အဆင့် ၂: SSL Certificate ထုတ်ယူပြီး Nginx တွင် အလိုအလျောက် တပ်ဆင်ခြင်း
+### အဆင့် ၂: SSL Certificate ထုတ်ပြီး Nginx မှာ Auto ထည့်ခြင်း
 ```bash
 sudo certbot --nginx -d api.example.com
 ```
 
-- မိမိ၏ Email Address ရိုက်ထည့်ပေးပါ။
-- Terms of Service ကို သဘောတူရန် `y` နှိပ်ပါ။
-- HTTP မှ HTTPS သို့ အလိုအလျောက် Redirect လုပ်မလား မေးပါက **`Redirect`** ကို ရွေးချယ်ပါ။
+- ခင်ဗျားရဲ့ Email Address ရိုက်ထည့်ပေးပါ။
+- Terms of Service ကို သဘောတူဖို့ `y` နှိပ်ပါ။
+- HTTP ကနေ HTTPS ကို Auto Redirect လုပ်မလား မေးရင် **`Redirect`** ကို ရွေးလိုက်ပါ။
 
-Certbot သည် Nginx ဖိုင်ကို အလိုအလျောက် Edit လုပ်ပြီး SSL Keys များနှင့် Port 443 Configuration များကို ထည့်သွင်းပေးသွားပါမည်!
+Certbot က Nginx File ကို အလိုအလျောက် Edit လုပ်ပြီး SSL Keys တွေနဲ့ Port 443 Config တွေကို ထည့်ပေးသွားပါလိမ့်မယ်!
 
 ---
 
 ## SSL Auto-renewal စစ်ဆေးခြင်း
 
-Let's Encrypt SSL Certificates များသည် **ရက်ပေါင်း ၉၀** သာ သက်တမ်းရှိသော်လည်း Certbot သည် Linux Cron / Systemd Timer ဖြင့် ရက်ပေါင်း ၆၀ ပြည့်တိုင်း **အလိုအလျောက် သက်တမ်းတိုး (Auto-renew)** ပေးပါတယ်:
+Let's Encrypt SSL Certificates တွေက **ရက် ၉၀** ပဲ သက်တမ်းရှိပေမဲ့ Certbot က Linux Cron / Systemd Timer နဲ့ ရက် ၆၀ ပြည့်တိုင်း **အလိုအလျောက် သက်တမ်းတိုး (Auto-renew)** ပေးပါတယ်:
 
 ```bash
-# Auto-renewal စနစ် အမှန်တကယ် အလုပ်လုပ်မလုပ် စမ်းသပ်ခြင်း (Dry Run)
+# Auto-renewal စနစ် တကယ် အလုပ်လုပ်မလုပ် စမ်းကြည့်မယ် (Dry Run)
 sudo certbot renew --dry-run
 ```
-Output တွင် **"Congratulations, all simulated renewals succeeded"** ဟု တွေ့ရပါက ခင်ဗျား၏ Server ပေါ်ရှိ SSL များသည် တစ်သက်တာလုံး အခမဲ့ အလိုအလျောက် သက်တမ်းတိုးသွားပါမည်။
+Output မှာ **"Congratulations, all simulated renewals succeeded"** လို့ တွေ့ရရင် ခင်ဗျားရဲ့ Server ပေါ်က SSL တွေ တစ်သက်လုံး အခမဲ့ အလိုအလျောက် သက်တမ်းတိုးသွားမှာ ဖြစ်ပါတယ်။
 
 ---
 
@@ -113,15 +113,15 @@ Output တွင် **"Congratulations, all simulated renewals succeeded"** ဟ�
   questions={[
     {
       id: "q1",
-      question: "Nginx Reverse Proxy တွင် 'X-Real-IP' နှင့် 'X-Forwarded-For' Headers များကို ထည့်သွင်းပေးရခြင်း၏ ရည်ရွယ်ချက်မှာ အဘယ်နည်း?",
+      question: "Nginx Reverse Proxy မှာ 'X-Real-IP' နဲ့ 'X-Forwarded-For' Headers တွေ ထည့်ပေးရခြင်းရဲ့ ရည်ရွယ်ချက်က ဘာလဲ?",
       options: [
-        "Server Disk Space သက်သာစေရန်",
-        "Backend Application (Node.js) သည် User ၏ အမှန်တကယ် Client IP Address ကို သိရှိစေရန်",
-        "SSL Certificate သက်တမ်း တိုးမြှင့်ရန်",
-        "Port 3000 ကို Firewall မှ ပိတ်ပင်ရန်"
+        "Server Disk Space သက်သာအောင်",
+        "Backend Application (Node.js) က User ရဲ့ တကယ့် Client IP Address ကို သိနိုင်အောင်",
+        "SSL Certificate သက်တမ်း တိုးမြှင့်ဖို့",
+        "Port 3000 ကို Firewall ကနေ ပိတ်ပစ်ဖို့"
       ],
       correctIndex: 1,
-      explanation: "Reverse Proxy ခံထားပါက Backend App သို့ ရောက်လာသော Request များ၏ IP သည် 127.0.0.1 ဖြစ်နေပါမည်။ User ၏ အစစ်အမှန် IP ကို သိရှိစေရန် အဆိုပါ Header များကို လက်ဆင့်ကမ်း ပို့ပေးရပါသည်။"
+      explanation: "Reverse Proxy ခံထားရင် Backend App ဆီ ရောက်လာတဲ့ Request တွေရဲ့ IP က 127.0.0.1 ပဲ ဖြစ်နေမှာပါ။ User ရဲ့ IP အစစ်ကို သိစေချင်လို့ ဒီ Header တွေကို လက်ဆင့်ကမ်း ပို့ပေးရတာ ဖြစ်ပါတယ်။"
     }
   ]}
 />

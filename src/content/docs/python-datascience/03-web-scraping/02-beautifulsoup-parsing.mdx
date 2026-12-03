@@ -1,6 +1,6 @@
 ---
 title: "HTML Parsing & Data Extraction with BeautifulSoup"
-description: "BeautifulSoup (bs4) ဖြင့် HTML Elements, Attributes, Links နှင့် Tables များမှ Structured Data ထုတ်ယူ၍ CSV/JSON သိမ်းဆည်းခြင်း"
+description: "BeautifulSoup (bs4) သုံးပြီး HTML Elements, Attributes, Links နဲ့ Tables တွေကနေ Structured Data ထုတ်ယူပြီး CSV/JSON သိမ်းနည်း"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
@@ -11,7 +11,7 @@ import { Aside } from "@astrojs/starlight/components";
 
 ## 1. BeautifulSoup (`soup.select` & `soup.select_one`)
 
-Browser ထဲမှာ Right-click -> **Inspect (DevTools)** နှိပ်ပြီး Element ရဲ့ Class နာမည် (သို့) HTML structure ကို ကြည့်ပြီး CSS Selector အတိုင်း ဆွဲထုတ်နိုင်ပါတယ်။
+Browser ထဲမှာ Right-click -> **Inspect (DevTools)** နှိပ်ပြီး ကိုယ်လိုချင်တဲ့ Element ရဲ့ Class နာမည် ဒါမှမဟုတ် HTML structure ကို ကြည့်ကာ CSS Selector အတိုင်း ဆွဲထုတ်နိုင်ပါတယ်။
 
 ```python
 import requests
@@ -45,9 +45,9 @@ df.to_csv("books.csv", index=False, encoding="utf-8-sig")
 
 ---
 
-## 2. Relative URLs များကို Full URL ပြောင်းလဲခြင်း (`urljoin`)
+## 2. Relative URLs တွေကို Full URL ပြောင်းခြင်း (`urljoin`)
 
-HTML `<a>` tag ထဲက `href` တွေဟာ `catalogue/book_1/index.html` လို Relative path ဖြစ်နေတတ်ပါတယ်။ `urllib.parse.urljoin` ကို သုံးပြီး Full URL ဖြစ်အောင် အမြဲ ပေါင်းပေးသင့်ပါတယ်:
+HTML `<a>` tag ထဲက `href` တွေဟာ `catalogue/book_1/index.html` လို Relative path ဖြစ်နေတတ်ပါတယ်။ `urllib.parse.urljoin` ကို သုံးပြီး Full URL ဖြစ်အောင် အမြဲ ပေါင်းပေးသင့်ပါတယ်။
 
 ```python
 from urllib.parse import urljoin
@@ -59,9 +59,9 @@ full_url = urljoin(base_url, "catalogue/a-light-in-the-attic_1000/index.html")
 
 ---
 
-## 3. HTML Tables များကို Pandas ဖြင့် ၁ ကြောင်းတည်း ဖတ်ခြင်း
+## 3. HTML Tables တွေကို Pandas နဲ့ ၁ ကြောင်းတည်း ဖတ်ခြင်း
 
-Webpage ထဲမှာ Standard `<table>` tag ဖြင့် ရေးထားသော ဇယားများ ရှိပါက BeautifulSoup loop ပတ်စရာမလိုဘဲ `pd.read_html()` ဖြင့် DataFrame တစ်ခါတည်း ထုတ်ယူနိုင်ပါတယ် (Optional dependencies: `pip install lxml`):
+Webpage ထဲမှာ Standard `<table>` tag နဲ့ ရေးထားတဲ့ ဇယား (Table) တွေ ရှိနေရင် BeautifulSoup loop ပတ်စရာမလိုဘဲ `pd.read_html()` နဲ့ DataFrame တစ်ခါတည်း ထုတ်ယူနိုင်ပါတယ် (Optional dependency: `pip install lxml`)။
 
 ```python
 tables = pd.read_html(res.text)

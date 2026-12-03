@@ -9,7 +9,7 @@ import ParallelFlow from "@/components/diagrams/ParallelFlow.astro";
 
 ## Popular Integrations Overview
 
-n8n မှာ လူသုံးအများဆုံး Integrations တွေကတော့ -
+n8n မှာ လူသုံးအများဆုံး Integrations တွေကတော့ —
 
 - **Data Storage** — Google Sheets, Airtable, Notion Database
 - **Communication** — Slack, Discord, Telegram, Email
@@ -19,7 +19,7 @@ n8n မှာ လူသုံးအများဆုံး Integrations တွ�
 
 ## Google Sheets Integration
 
-Google Sheets ကို Database လိုမျိုး သုံးပြီး n8n နဲ့ အလွယ်တကူ ချိတ်ဆက်လို့ ရပါတယ် -
+Google Sheets ကို Database လိုမျိုး သုံးပြီး n8n နဲ့ အလွယ်တကူ ချိတ်ဆက်လို့ ရပါတယ် —
 
 ### Workflow: Form Response → Google Sheet
 
@@ -39,18 +39,18 @@ Google Sheets ကို Database လိုမျိုး သုံးပြီ�
 | **Read Rows** | Sheet ထဲက Data တွေကို ဖတ်ဖို့ |
 | **Update Row** | ရှိပြီးသား Row ကို ပြင်ဖို့ |
 | **Delete Row** | Row တစ်ခုကို ဖျက်ဖို့ |
-| **Clear** | Sheet တစ်ခုလုံးကို ရှင်းလင်းဖို့ |
+| **Clear** | Sheet တစ်ခုလုံးကို ရှင်းထုတ်ဖို့ |
 
 ### Configuration ဥပမာ
 
-Google Sheets — Append Row လုပ်မယ်ဆိုရင် -
+Google Sheets — Append Row လုပ်မယ်ဆိုရင် —
 - Credential: [Google Sheets OAuth2]
 - Resource: Spreadsheet
 - Operation: Append Row
 - Spreadsheet: [Google Drive ကနေ ရွေးပါ]
 - Sheet Name: Sheet1
 
-Columns တွေမှာ ထည့်မယ့် Data -
+Columns တွေမှာ ထည့်မယ့် Data —
 
 | Column | Value |
 |--------|-------|
@@ -60,12 +60,12 @@ Columns တွေမှာ ထည့်မယ့် Data -
 | Message | `{{ $json.message }}` |
 
 <Aside type="tip" title="Sheet ကို Database ပုံစံ သုံးခြင်း">
-Google Sheets ကို Simple Database အနေနဲ့ သုံးလို့ ရပါတယ်။ Row 1 ကို Header (Name, Email, Status စသဖြင့်) ထားပြီး၊ Row 2 ကနေစပြီး Data တွေ ထည့်သွားတာပါ။ n8n ကနေ Row ကို ID (Row Number) သုံးပြီး Update/Delete လုပ်နိုင်ပါတယ်။
+Google Sheets ကို Simple Database အနေနဲ့ သုံးလို့ ရပါတယ်။ Row 1 ကို Header (Name, Email, Status စသဖြင့်) ထားပြီး Row 2 ကနေစပြီး Data တွေ ထည့်သွားတာပါ။ n8n ကနေ Row ကို ID (Row Number) သုံးပြီး Update/Delete လုပ်နိုင်ပါတယ်။
 </Aside>
 
 ## Notion Integration
 
-Notion Database ကို CRM, Project Tracker, Content Calendar အစရှိသဖြင့် n8n နဲ့ အလွယ်တကူ Automate လုပ်နိုင်ပါတယ် -
+Notion Database ကို CRM, Project Tracker, Content Calendar အစရှိသဖြင့် n8n နဲ့ အလွယ်တကူ Automate လုပ်နိုင်ပါတယ် —
 
 ### Workflow: Lead → Notion CRM
 
@@ -79,12 +79,12 @@ Notion Database ကို CRM, Project Tracker, Content Calendar အစရှိ
 
 ### Notion Node Configuration
 
-Notion — Create a Page ဆိုရင် -
+Notion — Create a Page ဆိုရင် —
 - Resource: Database Page
 - Operation: Create
 - Database: ["Leads" database ကို ရွေးပါ]
 
-Properties တွေမှာ -
+Properties တွေမှာ —
 
 | Property | Value |
 |----------|-------|
@@ -96,7 +96,7 @@ Properties တွေမှာ -
 
 ## AI Integration — OpenAI/Claude ချိတ်ဆက်ခြင်း
 
-n8n မှာ AI ကိုပါ Workflow ထဲ ထည့်ပြီး ပိုစမတ်ကျတဲ့ Automation တွေ ဆောက်နိုင်ပါတယ် -
+n8n မှာ AI ကိုပါ Workflow ထဲ ထည့်ပြီး ပိုစမတ်ကျတဲ့ Automation တွေ ဆောက်နိုင်ပါတယ် —
 
 ### Workflow: Email → AI Summary → Slack
 
@@ -126,7 +126,7 @@ OpenAI - Message a Model:
            Email Body: {{ $json.text }}"
 ```
 
-**Output ကို Slack ထဲ ပို့မယ်ဆိုရင် -**
+**Output ကို Slack ထဲ ပို့မယ်ဆိုရင် —**
 
 ```
 Slack Message:
@@ -138,12 +138,12 @@ Slack Message:
 ```
 
 <Aside type="note" title="Token ကုန်ကျမှု">
-AI API တွေက Token အပေါ်မူတည်ပြီး ပိုက်ဆံပေးရပါတယ်။ အရမ်းရှည်တဲ့ Email တွေကို Summarize လုပ်ရင် Input Token များသွားနိုင်ပါတယ်။ အဲ့ဒါကြောင့် `text.slice(0, 2000)` လိုမျိုး သုံးပြီး Character Limit ထားတာ ပိုကောင်းပါတယ်။
+AI API တွေက Token အပေါ် မူတည်ပြီး ကျသင့်ငွေ တွက်တာပါ။ အရမ်းရှည်တဲ့ Email တွေကို Summarize လုပ်ရင် Input Token များသွားနိုင်ပါတယ်။ ဒါကြောင့် `text.slice(0, 2000)` လိုမျိုး သုံးပြီး Character Limit ကန့်သတ်ထားတာ ပိုကောင်းပါတယ်။
 </Aside>
 
 ## HTTP Request — Custom API Integration
 
-n8n မှာ Built-in Node မပါတဲ့ တခြား API တွေအတွက်ဆိုရင် HTTP Request Node ကို သုံးနိုင်ပါတယ် -
+n8n မှာ Built-in Node မပါတဲ့ တခြား API တွေအတွက်ဆိုရင် HTTP Request Node ကို သုံးနိုင်ပါတယ် —
 
 ### Myanmar Payment Gateway ဥပမာ
 
@@ -186,9 +186,9 @@ if (response.status === 'success') {
 
 ## Airtable Integration
 
-Airtable ကို Low-code Database အနေနဲ့ သုံးပြီးတော့လည်း n8n နဲ့ ချိတ်လို့ ရပါတယ် -
+Airtable ကို Low-code Database အနေနဲ့ သုံးပြီးတော့လည်း n8n နဲ့ ချိတ်လို့ ရပါတယ် —
 
-Airtable ကို အများဆုံး သုံးလေ့ရှိတာက -
+Airtable ကို အများဆုံး သုံးလေ့ရှိတာက —
 - Product inventory management
 - Customer support ticket tracking
 - Content publishing calendar
@@ -198,7 +198,7 @@ Airtable ကို အများဆုံး သုံးလေ့ရှိတ
 
 ```
 Airtable Node:
-  Base:      [သင့် Airtable Base ကို ရွေးပါ]
+  Base:      [ခင်ဗျားရဲ့ Airtable Base ကို ရွေးပါ]
   Table:     Customers
   Operation: Create Record
 
@@ -211,7 +211,7 @@ Airtable Node:
 
 ## Complete Integration Example: Customer Onboarding
 
-Customer အသစ် တစ်ယောက် Sign-up ဝင်လာတဲ့အခါ အလုပ် (၄) ခုကို တစ်ပြိုင်နက်တည်း Run ပါမယ် -
+Customer အသစ် တစ်ယောက် Sign-up ဝင်လာတဲ့အခါ အလုပ် (၄) ခုကို တစ်ပြိုင်နက်တည်း Run ပါမယ် —
 
 <ParallelFlow
   source="Webhook: Sign-up Form → Set: Format + Validate"
@@ -227,7 +227,7 @@ Customer အသစ် တစ်ယောက် Sign-up ဝင်လာတဲ့�
 
 ### Timing ဆိုင်ရာ အကြံပြုချက်
 
-Workflow တစ်ခုလုံး Run ဖို့ ကြာချိန် (ခန့်မှန်းချက်) -
+Workflow တစ်ခုလုံး Run ဖို့ ကြာချိန် (ခန့်မှန်းချက်) —
 - Webhook receive: ~10ms
 - Set/Code Node: ~5ms
 - Gmail send: ~500ms
@@ -237,6 +237,6 @@ Workflow တစ်ခုလုံး Run ဖို့ ကြာချိန် (
 - **Total (parallel): ~500ms** (အနှေးဆုံး Node အတိုင်းပဲ ကြာမှာပါ)
 - **Total (sequential): ~1.3s** (တစ်ခုပြီးမှ တစ်ခုလုပ်ရင် ကြာမယ့်အချိန်)
 
-n8n က ပုံမှန်ဆိုရင် Node တွေကို **Sequential** (တစ်ခုပြီးမှ တစ်ခု) Run ပေမဲ့၊ Parallel Branch တွေ ခွဲလိုက်ရင်တော့ **Concurrent** (တစ်ပြိုင်နက်တည်း) Run ပေးသွားမှာပါ။
+n8n က ပုံမှန်ဆိုရင် Node တွေကို **Sequential** (တစ်ခုပြီးမှ တစ်ခု) Run ပေမဲ့ Parallel Branch တွေ ခွဲလိုက်ရင်တော့ **Concurrent** (တစ်ပြိုင်နက်တည်း) Run ပေးသွားမှာ ဖြစ်ပါတယ်။
 
-နောက်သင်ခန်းစာမှာ **Database Operations** ကို ဆက်ပြီး လေ့လာကြပါမယ် ခင်ဗျာ။
+နောက်သင်ခန်းစာမှာ **Database Operations** ကို ဆက်လေ့လာသွားရအောင်။

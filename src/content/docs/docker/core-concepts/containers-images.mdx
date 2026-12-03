@@ -1,20 +1,20 @@
 ---
 title: "Containers, Images & Essential CLI Commands"
-description: "Docker Images နှင့် Containers တို့၏ ကွာခြားချက်များ၊ Docker Hub နှင့် အခြေခံ မဖြစ်မနေ သုံးရမည့် CLI Commands များ"
+description: "Docker Images နဲ့ Containers တို့ရဲ့ ကွာခြားချက်တွေ၊ Docker Hub နဲ့ မဖြစ်မနေ သုံးရမယ့် CLI Commands တွေ"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  Docker Images (Blueprint) နှင့် Containers (Live Process) တို့၏ သဘောတရားကို ခွဲခြားသိမြင်ပြီး၊ အခြေခံ Docker CLI Commands များကို ကျွမ်းကျင်စွာ အသုံးပြုနိုင်စေရန် ဖြစ်ပါတယ်။
+  Docker Images (Blueprint) နဲ့ Containers (Live Process) တို့ရဲ့ သဘောတရားကို ခွဲခြားသိမြင်ပြီး၊ အခြေခံ Docker CLI Commands တွေကို ကျွမ်းကျွမ်းကျင်ကျင် သုံးတတ်စေဖို့ ဖြစ်ပါတယ်။
 </Aside>
 
 ## Images vs. Containers (Class vs. Instance)
 
-Object-Oriented Programming (OOP) သဘောတရားအတိုင်း နှိုင်းယှဉ်ပါက:
+Object-Oriented Programming (OOP) သဘောတရားနဲ့ နှိုင်းယှဉ်ကြည့်မယ်ဆိုရင်:
 
-- **Docker Image:** Class သို့မဟုတ် Blueprint နှင့် တူပါတယ်။ Read-only ဖြစ်ပြီး Application တည်ဆောက်ရန် ညွှန်ကြားချက်များ ပါဝင်သည်။
-- **Docker Container:** Object သို့မဟုတ် Instance နှင့် တူပါတယ်။ Image မှတစ်ဆင့် ရယူ၍ တကယ့် Process အဖြစ် အသက်ဝင် run နေသော အခြေအနေ ဖြစ်ပါတယ်။
+- **Docker Image:** Class ဒါမှမဟုတ် Blueprint (ပုံစံကြမ်း) နဲ့ တူပါတယ်။ Read-only ဖြစ်ပြီး Application တစ်ခု တည်ဆောက်ဖို့ လိုအပ်တဲ့ ညွှန်ကြားချက်တွေ အကုန် ပါဝင်ပါတယ်။
+- **Docker Container:** Object ဒါမှမဟုတ် Instance နဲ့ တူပါတယ်။ Image ကနေ ယူပြီး တကယ့် Process အဖြစ် အသက်ဝင် Run နေတဲ့ အခြေအနေပါ။
 
 ```text
 Docker Image (Template) ----[ docker run ]----> Docker Container (Running Application)
@@ -24,53 +24,53 @@ Docker Image (Template) ----[ docker run ]----> Docker Container (Running Applic
 
 ## Docker Registry (Docker Hub)
 
-**Docker Hub** (`hub.docker.com`) ဆိုသည်မှာ Developer များ ဖန်တီးထားသော အဆင်သင့်သုံး Docker Images များကို သိမ်းဆည်းရာ Public Registry ဖြစ်ပါသည် (GitHub နှင့် သဘောတရား တူသည်)။
+**Docker Hub** (`hub.docker.com`) ဆိုတာ Developer တွေ ဖန်တီးထားတဲ့ အသင့်သုံး Docker Images တွေကို စုစည်းသိမ်းဆည်းထားတဲ့ Public Registry ဖြစ်ပါတယ် (Code တွေကို GitHub မှာ တင်ထားသလိုမျိုးပါပဲ)။
 
-ဥပမာ - `nginx`, `node`, `postgres`, `redis`, `python` စသည့် Official Images များကို အသင့် Pull ယူ၍ သုံးနိုင်ပါတယ်။
+ဥပမာ - `nginx`, `node`, `postgres`, `redis`, `python` စတဲ့ Official Images တွေကို အသင့် Pull ဆွဲယူပြီး သုံးနိုင်ပါတယ်။
 
 ---
 
-## မဖြစ်မနေ သိထားရမည့် Docker CLI Commands များ
+## မဖြစ်မနေ သိထားရမယ့် Docker CLI Commands တွေ
 
-### 1. Containers Run ခြင်းနှင့် စီမံခြင်း
+### 1. Containers Run ခြင်းနဲ့ စီမံခြင်း
 
 ```bash
-# Docker Hub မှ Nginx Image ကို ယူ၍ Container အဖြစ် Run ခြင်း
+# Docker Hub က Nginx Image ကို ယူပြီး Container အဖြစ် Run မယ်
 docker run -d -p 8080:80 --name my-web-server nginx
 
-# လက်ရှိ Run နေသော Containers များကို ကြည့်ခြင်း
+# လက်ရှိ Run နေတဲ့ Containers တွေကို ကြည့်မယ်
 docker ps
 
-# ရပ်တန့်ထားသော Containers များပါ အားလုံး ကြည့်ခြင်း
+# ရပ်ထားတဲ့ Containers တွေပါ အကုန် ကြည့်မယ်
 docker ps -a
 
-# Container များကို ရပ်တန့်ခြင်း / ပြန်လည် စတင်ခြင်း
+# Container တွေကို ရပ်မယ် / ပြန်စမယ်
 docker stop my-web-server
 docker start my-web-server
 
-# Container ကို ဖျက်ပစ်ခြင်း
+# Container ကို ဖျက်ပစ်မယ်
 docker rm my-web-server
 ```
 
 ### 2. Images စီမံခြင်း
 
 ```bash
-# Docker Hub မှ Image ကို ဆွဲယူခြင်း
+# Docker Hub က Image ကို ဆွဲယူမယ်
 docker pull postgres:15
 
-# စက်ထဲရှိ Images များ စာရင်း ကြည့်ခြင်း
+# စက်ထဲက Images တွေ စာရင်း ကြည့်မယ်
 docker images
 
-# Image ကို ဖျက်ပစ်ခြင်း
+# Image ကို ဖျက်ပစ်မယ်
 docker rmi postgres:15
 ```
 
-### 3. Container အတွင်းသို့ ဝင်ရောက်ခြင်းနှင့် Logs ကြည့်ခြင်း
+### 3. Container ထဲ ဝင်ရောက်ခြင်းနဲ့ Logs ကြည့်ခြင်း
 
 ```bash
-# Container ၏ Output Logs များကို ကြည့်ခြင်း
+# Container ရဲ့ Output Logs တွေကို ကြည့်မယ်
 docker logs -f my-web-server
 
-# Container အတွင်းရှိ Terminal သို့ ဝင်ရောက်ခြင်း
+# Container ထဲက Terminal ဆီ ဝင်မယ်
 docker exec -it my-web-server bash
 ```

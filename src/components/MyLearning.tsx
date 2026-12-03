@@ -33,7 +33,7 @@ export default function MyLearning({ courses }: { courses: LearningCourse[] }) {
     };
   }, []);
 
-  if (!activity) return <p role="status">သင်ယူမှုမှတ်တမ်း ဖတ်နေပါသည်။</p>;
+  if (!activity) return <p role="status">သင်ယူမှုမှတ်တမ်း ဖတ်နေပါတယ်။</p>;
   const lessons = courses.flatMap((course) => course.lessons);
   const recent = lessons.find((lesson) => lesson.path === activity.recent);
   const bookmarks = lessons.filter((lesson) => activity.bookmarks.has(lesson.path));
@@ -49,14 +49,14 @@ export default function MyLearning({ courses }: { courses: LearningCourse[] }) {
     <div className="space-y-8">
       {recent && (
         <a className="block rounded-2xl bg-orange-800 p-5 text-white hover:bg-orange-900" href={recent.path}>
-          <span className="block text-sm">နောက်ဆုံးဖတ်ခဲ့သော သင်ခန်းစာ</span>
+          <span className="block text-sm">နောက်ဆုံးဖတ်ခဲ့တဲ့ သင်ခန်းစာ</span>
           <strong>{recent.title} <span aria-hidden="true">→</span></strong>
         </a>
       )}
       <section aria-labelledby="active-courses-title">
-        <h2 id="active-courses-title" className="mb-4 text-xl font-bold">လေ့လာနေသော သင်တန်းများ</h2>
+        <h2 id="active-courses-title" className="mb-4 text-xl font-bold">လေ့လာနေတဲ့ Course တွေ</h2>
         {activeCourses.length === 0 ? (
-          <p>သင်ခန်းစာတစ်ခု စတင်ဖတ်ပါ။ <a className="font-semibold underline" href="/courses">သင်တန်းများ ကြည့်ရန်</a></p>
+          <p>သင်ခန်းစာတစ်ခု စတင်ဖတ်ပါ။ <a className="font-semibold underline" href="/courses">Course တွေ ကြည့်ရန်</a></p>
         ) : (
           <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2">
             {activeCourses.map((course) => (
@@ -71,12 +71,12 @@ export default function MyLearning({ courses }: { courses: LearningCourse[] }) {
         )}
       </section>
       <section aria-labelledby="bookmarks-title">
-        <h2 id="bookmarks-title" className="mb-4 text-xl font-bold">သိမ်းထားသော သင်ခန်းစာများ</h2>
+        <h2 id="bookmarks-title" className="mb-4 text-xl font-bold">သိမ်းထားတဲ့ သင်ခန်းစာတွေ</h2>
         {bookmarks.length ? (
           <ul className="m-0 list-none space-y-3 p-0">
             {bookmarks.map((lesson) => <li key={lesson.path}><a className="break-words underline" href={lesson.path}>{lesson.title}</a></li>)}
           </ul>
-        ) : <p>နောက်မှ ပြန်ဖတ်လိုသော သင်ခန်းစာကို သင်ခန်းစာအောက်ခြေတွင် သိမ်းထားနိုင်ပါသည်။</p>}
+        ) : <p>နောက်မှ ပြန်ဖတ်ချင်တဲ့ သင်ခန်းစာကို သင်ခန်းစာအောက်ခြေမှာ သိမ်းထားနိုင်ပါတယ်။</p>}
       </section>
     </div>
   );

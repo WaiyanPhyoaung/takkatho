@@ -16,7 +16,7 @@ import Quiz from "@/components/mdx/Quiz";
 Module 1-9 ကို ပြီးမှသာ ဆက်ကြည့်ပေးပါ။ ဒီ Projects တွေမှာ Course တစ်ခုလုံးက Concepts တွေကို ပေါင်းစပ်အသုံးပြုမှာဖြစ်ပြီး Debugging (Module 9) ကိုလည်း ကောင်းကောင်း အသုံးချနိုင်ရပါမယ်။
 </Aside>
 
-Module 8 ရဲ့ Number Guessing Game ကနေ တစ်ဆင့်မြင့်ပြီး Project ၃ ခုကို တည်ဆောက်ကြပါမယ်။ Project တစ်ခုချင်းစီမှာ ကျွန်တော်တို့ သင်ခဲ့ရတဲ့ Concepts တွေ အားလုံး ပါဝင်နေပါတယ်။
+Module 8 ရဲ့ Number Guessing Game ကနေ တစ်ဆင့်မြင့်ပြီး Project ၃ ခုကို တည်ဆောက်ကြပါမယ်။ Project တစ်ခုချင်းစီမှာ ကျွန်တော်တို့ လေ့လာခဲ့ကြတဲ့ Concepts တွေ အားလုံး ပါဝင်နေပါတယ်။
 
 ---
 
@@ -36,14 +36,14 @@ import os
 TODO_FILE = "todos.json"
 
 def load_todos():
-    """ဖိုင်ကနေ Tasks တွေ ဖတ်ခြင်း"""
+    """File ကနေ Tasks တွေ ဖတ်ခြင်း"""
     if not os.path.exists(TODO_FILE):
         return []
     with open(TODO_FILE, "r", encoding="utf-8") as f:
         return json.load(f)
 
 def save_todos(todos):
-    """Tasks တွေကို ဖိုင်ထဲ သိမ်းဆည်းခြင်း"""
+    """Tasks တွေကို File ထဲ သိမ်းဆည်းခြင်း"""
     with open(TODO_FILE, "w", encoding="utf-8") as f:
         json.dump(todos, f, ensure_ascii=False, indent=2)
 
@@ -127,7 +127,7 @@ def main():
             break
         
         else:
-            print("❌ 1 မှ 5 ကြားသော ဂဏန်းကိုသာ ရွေးချယ်ပါ")
+            print("❌ 1 ကနေ 5 ကြား ဂဏန်းကိုပဲ ရွေးချယ်ပါ")
 
 main()
 ```
@@ -197,7 +197,7 @@ def calculator():
             break
         
         if choice not in operations:
-            print("❌ 1 ကနေ 5 ကြားကိုသာ ရွေးချယ်ပါ")
+            print("❌ 1 ကနေ 5 ကြားကိုပဲ ရွေးချယ်ပါ")
             continue
         
         label, operation = operations[choice]
@@ -252,7 +252,7 @@ def main():
     print("📊  Word Frequency Counter")
     print("==========================")
     print("[1] Text ကို တိုက်ရိုက် ရိုက်ထည့်ပါမယ်")
-    print("[2] ဖိုင်ထဲကနေ ဖတ်ပါမယ်")
+    print("[2] File ထဲကနေ ဖတ်ပါမယ်")
     
     choice = input("\nရွေးချယ်ပါ (1/2): ").strip()
     
@@ -267,15 +267,15 @@ def main():
         text = " ".join(lines)
     
     elif choice == "2":
-        filename = input("ဖိုင်နာမည် ထည့်ပါ (.txt): ").strip()
+        filename = input("File နာမည် ထည့်ပါ (.txt): ").strip()
         if not os.path.exists(filename):
-            print(f"❌ '{filename}' ဖိုင် မတွေ့ပါဘူး")
+            print(f"❌ '{filename}' File မတွေ့ပါဘူး")
             return
         with open(filename, "r", encoding="utf-8") as f:
             text = f.read()
     
     else:
-        print("❌ 1 သို့မဟုတ် 2 ကိုသာ ရွေးချယ်ပါ")
+        print("❌ 1 ဒါမှမဟုတ် 2 ကိုပဲ ရွေးချယ်ပါ")
         return
     
     if not text.strip():
@@ -311,16 +311,16 @@ main()
 **Word Counter:**
 - Top Common Words တွေ (the, a, is စသဖြင့်) ကို ဖြုတ်ပြပါ (Stopwords)
 - Word Cloud ပုံစံမျိုး ဆောက်ကြည့်ပါ
-- Result တွေကို CSV ဖိုင်ထဲ Export ထုတ်ကြည့်ပါ
+- Result တွေကို CSV File ထဲ Export ထုတ်ကြည့်ပါ
 
-<Aside type="tip" title="နောက်ထပ် ဘာတွေ ဆက်သင်မလဲ?">
+<Aside type="tip" title="နောက်ထပ် ဘာတွေ ဆက်လေ့လာမလဲ?">
 Python အခြေခံကို ကောင်းကောင်းနားလည်သွားပါပြီ! ရှေ့ဆက်ပြီးတော့:
 - **Web Development**: Django / Flask Framework တွေကို လေ့လာပါ
-- **Data Science**: pandas, matplotlib စတာတွေကို သင်ယူပါ
+- **Data Science**: pandas, matplotlib စတာတွေကို လေ့လာပါ
 - **Automation**: selenium ကို သုံးပြီး လေ့လာပါ
-- **AI / ML**: scikit-learn, TensorFlow တို့ကို ဆက်လက်သင်ယူပါ
+- **AI / ML**: scikit-learn, TensorFlow တို့ကို ဆက်လက်လေ့လာပါ
 
-ဘာကိုပဲ ဆက်လက် လေ့လာသည်ဖြစ်စေ၊ အခုသင်ယူခဲ့တဲ့ Python Basics ဟာ အမြဲတမ်း ခိုင်မာတဲ့ Foundation ဖြစ်နေမှာပါ!
+ဘာကိုပဲ ဆက်လက် လေ့လာသည်ဖြစ်စေ၊ အခုလေ့လာခဲ့တဲ့ Python Basics ဟာ အမြဲတမ်း ခိုင်မာတဲ့ Foundation ဖြစ်နေမှာပါ!
 </Aside>
 
 **Python Course တစ်ခုလုံး အောင်မြင်စွာ ပြီးဆုံးပါပြီ — ဂုဏ်ယူပါတယ်! 🎉**
@@ -330,7 +330,7 @@ Python အခြေခံကို ကောင်းကောင်းနား
   title="Python Programming Final Quiz"
   questions={[
     {
-      question: "Python တွင် Key-Value pairs များဖြင့် Data သိမ်းဆည်းလိုသောအခါ မည်သည့် Data Structure ကို သုံးသနည်း?",
+      question: "Python မှာ Key-Value pair တွေနဲ့ Data သိမ်းချင်တဲ့အခါ ဘယ် Data Structure ကို သုံးရမလဲ?",
       options: [
         "List ([1, 2, 3])",
         "Tuple ((1, 2, 3))",
@@ -338,10 +338,10 @@ Python အခြေခံကို ကောင်းကောင်းနား
         "Set ({1, 2, 3})"
       ],
       correctIndex: 2,
-      explanation: "Dictionary သည် Key နှင့် Value တွဲလျက် Data များကို O(1) Lookup speed ဖြင့် မြန်ဆန်စွာ သိမ်းဆည်း ရှာဖွေနိုင်ပါတယ်။"
+      explanation: "Dictionary က Key နဲ့ Value တွဲပြီး Data တွေကို O(1) Lookup speed နဲ့ မြန်မြန်ဆန်ဆန် သိမ်းဆည်း ရှာဖွေပေးနိုင်ပါတယ်။"
     },
     {
-      question: "Python တွင် Error ဖြစ်နိုင်ချေရှိသော Code ကို Program မပျက်ဘဲ ကိုင်တွယ် (Handle) ရန် မည်သည့် Keywords များကို သုံးသနည်း?",
+      question: "Python မှာ Error တက်နိုင်ခြေရှိတဲ့ Code ကို Program မပျက်ဘဲ ကိုင်တွယ် (Handle) ဖို့ ဘယ် Keyword တွေကို သုံးရမလဲ?",
       options: [
         "try / except",
         "catch / throw",
@@ -349,10 +349,10 @@ Python အခြေခံကို ကောင်းကောင်းနား
         "guard / recover"
       ],
       correctIndex: 0,
-      explanation: "Python တွင် Exception handling အတွက် try block ထဲတွင် စမ်းသပ်ပြီး except block ဖြင့် error ကို ဖမ်းယူကိုင်တွယ်ရပါတယ်။"
+      explanation: "Python မှာ Exception handling အတွက် try block ထဲမှာ စမ်း run ပြီး error တက်လာရင် except block နဲ့ ဖမ်းယူ ကိုင်တွယ်ရပါတယ်။"
     },
     {
-      question: "Python Function တစ်ခု ဖန်တီးရာတွင် မည်သည့် Keyword ဖြင့် စတင်ရသနည်း?",
+      question: "Python Function တစ်ခု ဖန်တီးတဲ့အခါ ဘယ် Keyword နဲ့ စရေးရမလဲ?",
       options: [
         "func",
         "function",
@@ -360,7 +360,7 @@ Python အခြေခံကို ကောင်းကောင်းနား
         "fn"
       ],
       correctIndex: 2,
-      explanation: "Python တွင် Function ကြေညာရန် def keyword ကို အသုံးပြုပါတယ်။"
+      explanation: "Python မှာ Function ကြေညာဖို့ def keyword ကို အသုံးပြုရပါတယ်။"
     }
   ]}
 />

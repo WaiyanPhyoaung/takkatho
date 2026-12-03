@@ -9,25 +9,25 @@ import { Aside } from "@astrojs/starlight/components";
 
 Go မှာ ပြင်ပ Library တွေကို အသုံးပြုဖို့နဲ့ ကိုယ့် Project ကို စီမံဖို့ **Go Modules** ကို အသုံးပြုပါတယ်။ (Node.js ရဲ့ `npm` နဲ့ ဆင်တူပါတယ်)။
 
-Project အသစ်တစ်ခု စတင်တဲ့အခါ အောက်ပါ Command ကို အရင်ဆုံး Run ရပါတယ်။
+Project အသစ်တစ်ခု စတင်တဲ့အခါ ဒီ Command ကို အရင်ဆုံး Run ရပါတယ်။
 
 ```bash
 go mod init myproject
 ```
 
-ဒီ Command က `go.mod` ဆိုတဲ့ ဖိုင်တစ်ခုကို ဖန်တီးပေးပါလိမ့်မယ်။ ပြင်ပ Package တွေကို Install လုပ်ချင်ရင် `go get` ကို သုံးရပါတယ်။
+ဒီ Command က `go.mod` ဆိုတဲ့ File တစ်ခုကို ဖန်တီးပေးပါလိမ့်မယ်။ ပြင်ပ Package တွေကို Install လုပ်ချင်ရင် `go get` ကို သုံးရပါတယ်။
 
 ```bash
 go get github.com/gin-gonic/gin
 ```
 
-## Standard Library ၏ စွမ်းအား
+## Standard Library ရဲ့ စွမ်းအား
 
 Go ရဲ့ အားသာချက်တစ်ခုက ပြင်ပ Library တွေ အများကြီး မလိုဘဲ Standard Library ထဲမှာတင် လိုအပ်တာတွေ အစုံအလင် ပါဝင်နေတာပါ။
 
 ### 1. `net/http` (Web Server တည်ဆောက်ခြင်း)
 
-Go မှာ Web Server တစ်ခု တည်ဆောက်ဖို့ အလွန်လွယ်ကူပါတယ်။
+Go မှာ Web Server တစ်ခု တည်ဆောက်ဖို့ တော်တော် လွယ်ကူပါတယ်။
 
 ```go
 package main
@@ -37,7 +37,7 @@ import (
     "net/http"
 )
 
-// Request ဝင်လာတိုင်း အလုပ်လုပ်မည့် Handler Function
+// Request ဝင်လာတိုင်း အလုပ်လုပ်မယ့် Handler Function
 func helloHandler(w http.ResponseWriter, r *http.Request) {
     fmt.Fprintf(w, "Hello, Welcome to Go Web Server!")
 }
@@ -52,7 +52,7 @@ func main() {
 }
 ```
 
-### 2. `encoding/json` (JSON Data များ ကိုင်တွယ်ခြင်း)
+### 2. `encoding/json` (JSON Data တွေ ကိုင်တွယ်ခြင်း)
 
 Web API တွေ ရေးတဲ့အခါ JSON Format ကို အများဆုံး အသုံးပြုကြပါတယ်။ Go မှာ Struct တွေနဲ့ JSON ကို အလွယ်တကူ ပြောင်းလဲနိုင်ပါတယ်။
 
@@ -64,15 +64,15 @@ import (
     "fmt"
 )
 
-// JSON သို့ ပြောင်းမည့် Struct (Field နာမည်များ အကြီးဖြင့် စရမည်)
+// JSON ကို ပြောင်းမယ့် Struct (Field နာမည်တွေ အကြီးနဲ့ စရမယ်)
 type User struct {
-    Name  string `json:"name"`  // JSON တွင် ပေါ်မည့် နာမည်ကို သတ်မှတ်ခြင်း
+    Name  string `json:"name"`  // JSON မှာ ပေါ်မယ့် နာမည်ကို သတ်မှတ်ခြင်း
     Age   int    `json:"age"`
     Email string `json:"email"`
 }
 
 func main() {
-    // 1. Struct မှ JSON သို့ ပြောင်းခြင်း (Marshal)
+    // 1. Struct ကနေ JSON ကို ပြောင်းခြင်း (Marshal)
     user := User{Name: "Mg Mg", Age: 25, Email: "mgmg@example.com"}
     jsonData, err := json.Marshal(user)
     
@@ -82,7 +82,7 @@ func main() {
     }
     fmt.Println("JSON String:", string(jsonData))
 
-    // 2. JSON မှ Struct သို့ ပြောင်းခြင်း (Unmarshal)
+    // 2. JSON ကနေ Struct ကို ပြောင်းခြင်း (Unmarshal)
     jsonString := `{"name":"Aung Aung","age":30,"email":"aung@example.com"}`
     var newUser User
     
@@ -96,5 +96,5 @@ func main() {
 ```
 
 <Aside type="tip" title="Struct Field များ">
-Struct ထဲက Field တွေကို အခြား Package (ဥပမာ `json` Package) ကနေ လှမ်းမြင်နိုင်ဖို့အတွက် **အက္ခရာအကြီး (Capital Letter)** နဲ့ စတင်ရပါမယ်။ အသေးနဲ့စရင် Private ဖြစ်သွားပြီး JSON ထဲမှာ ပါလာမှာ မဟုတ်ပါဘူး။
+Struct ထဲက Field တွေကို တခြား Package (ဥပမာ `json` Package) ကနေ လှမ်းမြင်နိုင်ဖို့အတွက် **အက္ခရာအကြီး (Capital Letter)** နဲ့ စတင်ရပါမယ်။ အသေးနဲ့စရင် Private ဖြစ်သွားပြီး JSON ထဲမှာ ပါလာမှာ မဟုတ်ပါဘူး။
 </Aside>

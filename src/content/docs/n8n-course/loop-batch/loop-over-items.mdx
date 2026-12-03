@@ -1,19 +1,19 @@
 ---
-title: "Loop, Batch & Rate Limiting (Loop အသုံးပြုခြင်းနှင့် Bulk Automation)"
-description: "Data မက်ဆေ့ချ် အမြောက်အမြားကို Rate Limit မကျော်လွန်ဘဲ သန့်ရှင်းစွာ ပို့ဆောင်နိုင်ရန် Loop Over Items, Wait Node နှင့် 429 Error Handling များ တည်ဆောက်ခြင်း"
+title: "Loop, Batch & Rate Limiting (Loop သုံးနည်းနဲ့ Bulk Automation)"
+description: "Data Message အမြောက်အမြားကို Rate Limit မကျော်ဘဲ သန့်သန့်ရှင်းရှင်း ပို့နိုင်အောင် Loop Over Items, Wait Node နဲ့ 429 Error Handling ဆောက်ပုံ"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  Customer အရေအတွက် ရာနှင့်ချီသော Data မက်ဆေ့ချ် များကို Telegram / Email API ၏ Rate Limit (429 Error) မကျော်လွန်စေဘဲ **Loop Over Items** နှင့် **Wait Node** များ သုံး၍ အလိုအလျောက် သန့်ရှင်းစွာ ပို့ဆောင်ပေးနိုင်ရန် ဖြစ်ပါတယ်။
+  Customer ရာနဲ့ချီရှိတဲ့ Data Message တွေကို Telegram / Email API ရဲ့ Rate Limit (429 Error) မကျော်ဘဲ **Loop Over Items** နဲ့ **Wait Node** တွေ သုံးပြီး အလိုအလျောက် စနစ်တကျ ပို့ပေးနိုင်ဖို့ ဖြစ်ပါတယ်။
 </Aside>
 
-## ဘာကြောင့် Loop နှင့် Rate Limiting ကို သုံးရသလဲ?
+## ဘာကြောင့် Loop နဲ့ Rate Limiting သုံးရတာလဲ?
 
-Telegram API (တစ်စက္ကန့်လျှင် Max 30 messages) သို့မဟုတ် Gmail / SMS API များကို Customer List ၁၀၀၀ စာ Array တစ်ခုတည်းဖြင့် တစ်ပြိုင်နက်တည်း POST ပို့ပါက API မှ **429 Too Many Requests (Rate Limit Error)** ပြန်လည် ထုတ်ပေးမည် ဖြစ်ပါတယ်။
+Telegram API (တစ်စက္ကန့်ကို Max 30 messages) ဒါမှမဟုတ် Gmail / SMS API တွေဆီ Customer List ၁,၀၀၀ စာ Array တစ်ခုလုံးကို တစ်ခါတည်း တစ်ပြိုင်နက် ပို့ချလိုက်ရင် API က **429 Too Many Requests (Rate Limit Error)** ပြန်ပစ်ပါလိမ့်မယ်။
 
-ထို့ကြောင့် Customer တစ်ယောက်ချင်းစီအလိုက် Data အပိုင်းလိုက် ခွဲခြား၍ စက္ကန့်အနည်းငယ် ခြားကာ ပို့ဆောင်ပေးမည့် **Looping & Rate Limiting System** ကို တည်ဆောက်ရပါမယ်။
+ဒါကြောင့် Customer တစ်ယောက်ချင်းစီအလိုက် အပိုင်းလိုက် ခွဲပြီး စက္ကန့်အနည်းငယ် ခြားကာ ပို့ပေးမယ့် **Looping & Rate Limiting System** ကို ဆောက်ထားရပါမယ်။
 
 ---
 
@@ -31,29 +31,29 @@ graph TD
 
 ### အဓိက Parameters များ:
 - **Batch Size:** 
-  - `1`: Customer တစ်ဦးချင်းစီအတွက် သီးသန့် Control ယူ၍ ပို့ခြင်း (အန္တရာယ် ကင်းဆုံးနှင့် Personalize အဆင်ပြေဆုံး)။
-  - `50`: အုပ်စုလိုက် ပို့ခြင်း (မြန်ဆန်သော်လည်း Burst Rate Limit မမိစေရန် သတိပြုရမည်)။
+  - `1`: Customer တစ်ယောက်ချင်းစီကို သီးသန့် Control ယူပြီး ပို့တာ (အန္တရာယ် အကင်းဆုံးနဲ့ Personalize အဆင်အပြေဆုံး)။
+  - `50`: အုပ်စုလိုက် ပို့တာ (ပိုမြန်ပေမဲ့ Burst Rate Limit မမိအောင် ဂရုစိုက်ရပါမယ်)။
 - **Outputs:**
-  - `loop` Output: Item တစ်ခုချင်းစီကို Process ပြုလုပ်ပြီးပါက Loop Over Items Node ထံသို့ **ပြန်လည် မြှား ချိတ်ဆက် (Loop Back)** ပေးရပါမည်။
-  - `done` Output: Batch တစ်ခုလုံး ပြီးစီးသွားပါက နောက်ဆုံး Admin Alert ထံ သို့ သွားမည့် လမ်းကြောင်း ဖြစ်ပါတယ်။
+  - `loop` Output: Item တစ်ခုချင်းစီကို လုပ်ပြီးတာနဲ့ Loop Over Items Node ဆီ **ပြန်ချိတ်ပေး (Loop Back)** ရပါမယ်။
+  - `done` Output: Batch တစ်ခုလုံး ပြီးသွားတဲ့အခါ နောက်ဆုံး Admin Alert ဆီ သွားမယ့် လမ်းကြောင်း ဖြစ်ပါတယ်။
 
 ---
 
-## 2. Wait Node ဖြင့် Rate Limit ထိန်းချုပ်ခြင်း
+## 2. Wait Node နဲ့ Rate Limit ထိန်းခြင်း
 
-Loop Output လမ်းကြောင်း ထဲတွင် **Wait Node** ကို ချိတ်ဆက်ပေးရပါမည်:
+Loop Output လမ်းကြောင်းထဲမှာ **Wait Node** ကို ချိတ်ထားပေးရပါမယ်:
 
 - **Resume Mode:** `After Time Interval`
 - **Wait Amount:** `2 Seconds`
 
-ဒါဆိုရင် မက်ဆေ့ချ် တစ်စောင် ပို့ပြီးတိုင်း ၂ စက္ကန့် အလိုအလျောက် နားပေးသွားမည် ဖြစ်သောကြောင့် Server မှ Spam Bot မဟုတ်ကြောင်း ယုံကြည်စိတ်ချစွာ လက်ခံသွားမည် ဖြစ်ပါတယ်။
+ဒါဆိုရင် Message တစ်စောင် ပို့ပြီးတိုင်း ၂ စက္ကန့် အလိုအလျောက် နားပေးသွားမှာ ဖြစ်လို့ Server က Spam Bot လို့ မသတ်မှတ်ဘဲ စိတ်ချလက်ချ လက်ခံသွားပါမယ်။
 
 ---
 
 ## 3. 429 Error Handling (Automatic Backoff)
 
-အကယ်၍ API မှ `429 Too Many Requests` တုံ့ပြန်လာပါက:
+တကယ်လို့ API က `429 Too Many Requests` ပြန်လာခဲ့ရင်:
 
-1. Node ၏ Settings တွင် `On Error: Continue Using Error Output` ထားပါ။
-2. Error Output ထဲတွင် IF Node ဖြင့် Status Code `429` ဟု စစ်ဆေးပါ။
-3. Status Code 429 ဖြစ်ပါက **Wait Node** ဖြင့် စက္ကန့်အနည်းငယ် (Exponential Backoff) ထပ်မံ နားပြီးမှ ထို Item ကို **Retry ပြန်လည် ပို့ဆောင်** စေပါ။
+1. Node ရဲ့ Settings မှာ `On Error: Continue Using Error Output` ထားပါ။
+2. Error Output ထဲမှာ IF Node နဲ့ Status Code `429` ဟုတ်မဟုတ် စစ်ပါ။
+3. Status Code `429` ဖြစ်နေရင် **Wait Node** နဲ့ စက္ကန့်အနည်းငယ် (Exponential Backoff) ထပ်စောင့်ပြီးမှ အဲဒီ Item ကို **Retry ပြန်ပို့** ခိုင်းပါ။

@@ -12,13 +12,13 @@ import formSubmission from '@/assets/html/form-submission.svg'
 
 
 <Aside title="ရည်ရွယ်ချက်">
-ဒီအခန်းမှာတော့ User တွေဆီက Data တွေကို Website ဆီ လှမ်းပို့ပေးနိုင်တဲ့ HTML Form တွေ ဘယ်လို ဖန်တီးရမလဲဆိုတာ လေ့လာကြပါမယ် ခင်ဗျာ။ Form တွေက Contact Page တွေ၊ စစ်တမ်းတွေ၊ Register လုပ်တာတွေ၊ နဲ့ Login ဝင်တာတွေအတွက် မရှိမဖြစ် လိုအပ်ပါတယ်။ Form element တွေ၊ Input တွေ၊ Label တွေ၊ Dropdown တွေ၊ Textarea တွေ၊ နဲ့ Button တွေအကြောင်း သေသေချာချာ သင်ယူရမှာပါ။
+ဒီအခန်းမှာတော့ User တွေဆီက Data တွေကို Website ဆီ လှမ်းပို့ပေးနိုင်တဲ့ HTML Form တွေ ဘယ်လို ဖန်တီးရမလဲဆိုတာ လေ့လာကြပါမယ်။ Form တွေက Contact Page တွေ၊ စစ်တမ်းတွေ၊ Register လုပ်တာတွေနဲ့ Login ဝင်တာတွေအတွက် မရှိမဖြစ် လိုအပ်ပါတယ်။ Form element တွေ၊ Input တွေ၊ Label တွေ၊ Dropdown တွေ၊ Textarea တွေနဲ့ Button တွေအကြောင်း သေသေချာချာ သင်ယူရမှာပါ။
 </Aside>
 
 ## Form ဆိုတာ ဘာလဲ?
-Form ဆိုတာက User တွေဆီက အချက်အလက်တွေကို စုဆောင်းပြီး Server ဆီကို ပို့ပေးတဲ့ HTML Element တစ်ခုပါ။
+Form ဆိုတာက User တွေဆီက အချက်အလက်တွေကို စုဆောင်းပြီး Server ဆီ ပို့ပေးတဲ့ HTML Element တစ်ခုပါ။
 
-**ဥပမာနှိုင်းယှဉ်ချက်** — Form ကို Digital ဖြည့်လွှာတစ်ခုလို သဘောထားနိုင်ပါတယ်။ ဘဏ်မှာ Account ဖွင့်တဲ့အခါ ဖြည့်ရတဲ့ ဖြည့်လွှာလိုမျိုးပါပဲ — User က ဖြည့်ပြီး Submit နှိပ်လိုက်ရင် Server ဆီကို ပေးပို့သွားတာ ဖြစ်ပါတယ်။
+**ဥပမာနှိုင်းယှဉ်ချက်** — Form ကို Digital ဖြည့်လွှာတစ်ခုလို သဘောထားနိုင်ပါတယ်။ ဘဏ်မှာ Account ဖွင့်တဲ့အခါ ဖြည့်ရတဲ့ ဖြည့်လွှာလိုမျိုးပါပဲ — User က ဖြည့်ပြီး Submit နှိပ်လိုက်ရင် Server ဆီ ပေးပို့သွားတာ ဖြစ်ပါတယ်။
 
 ### အသုံးပြုပုံများ -
 
@@ -30,15 +30,15 @@ Form ဆိုတာက User တွေဆီက အချက်အလက်တ�
 <ContentImage src={formImage} alt="form sample" height={350} />
 
 ## Form Submission Flow (ဖောင်တင်သွင်းတဲ့ ဖြစ်စဉ်)
-User တစ်ယောက်က Submit ကို နှိပ်လိုက်ရင် ဘာတွေဖြစ်သွားသလဲ ဆိုတာကို အရင် ကြည့်လိုက်ရအောင်။ စာပို့တာနဲ့ ဥပမာ နှိုင်းထားပါတယ် — ဖြည့်ထားတဲ့ Form = ရေးထားတဲ့ စာ၊ Submit = Post Box ထဲထည့်တာ၊ Server = Post Office လို့ မှတ်ယူနိုင်ပါတယ်။
+User တစ်ယောက်က Submit ကို နှိပ်လိုက်ရင် ဘာတွေဖြစ်သွားသလဲ ဆိုတာ အရင် ကြည့်လိုက်ရအောင်။ စာပို့တာနဲ့ ဥပမာ နှိုင်းထားပါတယ် — ဖြည့်ထားတဲ့ Form = ရေးထားတဲ့ စာ၊ Submit = စာတိုက်ပုံးထဲ ထည့်တာ၊ Server = စာတိုက်ရုံး လို့ မှတ်ယူနိုင်ပါတယ်။
 
 <ContentImage src={formSubmission} alt="Form Submission Flow Diagram" />
 
 ## Form တည်ဆောက်ပုံ
-Form တစ်ခုကို `<form>` tag နဲ့ ဖန်တီးပါတယ်။ အဓိကကျတဲ့ Attribute နှစ်ခုကတော့-
+Form တစ်ခုကို `<form>` tag နဲ့ ဖန်တီးပါတယ်။ အဓိကကျတဲ့ Attribute နှစ်ခုကတော့ -
 
 - `action` – Form data တွေကို ဘယ် URL ဆီ ပို့ရမလဲ သတ်မှတ်ပေးတယ်။
-- `method` – Data ကို `GET` (URL ထဲမှာ မြင်နိုင်) ဒါမှမဟုတ် `POST` (လုံခြုံစွာ ဖောက်ထုတ်ပို့) ဆိုတဲ့ နည်းလမ်းတွေထဲက ဘယ်နည်းနဲ့ ပို့မလဲ ဆိုတာ သတ်မှတ်ပေးတယ်။
+- `method` – Data ကို `GET` (URL ထဲမှာ မြင်နိုင်အောင် ထည့်ပို့) ဒါမှမဟုတ် `POST` (Request body ထဲကနေ မမြင်ရအောင် ပို့) ဆိုတဲ့ နည်းလမ်းတွေထဲက ဘယ်နည်းနဲ့ ပို့မလဲ သတ်မှတ်ပေးတယ်။
 
 ```html
 <form action="submit_form.php" method="post">
@@ -46,17 +46,17 @@ Form တစ်ခုကို `<form>` tag နဲ့ ဖန်တီးပါတ
 </form>
 ```
 
-**ရှင်းလင်းချက်:**
+**ရှင်းလင်းချက် -**
 
-- `action="submit_form.php"` — form data တွေကို `submit_form.php` file ဆီ ပို့ပေးမှာ ဖြစ်တယ်။ Password လိုမျိုး အထိန်းအကျောင်း (Sensitive) ဒေတာ ပို့တဲ့အခါ `method="post"` ကို အမြဲ သုံးပါ — URL ထဲမှာ မပြဘဲ ဖောက်ထုတ်ပို့ပေးလို့ ပိုလုံခြုံပါတယ်။
+- `action="submit_form.php"` — Form data တွေကို `submit_form.php` file ဆီ ပို့ပေးမှာ ဖြစ်တယ်။ Password လိုမျိုး လျှို့ဝှက်ထားသင့်တဲ့ (Sensitive) Data တွေ ပို့တဲ့အခါ `method="post"` ကို အမြဲ သုံးပါ — URL ထဲမှာ ပေါ်မနေဘဲ Request body ထဲကနေ သီးသန့် ပို့ပေးတာမို့ ပိုလုံခြုံပါတယ်။
 
 ## Input Fields
-**Input field** တွေက User တွေ Data ဖြည့်ဖို့ အတွက်သုံးတာပါ။ `<input>` tag ကို `type` attribute အမျိုးမျိုးနဲ့ တွဲသုံးပါတယ်-
+**Input field** တွေက User တွေ Data ဖြည့်ဖို့အတွက် သုံးတာပါ။ `<input>` tag ကို `type` attribute အမျိုးမျိုးနဲ့ တွဲသုံးပါတယ် -
 
 | Input Type | ရှင်းလင်းချက် |
 |------------|-------------------------------------------------------------------|
 | text       | Text ထည့်ရန် (ဥပမာ - နာမည်)။            |
-| password   | စကားဝှက်ထည့်ရန် (စာလုံးတွေက ဖျောက်ထားပေးတယ်)။                  |
+| password   | စကားဝှက်ထည့်ရန် (စာလုံးတွေကို ဖျောက်ထားပေးတယ်)။                  |
 | email      | Email လိပ်စာထည့်ရန်။                                            |
 | number     | Number သီးသန့်ထည့်ရန် (ဥပမာ - အသက်)။                            |
 | date       | ရက်စွဲရွေးရန်။                                                  |
@@ -67,21 +67,21 @@ Form တစ်ခုကို `<form>` tag နဲ့ ဖန်တီးပါတ
 <ContentImage src={inputsImage} alt="inputs sample" height={300} />
 
 ## Labels — Input ခေါင်းစဉ်တပ်ခြင်း
-`<label>` tag ကို Input field နဲ့ တွဲပြီး ခေါင်းစဉ်တပ်ဖို့ သုံးပါတယ်။ `for` attribute ရဲ့ value က သက်ဆိုင်ရာ Input ရဲ့ `id` value နဲ့ **ကိုက်ညီ**နေဖို့ အလွန် အရေးကြီးပါတယ်။
+`<label>` tag ကို Input field နဲ့ တွဲပြီး ခေါင်းစဉ်တပ်ဖို့ သုံးပါတယ်။ `for` attribute ရဲ့ value က သက်ဆိုင်ရာ Input ရဲ့ `id` value နဲ့ **ကိုက်ညီ**နေဖို့ အရမ်း အရေးကြီးပါတယ်။
 
 ```html
 <label for="email">Email:</label>
 <input type="email" id="email" name="email">
 ```
 
-**ဘာကြောင့် Label ထည့်ရမလဲ:**
+**ဘာကြောင့် Label ထည့်ရမလဲ -**
 
-- Label ကို နှိပ်လိုက်ရင် သက်ဆိုင်ရာ Input box ကို အလိုအလျောက် Focus ပေးပါတယ် (ဖုန်းပေါ်မှာ သုံးတဲ့အခါ အထူး အဆင်ပြေပါတယ်)
-- Screen reader တွေက Label ကို ဖတ်ပြပြီး Input မှာ ဘာဖြည့်ရမလဲ ပြောပြပေးပါတယ်
-- `label` မပါဘဲ Input ထဲက `placeholder` လောက်နဲ့ပဲ ထားတာဟာ Accessibility လုံးဝ မကောင်းပါဘူး။
+- Label ကို နှိပ်လိုက်ရင် သက်ဆိုင်ရာ Input box ကို အလိုအလျောက် Focus ပေးပါတယ် (ဖုန်းပေါ်မှာ သုံးတဲ့အခါ အထူး အဆင်ပြေပါတယ်)။
+- Screen reader တွေက Label ကို ဖတ်ပြပြီး Input မှာ ဘာဖြည့်ရမလဲ ပြောပြပေးပါတယ်။
+- `label` မပါဘဲ Input ထဲက `placeholder` လောက်နဲ့ပဲ ထားတာက Accessibility လုံးဝ မကောင်းပါဘူး။
 
 ## Fieldset နှင့် Legend — Input တွေကို အုပ်စုဖွဲ့ခြင်း
-Form တစ်ခုမှာ Input field တွေ အရမ်း အများကြီး ရှိနေတဲ့အခါ၊ ဆက်စပ်တဲ့ Field တွေကို `<fieldset>` နဲ့ စုဖွဲ့ပြီး `<legend>` နဲ့ ခေါင်းစဉ်တပ်ပေးနိုင်ပါတယ်။ ဒါက Accessibility ကောင်းမွန်သလို ဖတ်ရတာလည်း ပိုသပ်ရပ်သွားစေပါတယ်။
+Form တစ်ခုမှာ Input field တွေ အများကြီး ရှိနေတဲ့အခါ ဆက်စပ်တဲ့ Field တွေကို `<fieldset>` နဲ့ စုဖွဲ့ပြီး `<legend>` နဲ့ ခေါင်းစဉ်တပ်ပေးနိုင်ပါတယ်။ ဒါက Accessibility ကောင်းမွန်သလို ဖတ်ရတာလည်း ပိုသပ်ရပ်သွားစေပါတယ်။
 
 **ဥပမာ —**
 
@@ -109,22 +109,22 @@ Form တစ်ခုမှာ Input field တွေ အရမ်း အမျာ
 </form>
 ```
 
-- `<fieldset>` — ဆက်စပ်တဲ့ Input တွေကို ဘောင်ခတ်ပြီး စုစည်းပေးတဲ့ Container ပါ
-- `<legend>` — `<fieldset>` ရဲ့ ခေါင်းစဉ် (ဘောင်ကြိုးပေါ်မှာ ပေါ်ပါတယ်)
+- `<fieldset>` — ဆက်စပ်တဲ့ Input တွေကို ဘောင်ခတ်ပြီး စုစည်းပေးတဲ့ Container ပါ။
+- `<legend>` — `<fieldset>` ရဲ့ ခေါင်းစဉ် (ဘောင်ထိပ်နားမှာ ခေါင်းစဉ်အဖြစ် ပေါ်ပါတယ်)။
 
 ## Form Validation Attributes
-HTML မှာ JavaScript ကို မလိုဘဲ Browser ကနေတိုက်ရိုက် Input data တွေကို စစ်ဆေးနိုင်တဲ့ Validation attribute လေးတွေ ရှိပါတယ်။
+HTML မှာ JavaScript မလိုဘဲ Browser ကနေတိုက်ရိုက် Input data တွေကို စစ်ဆေးနိုင်တဲ့ Validation attribute လေးတွေ ရှိပါတယ်။
 
 | Attribute | ရှင်းလင်းချက် | ဥပမာ |
 |-----------|--------------|-------|
-| `required` | ဖြည့်မှ Submit လုပ်ခွင့်ပြုတယ် | `<input type="text" required>` |
+| `required` | မဖြစ်မနေ ဖြည့်မှ Submit လုပ်ခွင့်ပြုတယ် | `<input type="text" required>` |
 | `minlength` | အနည်းဆုံး စာလုံးရေ သတ်မှတ်တယ် | `<input type="text" minlength="3">` |
 | `maxlength` | အများဆုံး စာလုံးရေ သတ်မှတ်တယ် | `<input type="text" maxlength="50">` |
 | `min` | ဂဏန်း/ရက်စွဲ အနည်းဆုံးတန်ဖိုး | `<input type="number" min="1">` |
 | `max` | ဂဏန်း/ရက်စွဲ အများဆုံးတန်ဖိုး | `<input type="number" max="100">` |
 | `pattern` | Regex pattern နဲ့ စစ်တယ် | `<input type="text" pattern="[A-Za-z]+">` |
 
-**ဥပမာ — Validation ပါတဲ့ Form တစ်ခု:**
+**ဥပမာ — Validation ပါတဲ့ Form တစ်ခု -**
 
 ```html
 <form action="submit.html" method="post">
@@ -139,12 +139,12 @@ HTML မှာ JavaScript ကို မလိုဘဲ Browser ကနေတိ�
 ```
 
 <Aside type="caution" title="သတိပြုရန်">
-HTML validation တွေဟာ User Experience ကို ပိုကောင်းစေပေမဲ့ Server-side validation ကို **ဘယ်တော့မှ အစားမထိုးနိုင်ပါဘူး**။ Security အတွက် Server ဘက်ကနေလည်း Data ကို အမြဲတမ်း စစ်ဆေးရပါမယ် ခင်ဗျာ။
+HTML validation တွေက User Experience ကို ပိုကောင်းစေပေမဲ့ Server-side validation ကို **ဘယ်တော့မှ အစားမထိုးနိုင်ပါဘူး**။ Security အတွက် Server ဘက်ကနေလည်း Data ကို အမြဲတမ်း စစ်ဆေးရပါမယ်။
 </Aside>
 
 ## ကိုယ်တိုင် စမ်းသပ်ရေးသားကြည့်ရန် (Live Form Playground)
 
-`required`, `minlength`, `type="email"` စတဲ့ validation attributes တွေကို ပြောင်းလဲပြီး Submit လုပ်ကြည့်ပါ ခင်ဗျာ။
+`required`, `minlength`, `type="email"` စတဲ့ validation attributes တွေကို ပြောင်းလဲပြီး Submit လုပ်ကြည့်ပါ။
 
 <CodePlayground
   client:idle

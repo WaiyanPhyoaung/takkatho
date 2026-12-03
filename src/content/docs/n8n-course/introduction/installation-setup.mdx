@@ -1,6 +1,6 @@
 ---
-title: "n8n ထည့်သွင်းခြင်းနှင့် Setup"
-description: "n8n ကို Local Machine ပေါ်တွင် Install လုပ်ပြီး စတင်အသုံးပြုနည်း"
+title: "n8n Install လုပ်ပုံနဲ့ Setup"
+description: "n8n ကို Local Computer ပေါ်မှာ Install လုပ်ပြီး စသုံးနည်း"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
@@ -8,27 +8,27 @@ import FlowDiagram from "@/components/diagrams/FlowDiagram.astro";
 
 ## n8n ကို ဘယ်လို Run မလဲ?
 
-n8n ကို (၃) မျိုး Run လို့ ရပါတယ် -
+n8n ကို နည်းလမ်း (၃) မျိုးနဲ့ Run လို့ ရပါတယ် —
 
 - **npx / npm** — Local Development (အလွယ်ဆုံး)
-- **Docker** — Isolated Environment
-- **n8n Cloud** — Managed Service (Credit Card လိုအပ်သည်)
+- **Docker** — Isolated Environment (ပိုစနစ်ကျ)
+- **n8n Cloud** — Managed Service (Credit Card လိုအပ်ပါတယ်)
 
-Beginner တွေအနေနဲ့ **npx** ကို သုံးဖို့ အကြံပြုပါတယ်။
+Beginner တွေအနေနဲ့တော့ **npx** နဲ့ စသုံးဖို့ အကြံပြုပါတယ်။
 
-## Option 1: npx ဖြင့် စတင်ခြင်း (အမြန်ဆုံး)
+## Option 1: npx နဲ့ စတင်ခြင်း (အမြန်ဆုံး)
 
 ### လိုအပ်ချက်
 
-- **Node.js** version 18.17+ ထည့်ထားဖို့ လိုပါတယ်။
+- **Node.js** version 18.17+ ရှိထားဖို့ လိုပါတယ်။
 
-Node.js ရှိ/မရှိ စစ်ကြည့်ပါ -
+Node.js ရှိမရှိ Terminal မှာ စစ်ကြည့်ပါ —
 ```bash
 node --version
 # v20.11.0 လိုမျိုး Output ထွက်ရပါမယ်
 ```
 
-မရှိသေးရင် [nodejs.org](https://nodejs.org) ကနေ Download လုပ်ပြီး Install လုပ်နိုင်ပါတယ်။
+မရှိသေးရင် [nodejs.org](https://nodejs.org) ကနေ Download ဆွဲပြီး Install လုပ်နိုင်ပါတယ်။
 
 ### n8n ကို Run ခြင်း
 
@@ -38,7 +38,7 @@ npx n8n
 
 ပထမဆုံး Run ရင် n8n ကို Download ဆွဲပြီး အလိုအလျောက် စတင်ပေးသွားမှာပါ။
 
-Terminal မှာ ဒီလို Output မြင်ရရင် အောင်မြင်ပါပြီ -
+Terminal မှာ ဒီလို Output မြင်ရရင် အောင်မြင်ပါပြီ —
 
 ```
 n8n ready on 0.0.0.0, port 5678
@@ -46,15 +46,15 @@ Editor is now accessible via:
 http://localhost:5678
 ```
 
-Browser ဖွင့်ပြီး **http://localhost:5678** ကို သွားပါ။
+Browser ဖွင့်ပြီး **http://localhost:5678** ကို သွားလိုက်ပါ။
 
-<Aside type="tip" title="တစ်ကြိမ် Install ပြီးနောက် ပိုမြန်သည်">
-`npx n8n` ကို ဒုတိယအကြိမ် Run ရင် Download မလုပ်တော့ဘဲ တိုက်ရိုက် စတင်မှာပါ။
+<Aside type="tip" title="တစ်ကြိမ် Run ပြီးနောက် ပိုမြန်ပါတယ်">
+`npx n8n` ကို ဒုတိယအကြိမ် ပြန် Run ရင် ထပ် Download မဆွဲတော့ဘဲ ချက်ချင်း ပွင့်လာပါလိမ့်မယ်။
 </Aside>
 
-## Option 2: Docker ဖြင့် Run ခြင်း
+## Option 2: Docker နဲ့ Run ခြင်း
 
-Docker သုံးတတ်ရင်တော့ ပိုစနစ်ကျပါတယ် -
+Docker သုံးတတ်ရင်တော့ Environment သီးသန့် ဖြစ်လို့ ပိုစနစ်ကျပါတယ် —
 
 ```bash
 docker run -it --rm \
@@ -66,9 +66,9 @@ docker run -it --rm \
 
 | Flag | ရည်ရွယ်ချက် |
 |------|------------|
-| `-p 5678:5678` | Port ချိတ်ဆက်ရန် |
-| `-v ~/.n8n:/home/node/.n8n` | Data သိမ်းဆည်းရန် Volume |
-| `--rm` | Container ပိတ်ရင် ဖျက်ပစ်ရန် |
+| `-p 5678:5678` | Port ချိတ်ဆက်ဖို့ |
+| `-v ~/.n8n:/home/node/.n8n` | Data သိမ်းဆည်းမယ့် Volume |
+| `--rm` | Container ပိတ်ရင် ဖျက်ပစ်ဖို့ |
 
 ## Option 3: npm global install
 
@@ -77,30 +77,30 @@ npm install -g n8n
 n8n start
 ```
 
-## n8n ကို ပထမဆုံး ဖွင့်ရာတွင်
+## n8n ကို ပထမဆုံး ဖွင့်တဲ့အခါ
 
-Browser ကနေ `http://localhost:5678` ကို သွားလိုက်ရင် Owner Account Setup Screen ပေါ်လာပါမယ်။ အဲဒီမှာ Admin User တစ်ဦး ဖန်တီးရမှာပါ -
+Browser ကနေ `http://localhost:5678` ကို ဖွင့်လိုက်ရင် Owner Account Setup Screen ပေါ်လာပါမယ်။ အဲဒီမှာ Admin User တစ်ဦး ဆောက်ပေးရပါမယ် —
 
 1. First Name, Last Name, Email နဲ့ Password ထည့်ပါ။
 2. "Get Started" ကို နှိပ်ပါ။
 
 ## n8n Interface Overview
 
-Login ဝင်ပြီးတာနဲ့ Main Dashboard ကို မြင်ရပါပြီ။ Left Sidebar မှာ Navigation Menu ရှိပြီး Main Area မှာ Workflows တွေကို ပြသပေးမှာပါ။
+Login ဝင်ပြီးတာနဲ့ Main Dashboard ကို မြင်ရပါပြီ။ ဘယ်ဘက် Sidebar မှာ Navigation Menu ရှိပြီး Main Area မှာ Workflows တွေကို ပြပေးမှာပါ။
 
 ### Sidebar Navigation
 
 | Menu | ရည်ရွယ်ချက် |
 |------|------------|
-| **Workflows** | Automation Workflows တွေကို ကြည့်ရန် / ဖန်တီးရန် |
-| **Templates** | Built-in Templates များ ရှာဖွေရန် |
-| **Credentials** | API Keys နဲ့ Passwords လုံခြုံစွာ သိမ်းဆည်းရန် |
-| **Executions** | Workflow အလုပ်လုပ်ခဲ့တဲ့ History ကြည့်ရန် |
-| **Settings** | n8n Configuration ပြင်ဆင်ရန် |
+| **Workflows** | Automation Workflows တွေကို ကြည့်ဖို့ / ဆောက်ဖို့ |
+| **Templates** | Built-in Templates တွေ ရှာဖွေဖို့ |
+| **Credentials** | API Keys နဲ့ Passwords လုံခြုံစွာ သိမ်းထားဖို့ |
+| **Executions** | Workflow Run ခဲ့တဲ့ History ကြည့်ဖို့ |
+| **Settings** | n8n Configuration ပြင်ဆင်ဖို့ |
 
 ## Workflow Editor ကို ဖွင့်ကြည့်ခြင်း
 
-"+ New Workflow" ကို နှိပ်ပါ။ Editor ရဲ့ ဘယ်ဘက်က Node Panel မှာ Apps တွေကို ရှာဖွေနိုင်ပြီး Canvas ပေါ်ကို Drag ဆွဲယူပြီး ထည့်နိုင်ပါတယ်။
+"+ New Workflow" ကို နှိပ်ပါ။ Editor ရဲ့ ဘယ်ဘက် Node Panel မှာ App တွေကို ရှာနိုင်ပြီး Canvas ပေါ်ကို Drag ဆွဲထည့်နိုင်ပါတယ်။
 
 <FlowDiagram
   nodes={[
@@ -108,11 +108,11 @@ Login ဝင်ပြီးတာနဲ့ Main Dashboard ကို မြင်
     { label: "Canvas", sublabel: "Drag & Drop", type: "action" },
     { label: "Node Config", sublabel: "Right Panel", type: "action" }
   ]}
-  caption="Workflow Editor ၏ အဓိကနေရာ (၃) ခု"
+  caption="Workflow Editor ရဲ့ အဓိကနေရာ (၃) ခု"
 />
 
-<Aside type="note" title="Data သိမ်းဆည်းရာ နေရာ">
-Default အနေနဲ့ n8n Data တွေကို `~/.n8n` Directory အောက်မှာ SQLite နဲ့ သိမ်းဆည်းပါတယ်။ Production အတွက်ဆိုရင်တော့ PostgreSQL သုံးဖို့ Configure ပြောင်းလုပ်သင့်ပါတယ်။
+<Aside type="note" title="Data သိမ်းဆည်းတဲ့ နေရာ">
+Default အနေနဲ့ n8n Data တွေကို `~/.n8n` Directory အောက်မှာ SQLite နဲ့ သိမ်းပါတယ်။ Production အတွက်ဆိုရင်တော့ PostgreSQL သုံးဖို့ Config ပြောင်းထားသင့်ပါတယ်။
 </Aside>
 
 ## Troubleshooting
@@ -120,7 +120,7 @@ Default အနေနဲ့ n8n Data တွေကို `~/.n8n` Directory အေ
 ### Port 5678 Already in Use
 
 ```bash
-# Port သုံးနေတဲ့ Process ကို ရှာရန်
+# Port သုံးနေတဲ့ Process ကို ရှာဖို့
 lsof -i :5678       # macOS / Linux
 netstat -ano | findstr :5678  # Windows
 
@@ -131,9 +131,9 @@ N8N_PORT=5679 npx n8n
 ### Permission Error (Linux/macOS)
 
 ```bash
-# n8n Data Folder Permission ပြင်ရန်
+# n8n Data Folder Permission ပြင်ဖို့
 mkdir -p ~/.n8n
 chmod 700 ~/.n8n
 ```
 
-ဆက်ပြီးတော့ Core Concepts တွေကို လေ့လာကြပါမယ် ခင်ဗျာ။
+ဆက်ပြီး Core Concepts တွေကို လေ့လာသွားရအောင်။

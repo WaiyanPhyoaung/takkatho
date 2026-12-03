@@ -1,15 +1,15 @@
 ---
 title: "Facebook Messenger Auto-Reply AI Bot (Special Episode)"
-description: "Facebook Messenger API, Meta Graph API v25.0, Meta Webhook Verification နှင့် n8n HTTP Request တို့ဖြင့် ရိုင်းစိုင်းသော စာများကို ယဉ်ကျေးစွာ ဖြေရှင်းပေးသည့် AI Auto-Reply Bot တည်ဆောက်ခြင်း"
+description: "Facebook Messenger API, Meta Graph API v25.0, Meta Webhook Verification နဲ့ n8n HTTP Request သုံးပြီး Customer စာတွေကို ယဉ်ယဉ်ကျေးကျေး ဖြေပေးမယ့် AI Auto-Reply Bot တည်ဆောက်ပုံ"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  Facebook Page သို့ ဝင်ရောက်လာသော မက်ဆေ့ချ်များကို **Meta Webhook** ဖြင့် ဖမ်းယူ၍၊ AI Model (Gemini / Claude / OpenAI) ဖြင့် သုံးသပ်ကာ **Meta Graph API (v25.0)** မှတစ်ဆင့် စက္ကန့်ပိုင်းအတွင်း ယဉ်ကျေးစွာ အလိုအလျောက် စာပြန်ပေးသည့် Messenger AI Bot ကို တည်ဆောက်ရန် ဖြစ်ပါတယ်။
+  Facebook Page ဆီ ဝင်လာတဲ့ Message တွေကို **Meta Webhook** နဲ့ ဖမ်းယူပြီး AI Model (Gemini / Claude / OpenAI) နဲ့ နားလည်အောင် ဖတ်ကာ **Meta Graph API (v25.0)** ကနေ စက္ကန့်ပိုင်းအတွင်း ယဉ်ယဉ်ကျေးကျေး Auto စာပြန်ပေးမယ့် Messenger AI Bot ကို တည်ဆောက်သွားပါမယ်။
 </Aside>
 
-## Messenger AI Bot ၏ Architecture
+## Messenger AI Bot ရဲ့ Architecture
 
 ```mermaid
 graph LR
@@ -24,10 +24,10 @@ graph LR
 
 ## 1. Meta Webhook Verification Setup
 
-Facebook Developer Portal မှ n8n Webhook သို့ ချိတ်ဆက်ရာတွင် Meta မှ `GET` Request ဖြင့် **hub.verify_token** စစ်ဆေးပါသည်:
+Facebook Developer Portal ကနေ n8n Webhook ဆီ ချိတ်တဲ့အခါ Meta က `GET` Request နဲ့ **hub.verify_token** ကို အရင် စစ်ပါတယ်:
 
 1. **n8n Webhook Node (GET & POST):**
-   - HTTP Method: `GET` (Verification အတွက်) နှင့် `POST` (Incoming Messages အတွက်)။
+   - HTTP Method: `GET` (Verification အတွက်) နဲ့ `POST` (Incoming Messages အတွက်)။
    - Path: `facebook-webhook`
 2. **Verification Response (Code / Switch Node):**
    ```javascript
@@ -41,7 +41,7 @@ Facebook Developer Portal မှ n8n Webhook သို့ ချိတ်ဆက�
 
 ## 2. Incoming Payload Data Extraction
 
-Customer မက်ဆေ့ချ် ဝင်ရောက်လာပါက **Set Node (Edit Fields)** ဖြင့် Data သန့်စင်ပါ:
+Customer Message ဝင်လာတဲ့အခါ **Set Node (Edit Fields)** နဲ့ လိုအပ်တဲ့ Field တွေကို ခွဲထုတ်ပါ:
 
 - **Sender Page-Scoped ID (PSID):** `{{ $json.body.entry[0].messaging[0].sender.id }}`
 - **Message Text:** `{{ $json.body.entry[0].messaging[0].message.text }}`
@@ -50,15 +50,15 @@ Customer မက်ဆေ့ချ် ဝင်ရောက်လာပါက **S
 
 ## 3. AI Persona & Prompting
 
-AI Agent ၏ **System Instructions (Prompt)** တွင် အောက်ပါအတိုင်း ညွှန်ကြားပါ:
+AI Agent ရဲ့ **System Instructions (Prompt)** မှာ ဒီလို ညွှန်ကြားထားပါ:
 
-> "မင်းက ကျွန်တော်တို့ ဆိုင်ရဲ့ ဖော်ရွေ ယဉ်ကျေးလှတဲ့ Customer Support Specialist ဖြစ်ပါတယ်။ ဝင်လာတဲ့ မက်ဆေ့ချ်က ဘယ်လောက်ပဲ ဒေါသပါနေပါစေ၊ ရိုင်းစိုင်းစွာ ပေတေဆဲဆိုနေပါစေ၊ စိတ်ရှည်စွာဖြင့် ယဉ်ကျေးပျူငှာစွာ တောင်းပန်၍ ဆိုင်၏ ဂုဏ်သိက္ခာကို ထိန်းသိမ်းပြီး မြန်မာလို အတိုချုံး ပြန်လည် ဖြေရှင်း ဖြေကြားပေးပါ။"
+> "မင်းက ကျွန်တော်တို့ ဆိုင်ရဲ့ ဖော်ရွေ ယဉ်ကျေးတဲ့ Customer Support ပါ။ ဝင်လာတဲ့ မက်ဆေ့ချ်က ဘယ်လောက်ပဲ စိတ်တိုနေပါစေ၊ စိတ်ရှည်ရှည်နဲ့ ယဉ်ယဉ်ကျေးကျေး တောင်းပန်ပြီး ဆိုင်ရဲ့ ဂုဏ်သိက္ခာကို ထိန်းသိမ်းကာ မြန်မာလို အတိုချုံး ဖြေရှင်းပြန်ဖြေပေးပါ။"
 
 ---
 
-## 4. HTTP Request Node ဖြင့် Messenger ထံ စာပြန်ပို့ခြင်း
+## 4. HTTP Request Node နဲ့ Messenger ဆီ စာပြန်ပို့ခြင်း
 
-AI မှ ထုတ်ပေးလိုက်သော တုံ့ပြန်မှုကို **HTTP Request Node** ဖြင့် Facebook Graph API ထံ POST ပို့ပါ:
+AI ထုတ်ပေးလိုက်တဲ့ အဖြေကို **HTTP Request Node** နဲ့ Facebook Graph API ဆီ POST ပို့ပါ:
 
 - **Method:** `POST`
 - **URL:** `https://graph.facebook.com/v25.0/me/messages`
@@ -77,5 +77,5 @@ AI မှ ထုတ်ပေးလိုက်သော တုံ့ပြန်
   ```
 
 <Aside type="caution" title="⚠️ Facebook 24-Hour Messaging Window">
-  Meta ၏ စည်းမျဉ်းအရ Customer က မက်ဆေ့ချ် ပို့ပြီး **၂၄ နာရီအတွင်း** ၌သာ အခမဲ့ စာပြန်ပို့ပိုင်ခွင့် (Standard Messaging Window) ရှိပါတယ်။ ၂၄ နာရီ ကျော်လွန်သွားပါက Message Tag (ဥပမာ - `POST_PURCHASE_UPDATE`) သို့မဟုတ် Utility Message API သုံးရပါမည်။
+  Meta ရဲ့ စည်းမျဉ်းအရ Customer က Message ပို့ပြီး **၂၄ နာရီအတွင်း** မှာပဲ အခမဲ့ Standard Reply ပို့ခွင့် ရှိပါတယ်။ ၂၄ နာရီ ကျော်သွားရင်တော့ Message Tag (ဥပမာ - `POST_PURCHASE_UPDATE`) ဒါမှမဟုတ် Utility Message API ကို သုံးရပါမယ်။
 </Aside>

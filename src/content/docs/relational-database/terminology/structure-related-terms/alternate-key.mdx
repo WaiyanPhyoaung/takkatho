@@ -1,33 +1,33 @@
 ---
 title: "Alternate Key နှင့် Non-Keys"
-description: "Alternate Key နှင့် Non-Keys အကြောင်း ရှင်းလင်းချက်"
+description: "Alternate Key နဲ့ Non-Keys အကြောင်း ရှင်းလင်းချက်"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 ## Alternate Key ဆိုတာ ဘာလဲ?
 
-**Alternate Key** ဆိုတာ Table တစ်ခုမှာ ရှိတဲ့ Candidate Keys တွေထဲကမှ **Primary Key အဖြစ် ရွေးချယ်မခံရဘဲ ကျန်ရစ်ခဲ့တဲ့ Key များကို** ခေါ်ဆိုတာ ဖြစ်ပါတယ်။
+**Alternate Key** ဆိုတာ Table တစ်ခုမှာ ရှိတဲ့ Candidate Key တွေထဲကမှ **Primary Key အဖြစ် အရွေးမခံရဘဲ ကျန်ခဲ့တဲ့ Key တွေကို** ခေါ်တာပါ။
 
 <Aside title="💡 လက်တွေ့ ဥပမာ">
-  ကျောင်းသား Table တစ်ခုမှာ `student_id`, `nrc_number`, `email` ဆိုပြီး Candidate Keys ၃ ခု ရှိတယ်ဆိုပါစို့။
+  ကျောင်းသား Table တစ်ခုမှာ `student_id`, `nrc_number`, `email` ဆိုပြီး Candidate Key ၃ ခု ရှိတယ် ဆိုပါစို့။
   
-  တကယ်လို့ ခင်ဗျားက `student_id` ကို **Primary Key** အဖြစ် သတ်မှတ်လိုက်ပြီဆိုရင်၊ ကျန်ခဲ့တဲ့ `nrc_number` နဲ့ `email` တို့ဟာ **Alternate Keys** တွေ ဖြစ်သွားပါတယ်။
+  တကယ်လို့ ခင်ဗျားက `student_id` ကို **Primary Key** အဖြစ် သတ်မှတ်လိုက်ပြီဆိုရင်၊ ကျန်ခဲ့တဲ့ `nrc_number` နဲ့ `email` တို့က **Alternate Keys** တွေ ဖြစ်သွားပါတယ်။
 </Aside>
 
-### Alternate Key ရဲ့ အဓိက အရေးပါပုံ
-- Alternate Key များသည် Primary Key ကဲ့သို့ပင် Record များကို တိကျစွာ ခွဲခြားပေးနိုင်စွမ်း ရှိကြပါတယ်။
-- Database တည်ဆောက်တဲ့အခါ Alternate Key များကို `UNIQUE Index` သတ်မှတ်ပေးခြင်းဖြင့် Data ရှာဖွေရ မြန်ဆန်အောင် (Query Performance မြှင့်တင်ရန်) အသုံးပြုကြပါတယ်။
+### Alternate Key ရဲ့ အရေးပါပုံ
+- Alternate Key တွေက Primary Key လိုပဲ Record တွေကို တိတိကျကျ ခွဲခြားပေးနိုင်စွမ်း ရှိပါတယ်။
+- Database ဆောက်တဲ့အခါ Alternate Key တွေကို `UNIQUE Index` သတ်မှတ်ပေးလိုက်ရင် Data ရှာရတာ ပိုမြန်စေပါတယ် (Query Performance ပိုကောင်းစေပါတယ်)။
 
 ---
 
 ## Non-Key ဆိုတာ ဘာလဲ?
 
-**Non-Key** ဆိုတာ Candidate Key, Primary Key, Alternate Key, Foreign Key မည်သည့် Key အမျိုးအစားမှ မဟုတ်သည့် သာမန် Data Field များကို ခေါ်ဆိုခြင်း ဖြစ်ပါတယ်။
+**Non-Key** ဆိုတာ Candidate Key, Primary Key, Alternate Key, Foreign Key ဘယ် Key အမျိုးအစားထဲမှာမှ မပါတဲ့ သာမန် Data Field တွေကို ခေါ်တာပါ။
 
-သူတို့ရဲ့ ရည်ရွယ်ချက်က Record တွေကို Unique ခွဲခြားဖို့ သို့မဟုတ် Table ချိတ်ဆက်ဖို့ မဟုတ်ဘဲ၊ သက်ဆိုင်ရာ Entity ရဲ့ သာမန် အချက်အလက် (Attributes) များကို ဖော်ပြ သိမ်းဆည်းရန် ဖြစ်ပါတယ်။
+သူတို့ရဲ့ ရည်ရွယ်ချက်က Record တွေကို Unique ခွဲခြားဖို့ ဒါမှမဟုတ် Table ချိတ်ဆက်ဖို့ မဟုတ်ဘဲ၊ သက်ဆိုင်ရာ Entity ရဲ့ သာမန် အချက်အလက် (Attributes) တွေကို ဖော်ပြ သိမ်းဆည်းဖို့ ဖြစ်ပါတယ်။
 
-ဥပမာ - `employees` Table တွင် `name`, `address`, `hire_date` စသည့် Field များသည် သာမန် Data သိမ်းဆည်းခြင်း ဖြစ်၍ **Non-Keys** တွေ ဖြစ်ကြပါတယ်။
+ဥပမာ - `employees` Table မှာ `name`, `address`, `hire_date` စတဲ့ Field တွေက သာမန် Data သိမ်းတာ ဖြစ်လို့ **Non-Keys** တွေ ဖြစ်ကြပါတယ်။
 
 ---
 
@@ -35,9 +35,8 @@ import { Aside } from "@astrojs/starlight/components";
 
 | ဝေါဟာရ (Term) | အဓိပ္ပာယ် (Description) |
 |---|---|
-| **Candidate Key** | Record များကို Unique ခွဲခြားနိုင်သော Key များ (Primary Key ဖြစ်ခွင့်ရှိသူများ) |
-| **Primary Key** | Candidate Keys ထဲမှ အဓိက သတ်မှတ်ထားသော Unique Key တစ်ခု |
-| **Alternate Key** | Primary Key အဖြစ် ရွေးချယ်မခံရဘဲ ကျန်ရစ်ခဲ့သော Candidate Keys များ |
-| **Foreign Key** | Parent Table နှင့် ချိတ်ဆက် (Link) ရန် Child Table တွင် သုံးသည့် Key |
-| **Non-Key** | မည်သည့် Key မှ မဟုတ်သော သာမန် Attribute Field များ |
-
+| **Candidate Key** | Record တွေကို Unique ခွဲခြားနိုင်တဲ့ Key များ (Primary Key ဖြစ်ခွင့်ရှိသူများ) |
+| **Primary Key** | Candidate Key တွေထဲက အဓိက ရွေးချယ် သတ်မှတ်ထားတဲ့ Unique Key တစ်ခု |
+| **Alternate Key** | Primary Key အဖြစ် အရွေးမခံရဘဲ ကျန်ခဲ့တဲ့ Candidate Key များ |
+| **Foreign Key** | Parent Table နဲ့ ချိတ်ဆက် (Link) ဖို့ Child Table မှာ သုံးတဲ့ Key |
+| **Non-Key** | ဘယ် Key ထဲမှာမှ မပါတဲ့ သာမန် Attribute Field များ |

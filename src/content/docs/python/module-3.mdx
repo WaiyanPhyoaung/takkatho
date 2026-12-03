@@ -24,7 +24,7 @@ Module 1 (Variables), Module 1.5 (String Methods) နဲ့ Module 2 (Control Fl
 
 ## Function ဆိုတာ ဘာလဲ?
 
-Function ဆိုတာ Code တွေကို အစုလိုက် ဖွဲ့ထားတာပါ — **"ဟင်းချက်နည်း (Recipe)"** တစ်ခုနဲ့ တူပါတယ်။ ဟင်းချက်နည်း တစ်ကြိမ်ရေးထားရင် ကြိုက်တဲ့အချိန်တိုင်း အဲ့ဒီနည်းအတိုင်း ချက်လို့ ရသလိုပဲ — Function ကို တစ်ကြိမ် ဖန်တီးပြီးရင် လိုတဲ့အချိန်တိုင်း ခေါ်သုံးနိုင်ပါတယ်။
+Function ဆိုတာ Code တွေကို အစုလိုက် ဖွဲ့ထားတာပါ — **"ဟင်းချက်နည်း (Recipe)"** တစ်ခုနဲ့ တူပါတယ်။ ဟင်းချက်နည်း တစ်ကြိမ်ရေးထားရင် ကြိုက်တဲ့အချိန်တိုင်း အဲဒီနည်းအတိုင်း ချက်လို့ ရသလိုပဲ — Function ကို တစ်ကြိမ် ဖန်တီးပြီးရင် လိုတဲ့အချိန်တိုင်း ခေါ်သုံးနိုင်ပါတယ်။
 
 **ဘာကြောင့် Functions သုံးမလဲ?** — **DRY** (Don't Repeat Yourself) အတွက်ပါ။ Code တွေ ထပ်ခါထပ်ခါ မရေးဘဲ Function ထဲ ထည့်ပြီး လှမ်းခေါ်သုံးလိုက်တာ ဖြစ်ပါတယ်။
 
@@ -54,7 +54,7 @@ Function ထဲ ပထမဆုံး `"""..."""` (Triple Quote) ကို **Doc
 ```python
 def greet(name):
     """
-    Name ပေးလိုက်ရင် မင်္ဂလာပါ ပြောသော Function
+    Name ထည့်ပေးလိုက်ရင် မင်္ဂလာပါလို့ နှုတ်ဆက်ပေးမယ့် Function
     
     Args:
         name: ကြိုဆိုမည့် လူ၏ နာမည်
@@ -72,10 +72,10 @@ def greet(name):
 Function ထဲကို အပြင်ကနေ Data ထည့်ပေးလို့ ရပါတယ်:
 
 ```python
-def greet(name):           # name ← Parameter (ကြေညာချိန်မှာ ခေါ်သည်)
+def greet(name):           # name ← Parameter (ကြေညာချိန်မှာ သတ်မှတ်တဲ့နာမည်)
     print(f"မင်္ဂလာပါ {name}")
 
-greet("Aung Aung")         # "Aung Aung" ← Argument (ခေါ်ချိန်မှာ ထည့်ပေးသည်)
+greet("Aung Aung")         # "Aung Aung" ← Argument (ခေါ်သုံးချိန်မှာ ထည့်ပေးတဲ့တန်ဖိုး)
 greet("Su Su")
 ```
 
@@ -216,11 +216,11 @@ def say_hello():
 
 say_hello()
 
-print(greeting)    # ✅ Global ကို Function ပြင်ကနေ သုံးနိုင်တယ်
-# print(secret)  # ❌ NameError! Local ကို ပြင်ပကနေ မသုံးနိုင်ပါ
+print(greeting)    # ✅ Global ကို Function အပြင်ကနေ သုံးနိုင်တယ်
+# print(secret)  # ❌ NameError! Local ကို အပြင်ကနေ မသုံးနိုင်ပါ
 ```
 
-**Function ပြင်ပကနေ Global Variable ကို ပြင်ချင်ရင်:**
+**Function အပြင်ကနေ Global Variable ကို ပြင်ချင်ရင်:**
 
 ```python
 count = 0
@@ -248,7 +248,7 @@ count = increment(count)   # Function ကနေ return လာတဲ့ တန်
 ## Function တည်ဆောက်ရာမှာ ဖြစ်တတ်တဲ့ အမှားများ
 
 ```python
-# ၁. self ကို မမေ့ပါနဲ့ — OOP မှာ Method ရေးရင် (Module 5 မှာ ဆက်သင်ပါမယ် — Class Methods တွေမှာ self ပါရပါမယ်)
+# ၁. self ကို မမေ့ပါနဲ့ — OOP မှာ Method ရေးရင် (Module 5 မှာ ဆက်လေ့လာပါမယ် — Class Methods တွေမှာ self ပါရပါမယ်)
 # ၂. return ရှိမရှိ မသေချာရင် Function တန်ဖိုးကို print() နဲ့ စစ်ဆေးကြည့်ပါ
 # ၃. Indentation မမှားပါနဲ့
 
@@ -259,10 +259,10 @@ def add(a, b):
 ```
 
 <Aside title="နောက်တစ်ဆင့်">
-Functions ကို ကောင်းကောင်း သိပြီဆိုရင်တော့ **Module 4 — Data Structures** မှာ Data အများကြီးကို ဘယ်လို စီမံမလဲဆိုတာ ဆက်လက် သင်ကြားပေးသွားပါမယ်!
+Functions ကို ကောင်းကောင်း သိပြီဆိုရင်တော့ **Module 4 — Data Structures** မှာ Data အများကြီးကို ဘယ်လို စီမံမလဲဆိုတာ ဆက်လေ့လာသွားပါမယ်!
 </Aside>
 
-## လက်တွေ့လေ့ကျင့်ခန်း · ပြန်သုံးနိုင်သော Function
+## လက်တွေ့လေ့ကျင့်ခန်း · ပြန်သုံးနိုင်တဲ့ Function
 
 ~~~python
 def with_delivery(amount, delivery=500):
@@ -272,10 +272,10 @@ print(with_delivery(1200, 0))
 ~~~
 
 <Quiz client:visible title="Function ရလဒ်ကို ခန့်မှန်းပါ" questions={[
-  { question: "delivery အဖြစ် 0 ထည့်ပေးရင် ဘယ်တန်ဖိုးကို ပြန်ပေးမလဲ။", options: ["1200", "1700", "0"], correctIndex: 0, explanation: "Argument အဖြစ် 0 ပေးထားသောကြောင့် default value 500 ကို မသုံးပါ။" }
+  { question: "delivery အဖြစ် 0 ထည့်ပေးရင် ဘယ်တန်ဖိုးကို ပြန်ပေးမလဲ။", options: ["1200", "1700", "0"], correctIndex: 0, explanation: "Argument အဖြစ် 0 ကို တိုက်ရိုက် ထည့်ပေးထားတဲ့အတွက် default value 500 ကို မသုံးတော့ဘဲ 1200 ပဲ ထွက်ပါတယ်။" }
 ]} />
 
-**ကိုယ်တိုင်လုပ်ကြည့်ပါ။** sum_expenses function ကို ရေးပါ။ အပေါင်းကိန်းများကို စုပေါင်းပြီး ပြန်ပေးပါ။
+**ကိုယ်တိုင် လုပ်ကြည့်ပါ။** `sum_expenses` function ကို ရေးကြည့်ပါ။ List ထဲက `0` ထက်ကြီးတဲ့ အပေါင်းကိန်းတွေကိုပဲ ရွေးပေါင်းပြီး `return` ပြန်ပေးရမှာပါ။
 
 ~~~python
 assert sum_expenses([500, -100, 1200, 0]) == 1700
@@ -285,7 +285,7 @@ assert sum_expenses([]) == 0
 <details>
 <summary>အရိပ်အမြွက်</summary>
 
-အရင်လေ့ကျင့်ခန်းက loop ကို function ထဲ ထည့်ပါ။ စုပေါင်းတန်ဖိုးကို loop အပြင်တွင် ပြန်ပေးပါ။
+ပြီးခဲ့တဲ့ Module 2 လေ့ကျင့်ခန်းထဲက loop ကို function ထဲ ထည့်ရေးပါ။ ရလာတဲ့ စုစုပေါင်းကို loop ပြီးမှ (loop အပြင်မှာ) `return` ပြန်ပေးပါ။
 
 </details>
 
@@ -303,4 +303,4 @@ def sum_expenses(amounts):
 
 </details>
 
-[အသုံးစရိတ်မှတ်တမ်း project ကို ဆက်လုပ်ပါ](/python/expense-project)။
+[အသုံးစရိတ်မှတ်တမ်း project ကို ဆက်လုပ်မယ် →](/python/expense-project)

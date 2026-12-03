@@ -6,11 +6,11 @@ description: "HTML Attribute များကို CSS တွင် တိုက
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="HTML နှင့် CSS ကို ပေါင်းကူးပေးသော တံတား (HTML to CSS Bridge)">
-အရင်တုန်းက `attr()` ဆိုတဲ့ Function ကို CSS ရဲ့ `content` Property တစ်ခုတည်းမှာပဲ အသုံးပြုခွင့် ရှိပါတယ်။ အခုအခါမှာတော့ နေရာတိုင်းလိုလိုမှာ လွတ်လပ်စွာ အသုံးပြုလို့ ရလာပါပြီ။
+အရင်တုန်းက `attr()` ဆိုတဲ့ Function ကို CSS ရဲ့ `content` Property တစ်ခုတည်းမှာပဲ သုံးခွင့် ရှိပါတယ်။ အခုတော့ နေရာတိုင်းလိုလိုမှာ လွတ်လပ်စွာ သုံးလို့ ရလာပါပြီ။
 </Aside>
 
 ## အသုံးပြုပုံ
-HTML ထဲမှာ ရေးထားတဲ့ တန်ဖိုး (Attributes) တွေကို CSS ကနေ တိုက်ရိုက် လှမ်းယူပြီး Style အဖြစ် ပြောင်းလဲ အသုံးချလို့ ရသွားပါတယ်။
+HTML ထဲမှာ ရေးထားတဲ့ တန်ဖိုး (`Attributes`) တွေကို CSS ကနေ တိုက်ရိုက် လှမ်းယူပြီး Style အဖြစ် ပြောင်းလဲ အသုံးချလို့ ရသွားပါတယ်။
 
 ```html
 <div class="grid" data-columns="3" data-gap="20px">
@@ -31,5 +31,5 @@ HTML ထဲမှာ ရေးထားတဲ့ တန်ဖိုး (Attribut
 ```
 
 ## ဘာတွေ ပိုကောင်းသွားလဲ?
-*   **Dynamic Styling:** CSS ဖိုင်ထဲကို သွားပြင်နေစရာ မလိုဘဲ၊ HTML ဘက်ကနေပဲ Attribute တွေ ပြောင်းပြီး Style တွေကို အလွယ်တကူ ထိန်းချုပ်လို့ ရသွားပါတယ်။
-*   **Component Libraries:** React သို့မဟုတ် Vue လိုမျိုး Component တွေ ရေးတဲ့အခါ၊ Props တွေကို CSS Variable အနေနဲ့ တစ်ဆင့်ခံ ပို့ပေးနေစရာ မလိုတော့ဘဲ HTML Attribute အနေနဲ့ တိုက်ရိုက် ပို့ပေးလို့ ရသွားတဲ့အတွက် Code ပိုရှင်းသွားပါတယ်။
+*   **Dynamic Styling:** CSS File ထဲကို သွားပြင်နေစရာ မလိုဘဲ HTML ဘက်ကနေပဲ Attribute တွေ ပြောင်းပြီး Style တွေကို အလွယ်တကူ ထိန်းချုပ်လို့ ရသွားပါတယ်။
+*   **Component Libraries:** React ဒါမှမဟုတ် Vue လိုမျိုး Component တွေ ရေးတဲ့အခါ Props တွေကို CSS Variable အနေနဲ့ တစ်ဆင့်ခံ ပို့ပေးနေစရာ မလိုတော့ဘဲ HTML Attribute အနေနဲ့ တိုက်ရိုက် ပို့ပေးလို့ ရသွားတဲ့အတွက် Code ပိုရှင်းသွားပါတယ်။

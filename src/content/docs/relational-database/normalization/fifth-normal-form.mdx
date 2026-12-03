@@ -1,38 +1,38 @@
 ---
 title: "Fifth Normal Form (5NF)"
-description: "Normalization ၏ ပဉ္စမအဆင့် (5NF) နှင့် Join Dependency"
+description: "Normalization ပဉ္စမအဆင့် (5NF) နဲ့ Join Dependency အကြောင်း"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  Database Architecture ၏ အဆင့်မြင့်ဆုံး Normalization တစ်ခုဖြစ်သည့် **Fifth Normal Form (5NF / Project-Join Normal Form - PJNF)** နှင့် **Join Dependency** သဘောတရားကို လေ့လာသွားကြပါမယ်။
+  Database Architecture မှာ အဆင့်အမြင့်ဆုံး Normalization တစ်ခုဖြစ်တဲ့ **Fifth Normal Form (5NF / Project-Join Normal Form - PJNF)** နဲ့ **Join Dependency** သဘောတရားကို လေ့လာကြပါမယ်။
 </Aside>
 
-## 5NF ၏ မဖြစ်မနေ စည်းမျဉ်း ၂ ခု
+## 5NF ရဲ့ မဖြစ်မနေ စည်းမျဉ်း ၂ ခု
 
-Table တစ်ခုသည် Fifth Normal Form (5NF) အဆင့်သို့ ရောက်ရှိရန် အောက်ပါ စည်းမျဉ်း ၂ ခုနှင့် ကိုက်ညီရပါမည်:
+Table တစ်ခုဟာ Fifth Normal Form (5NF) အဆင့်ကို ရောက်ဖို့ဆိုရင် အောက်က စည်းမျဉ်း ၂ ခုနဲ့ ကိုက်ညီရပါမယ် -
 
-1. **4NF အဆင့် ပြီးမြောက်ပြီးသား ဖြစ်ရမည်။**
+1. **4NF အဆင့် ပြီးမြောက်ပြီးသား ဖြစ်ရပါမယ်။**
 2. **No Non-trivial Join Dependency:**
-   Table တစ်ခုကို Lossless Decomposition (Data မပျောက်မပျက်ဘဲ အစိတ်အပိုင်း အလွတ်များ မကျန်အောင် ခွဲထုတ်ခြင်း) ပြုလုပ်၍ မရနိုင်တော့သည့် အဆင့်အထိ အဆင့်မြင့်မားစွာ ခွဲခြား သိုလှောင်ထားပြီး ဖြစ်ရပါမည်။
+   Table တစ်ခုကို Data မပျောက်ပျက်ဘဲ နောက်ထပ် အစိတ်အပိုင်းလေးတွေ ထပ်ခွဲထုတ်လို့ (Lossless Decomposition) မရတော့တဲ့ အဆင့်အထိ သေသေချာချာ ခွဲခြား သိမ်းဆည်းထားပြီးသား ဖြစ်ရပါမယ်။
 
 ---
 
 ## Join Dependency ဆိုတာ ဘာလဲ?
 
-**Join Dependency** ဆိုသည်မှာ Table ကြီးတစ်ခုကို သေးငယ်သော Table အစိတ်အပိုင်းများအဖြစ် ခွဲထုတ် (Decompose) လိုက်သည့်အခါ၊ ထို ခွဲထုတ်ထားသော Table အစိတ်အပိုင်း သုံးခု သို့မဟုတ် သုံးခုထက်ပို၍ အားလုံးကို `JOIN` ပြန်လည် ပြုလုပ်မှသာ မူလ Table Data များကို တိကျစွာ (Lossless) ပြန်လည် ရရှိနိုင်သည့် အခြေအနေမျိုးကို ခေါ်ဆိုခြင်း ဖြစ်ပါတယ်။
+**Join Dependency** ဆိုတာ Table ကြီးတစ်ခုကို Table အသေးလေးတွေအဖြစ် ခွဲထုတ် (Decompose) လိုက်တဲ့အခါ၊ အဲဒီ ခွဲထုတ်ထားတဲ့ Table ၃ ခု (ဒါမှမဟုတ် ၃ ခုထက်ပိုတဲ့ Table တွေ) အားလုံးကို `JOIN` ပြန်လုပ်မှပဲ မူလ Table Data တွေကို အပျောက်အရှမရှိ အတိအကျ (Lossless) ပြန်ရနိုင်တဲ့ အခြေအနေမျိုးကို ခေါ်တာပါ။
 
 ---
 
 ## 5NF လိုအပ်လာပုံ (လက်တွေ့ ဥပမာ)
 
-Salesperson (အရောင်းကိုယ်စားလှယ်)၊ Company (ကုမ္ပဏီ) နှင့် Product (ပစ္စည်း) အချက်အလက်များ ပါဝင်သော Table ကို ကြည့်ပါမည်:
+Salesperson (အရောင်းကိုယ်စားလှယ်)၊ Company (ကုမ္ပဏီ) နဲ့ Product (ပစ္စည်း) အချက်အလက်တွေ ပါတဲ့ Table တစ်ခုကို ကြည့်ကြည့်ရအောင် -
 
 **Business Rules:**
-1. Salesperson တစ်ဦးသည် Company တစ်ခုအတွက် အလုပ်လုပ်သည်။
-2. ထို Company သည် Product တစ်ခုကို ထုတ်လုပ်သည်။
-3. ထို့ကြောင့် Salesperson သည် ထို Product ကို ရောင်းချပေးရသည်။
+1. Salesperson တစ်ယောက်က Company တစ်ခုအတွက် အလုပ်လုပ်တယ်။
+2. အဲဒီ Company က Product တစ်ခုကို ထုတ်လုပ်တယ်။
+3. ဒါကြောင့် Salesperson က အဲဒီ Product ကို ရောင်းချပေးရတယ်။
 
 | salesperson | company | product |
 |:---:|:---:|:---:|
@@ -41,16 +41,16 @@ Salesperson (အရောင်းကိုယ်စားလှယ်)၊ Compa
 | Bob | TechInc | Laptops |
 | Smith | TechInc | Laptops |
 
-**ဒီ Table တွင် ဖြစ်ပေါ်နေသော ပြဿနာ:**
-`Smith` သည် `Laptops` ရောင်းချသည်ဟူသော Fact သည် MegaCorp အတွက်ရော TechInc အတွက်ပါ ပွား၍ အကြိမ်ကြိမ် မှတ်တမ်းတင်နေရပါတယ်။ တကယ်လို့ Smith သည် Laptop ရောင်းချခြင်း မပြုတော့ပါက ထို Data အားလုံးကို လိုက်လံ ဖျက်ဆီးနေရမည် ဖြစ်ပါတယ်။
+**ဒီ Table မှာ ဖြစ်နေတဲ့ ပြဿနာ:**
+`Smith` က `Laptops` ရောင်းတယ်ဆိုတဲ့ အချက်ကို MegaCorp အတွက်ရော TechInc အတွက်ပါ ၂ ခါ ထပ်ပြီး မှတ်တမ်းတင်နေရပါတယ်။ တကယ်လို့ Smith က Laptop မရောင်းတော့ဘူးဆိုရင် အဲဒီ Row အားလုံးကို လိုက်ရှာပြီး ဖျက်နေရပါမယ်။
 
-ဒါဟာ Table ကြီးတစ်ခုထဲတွင် သီးခြား Relationship များကို ပေါင်းစပ် သိုလှောင်ထားခြင်းကြောင့် ဖြစ်ပေါ်လာသည့် **Join Dependency** ပြဿနာ ဖြစ်ပါတယ်။
+ဒါက Table တစ်ခုတည်းထဲမှာ သီးခြား Relationship ၃ ခုကို ရောသိမ်းထားမိလို့ ဖြစ်လာတဲ့ **Join Dependency** ပြဿနာပါ။
 
 ---
 
-## 4NF မှ 5NF သို့ ပြောင်းလဲခြင်း
+## 4NF ကနေ 5NF ဆီ ပြောင်းလဲခြင်း
 
-ဒီ ပြဿနာကို ဖြေရှင်းရန် 5NF စည်းမျဉ်းအရ မူရင်း Table ကြီးကို သီးခြား ဆက်စပ်နေသော Table အသေး ၃ ခုအဖြစ် **Lossless Decompose** ပြုလုပ်လိုက်ပါမည်။
+ဒီပြဿနာကို ရှင်းဖို့ 5NF စည်းမျဉ်းအတိုင်း မူရင်း Table ကြီးကို သီးခြား Relationship တစ်ခုစီအလိုက် Table အသေး ၃ ခုအဖြစ် **Lossless Decompose** လုပ်လိုက်ပါမယ်။
 
 **Table 1: `salesperson_company`**
 | salesperson | company |
@@ -73,9 +73,9 @@ Salesperson (အရောင်းကိုယ်စားလှယ်)၊ Compa
 | Smith | Phones |
 | Bob | Laptops |
 
-ယခုအခါ `Smith သည် Laptops ရောင်းချသည်` ဟူသော Fact သည် `salesperson_product` Table တွင် Single Row ဖြင့်သာ စနစ်တကျ ရှိပါတော့မည်။ ကုမ္ပဏီများ မည်မျှပင် တိုးပွားလာပါစေ Data Duplication ဖြစ်ပေါ်တော့မည် မဟုတ်ပါ။
+အခုဆိုရင် `Smith က Laptops ရောင်းတယ်` ဆိုတဲ့ အချက်က `salesperson_product` Table မှာ Single Row တစ်ခုတည်းအနေနဲ့ပဲ စနစ်တကျ ရှိနေပါပြီ။ Company တွေ ဘယ်လောက်ပဲ ထပ်တိုးလာလာ Data တွေ မလိုအပ်ဘဲ ထပ်ပွားနေတော့မှာ မဟုတ်ပါဘူး။
 
 <Aside title="💡 အနှစ်ချုပ်">
-  - **5NF** ဆိုသည်မှာ Database Table များကို ထပ်မံ၍ Lossless Decompose ပြုလုပ်၍ မရတော့သည့် အခြေခံအကျဆုံး အနုစိတ် သိုလှောင်မှု အဆင့်သို့ ရောက်ရှိသွားခြင်း ဖြစ်ပါတယ်။
-  - Production-ready Systems များတွင်မူ **3NF သို့မဟုတ် BCNF အထိ** Design ရေးဆွဲနိုင်ပါက အလွန် အရည်အသွေးမြင့်မားသော Database Architecture ကို ရရှိပြီ ဖြစ်ပါတယ်။
+  - **5NF** ဆိုတာ Database Table တွေကို Data မပျောက်ဘဲ ဒီထက်ပိုပြီး ထပ်ခွဲထုတ်လို့ မရတော့တဲ့ အသေးစိတ်ဆုံး အဆင့်အထိ ရောက်သွားတာ ဖြစ်ပါတယ်။
+  - တကယ့် Production System တွေမှာတော့ **3NF ဒါမှမဟုတ် BCNF အထိ** Design ဆွဲနိုင်ရင်ကို အတော်လေး ကောင်းမွန်ခိုင်မာတဲ့ Database Architecture ကို ရနေပါပြီ။
 </Aside>

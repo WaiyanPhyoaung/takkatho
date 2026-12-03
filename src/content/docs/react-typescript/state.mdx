@@ -1,14 +1,15 @@
 ---
-title: "State နှင့် Events"
-description: "React useState နှင့် immutable list updates သုံးပြီး အသုံးစရိတ် ထည့်၊ ဖျက်၊ စုပေါင်းပါ။"
+title: "State နဲ့ Events"
+description: "React useState နဲ့ immutable list updates တွေ သုံးပြီး အသုံးစရိတ် ထည့်တာ၊ ဖျက်တာနဲ့ စုပေါင်းတွက်တာ လုပ်မယ်။"
 ---
 
-State သည် component က ပြန်ဆွဲသည့်အခါ မှတ်ထားရမည့် ဒေတာဖြစ်ပါတယ်။ အရင်သင်ခန်းစာက `Expense` type ကို ဆက်သုံးပြီး `App` component ကို အောက်ပါအတိုင်း ပြောင်းပါ။
+Screen ပေါ်မှာ UI အသစ် ပြန်ပြောင်း (re-render) လိုက်တဲ့အခါ မပျောက်သွားဘဲ component က မှတ်ထားပေးရမယ့် dynamic data ကို **State** လို့ ခေါ်ပါတယ်။ အရင်သင်ခန်းစာက `Expense` type ကို ဆက်သုံးပြီး `App` component ကို button နှိပ်ရင် စာရင်းထည့်၊ ဖျက်လို့ရအောင် အောက်ပါအတိုင်း ပြင်ရေးကြည့်ပါမယ်။
 
 ~~~tsx
 import { useState } from "react";
 
-// Keep the Expense type from the previous lesson.
+type Expense = { id: string; label: string; amount: number };
+
 export default function App() {
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
@@ -25,7 +26,7 @@ export default function App() {
   return (
     <main>
       <h1>အသုံးစရိတ်မှတ်တမ်း</h1>
-      <button type="button" onClick={addSample}>နမူနာတစ်ခုထည့်ပါ</button>
+      <button type="button" onClick={addSample}>နမူနာတစ်ခု ထည့်မယ်</button>
       <p>စုစုပေါင်း {total} ကျပ်</p>
       <ul>
         {expenses.map((expense) => (
@@ -40,10 +41,14 @@ export default function App() {
 }
 ~~~
 
-`setExpenses` က ပြောင်းလဲမှုကို React ထံ အကြောင်းကြားပါတယ်။ Array အသစ်တစ်ခု ဖန်တီးပြီး အပ်ဒိတ်လုပ်ပါ။ စုစုပေါင်းကို စာရင်းမှ တွက်လို့ရသဖြင့် သီးခြား state မလိုပါ။
+`useState<Expense[]>([])` က အစမှာ စာရင်းအလွတ် (`[]`) နဲ့ စထားပြီး `Expense` array ကိုပဲ လက်ခံမယ်လို့ TypeScript ကို ပြောထားတာပါ။
 
-## ကိုယ်တိုင်လုပ်ကြည့်ပါ
+`setExpenses` ကို ခေါ်လိုက်တာနဲ့ data ပြောင်းသွားပြီဖြစ်လို့ UI ကို update လုပ်ဖို့ React ကို အကြောင်းကြားပေးပါတယ်။ ဒီနေရာမှာ မူရင်း array ကို `.push()` နဲ့ တိုက်ရိုက် မပြင်ဘဲ `[...previous, expense]` လို **array အသစ်တစ်ခု (immutable update)** ဖန်တီးပြီးမှ update လုပ်ရပါတယ် — ဒါမှ React က အပြောင်းအလဲကို သေချာ သိနိုင်မှာပါ။
 
-နမူနာ အသုံးစရိတ်နှစ်ခုထည့်ပါ။ စုစုပေါင်း ၃၀၀၀ ကျပ် ဖြစ်ရမယ်။ တစ်ခုကို ဖျက်ပြီး ၁၅၀၀ ကျပ် ဖြစ်ကြောင်း စစ်ပါ။ စာရင်းအလွတ်တွင် လမ်းညွှန်စာ တစ်ကြောင်း ပြပါ။
+စုစုပေါင်း (`total`) ကတော့ `expenses` array ထဲကနေ တိုက်ရိုက် တွက်ထုတ်ယူလို့ ရနေတာကြောင့် သီးခြား `useState` တစ်ခု ထပ်ဆောက်စရာ မလိုပါဘူး။
 
-[Forms နှင့် validation သို့](/react-typescript/forms)
+## ကိုယ်တိုင် လုပ်ကြည့်ပါ
+
+"နမူနာတစ်ခု ထည့်မယ်" ခလုတ်ကို နှစ်ချက်နှိပ်ပြီး အသုံးစရိတ် ၂ ခု ထည့်ကြည့်ပါ — စုစုပေါင်း `3000 ကျပ်` ဖြစ်ရပါမယ်။ ပြီးရင် တစ်ခုကို ပြန်ဖျက်ပြီး `1500 ကျပ်` ကျန်မကျန် စစ်ပါ။ အပိုလေ့ကျင့်ခန်းအနေနဲ့ စာရင်းထဲမှာ ဘာမှ မရှိသေးချိန် (`expenses.length === 0`) ဆိုရင် `"အသုံးစရိတ် မရှိသေးပါ"` ဆိုတဲ့ စာတစ်ကြောင်း ပြအောင် ထည့်ရေးကြည့်ပါ။
+
+[နောက်သင်ခန်းစာ — Forms နဲ့ Validation →](/react-typescript/forms)

@@ -1,13 +1,13 @@
 ---
-title: "Forms၊ Validation နှင့် Accessibility"
-description: "Controlled inputs၊ typed form events နှင့် ရှင်းလင်းသော error feedback တည်ဆောက်ပါ။"
+title: "Forms၊ Validation နဲ့ Accessibility"
+description: "Controlled inputs၊ typed form events နဲ့ ရှင်းလင်းတဲ့ error feedback တွေကို တည်ဆောက်မယ်။"
 ---
 
-နမူနာအသုံးစရိတ်ကို ခလုတ်တစ်ချက်ဖြင့် ထည့်စေသည့် နေရာမှာ ကိုယ်တိုင် စာရင်းရေးနိုင်သော form ထည့်ပါ။ `value` နှင့် `onChange` ကို တွဲသုံးရင် input တန်ဖိုးကို React state က ထိန်းပါတယ်။
+အရင်သင်ခန်းစာမှာ ခလုတ်နှိပ်ပြီး နမူနာ item ထည့်ခဲ့တဲ့နေရာမှာ အခု User ကိုယ်တိုင် အမည်နဲ့ ငွေပမာဏ ရိုက်ထည့်နိုင်တဲ့ **form** တစ်ခု ပြောင်းထည့်ပါမယ်။ Input ရဲ့ `value` ကို React state နဲ့ ချိတ်ပြီး `onChange` နဲ့ ပြန်ပြင်ပေးတာကို **Controlled Input** လို့ ခေါ်ပါတယ်။
 
-## Form ကို စစ်ဆေးမယ်
+## Form နဲ့ Validation ရေးသားခြင်း
 
-`App.tsx` ၏ import တွင် `type SubmitEvent` ထည့်ပါ။ အောက်ပါ state နှင့် function ကို `App` အတွင်း ထည့်ပါ။
+`src/App.tsx` ရဲ့ `import` ထဲမှာ `type SubmitEvent` ကို ထည့်ပြီး အောက်ပါ state တွေနဲ့ `handleSubmit` function ကို `App` component ထဲ ထည့်လိုက်ပါ။
 
 ~~~tsx
 const [label, setLabel] = useState("");
@@ -31,7 +31,7 @@ function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
 }
 ~~~
 
-နမူနာခလုတ်အစား JSX ထဲတွင် form ထည့်ပါ။
+ပြီးရင် JSX ထဲက နမူနာခလုတ်နေရာမှာ အောက်ပါ form ကို အစားထိုးထည့်ပါ။
 
 ~~~tsx
 <form onSubmit={handleSubmit} noValidate>
@@ -45,10 +45,14 @@ function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
 </form>
 ~~~
 
-`htmlFor` နှင့် `id` တူတဲ့အခါ input ကို ဖော်ပြသည့်အမည် keyboard နှင့် screen reader တွင် ရရှိပါတယ်။ Error ဖြစ်လျှင် အသုံးပြုသူရေးထားသည့် တန်ဖိုးကို ထားပေးပါ။
+ဒီ code ထဲက အရေးကြီးတဲ့ Accessibility နဲ့ UX အချက်လေးတွေကို ကြည့်ကြည့်ရအောင် —
 
-## ကိုယ်တိုင်လုပ်ကြည့်ပါ
+- **`htmlFor` နဲ့ `id` ချိတ်ဆက်ခြင်း**: `<label>` ရဲ့ `htmlFor` နဲ့ `<input>` ရဲ့ `id` တူနေရင် စာသား ("အမည်") ကို click နှိပ်ရုံနဲ့ input box ထဲ cursor ရောက်သွားသလို keyboard / screen reader သုံးသူတွေလည်း ဒီ box က ဘာအတွက်လဲဆိုတာ တိတိကျကျ သိနိုင်ပါတယ်။
+- **`noValidate` နဲ့ `role="status"`**: Browser ရဲ့ default error popup တွေအစား ကိုယ်တိုင် စိတ်ကြိုက် Burmese error message ပြချင်လို့ `noValidate` ထည့်ထားတာပါ။ `<p role="status">` ကတော့ error စာသား ပေါ်လာတဲ့အခါ screen reader တွေက အလိုအလျောက် ဖတ်ပြနိုင်အောင် ထည့်ထားတာ ဖြစ်ပါတယ်။
+- **Input တန်ဖိုး မဖျက်ပစ်ခြင်း**: Validation မှားသွားတဲ့အခါ (`return;` စောထွက်လိုက်တဲ့အခါ) User ရိုက်ထားတဲ့ `label` နဲ့ `amount` ကို ရှင်းမပစ်ဘဲ ထားပေးထားပါ — ဒါမှ မှားတဲ့နေရာလေးကိုပဲ ပြန်ပြင်ရ လွယ်ကူမှာပါ။
 
-Tab၊ Shift+Tab နှင့် Enter သုံး၍ form ကို စမ်းပါ။ အမည်မရှိခြင်း၊ ၀၊ အနုတ်နှင့် ဒဿမတန်ဖိုးများကို မသိမ်းရပါ။ ၅၀၀ ကျပ်ကို ထည့်နိုင်ရပါမယ်။
+## ကိုယ်တိုင် လုပ်ကြည့်ပါ
 
-[Data loading နှင့် storage သို့](/react-typescript/data)
+Keyboard က `Tab`၊ `Shift+Tab` နဲ့ `Enter` ခလုတ်တွေကိုပဲ သုံးပြီး mouse မကိုင်ဘဲ form ကို ဖြည့်ကြည့်ပါ။ အမည်အလွတ်ထားတာ၊ `0`၊ အနုတ်ကိန်း (`-500`) နဲ့ ဒသမကိန်း (`12.5`) တွေ ထည့်ကြည့်ရင် error ပြပြီး စာရင်းထဲ မဝင်ရပါဘူး။ `500` ကျပ်လို ကိန်းပြည့်အမှန် ထည့်မှပဲ စာရင်းထဲ ရောက်သွားရပါမယ်။
+
+[နောက်သင်ခန်းစာ — Data Loading နဲ့ Browser Storage →](/react-typescript/data)

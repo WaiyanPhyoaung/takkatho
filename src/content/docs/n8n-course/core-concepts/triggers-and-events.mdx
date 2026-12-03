@@ -9,31 +9,31 @@ import BranchFlow from "@/components/diagrams/BranchFlow.astro";
 
 ## Trigger ဆိုတာ ဘာလဲ?
 
-**Trigger** ဆိုတာ Workflow ကို **စတင်ပေးတဲ့** Signal တစ်ခုပါ။ Trigger မလာမချင်း Workflow က "အိပ်" နေမှာပါ။ Trigger ဝင်လာတာနဲ့ Workflow က နောက်က Node တွေကို တစ်ခုပြီးတစ်ခု အလိုအလျောက် ဆက်အလုပ်လုပ်သွားမှာပါ။
+**Trigger** ဆိုတာ Workflow ကို **စတင်ပေးတဲ့** Signal တစ်ခုပါ။ Trigger မလာမချင်း Workflow က "အိပ်" နေမှာပါ။ Trigger ဝင်လာတာနဲ့ Workflow က နောက်က Node တွေကို တစ်ခုပြီးတစ်ခု အလိုအလျောက် ဆက် Run သွားမှာ ဖြစ်ပါတယ်။
 
 ## Trigger အမျိုးအစားများ
 
 ### 1. Manual Trigger
 
-**Editor ပေါ်ကနေ Button ကို ကိုယ်တိုင်နှိပ်မှ** Workflow အလုပ်လုပ်တာပါ။ Testing အတွက် အများဆုံး သုံးပါတယ်။
+**Editor ပေါ်ကနေ Button ကို ကိုယ်တိုင်နှိပ်မှ** Workflow Run တာပါ။ Testing အတွက် အများဆုံး သုံးပါတယ်။
 
-ဘယ်အချိန်မှာ သုံးမလဲ -
+ဘယ်အချိန်မှာ သုံးမလဲ —
 - Workflow ကို Test လုပ်ချင်တဲ့အခါ
 - တစ်ကြိမ်ပဲ Run စရာလိုတဲ့ Task တွေအတွက်
 - Production Automation အတွက်ဆိုရင်တော့ မသင့်တော်ပါဘူး
 
 ### 2. Schedule Trigger (Cron)
 
-**သတ်မှတ်ထားတဲ့ အချိန်** ရောက်တိုင်း Workflow ပြေးမှာပါ။
+**သတ်မှတ်ထားတဲ့ အချိန်** ရောက်တိုင်း Workflow Auto Run မှာပါ။
 
-Schedule ဥပမာများ -
+Schedule ဥပမာများ —
 - Every minute — Testing အတွက်
 - Every hour — Hourly Report ပို့ဖို့
 - Daily at 9am — မနက်ပိုင်း Summary Email ပို့ဖို့
 - Weekly Monday — Weekly Digest ပို့ဖို့
 - Monthly 1st — Monthly Invoice ပို့ဖို့
 
-**Cron Expression** ကို n8n ရဲ့ Visual Mode ထဲကနေ အလွယ်တကူ ပြောင်းလဲနိုင်ပါတယ် -
+**Cron Expression** ကို n8n ရဲ့ Visual Mode ထဲကနေ အလွယ်တကူ ပြောင်းလဲနိုင်ပါတယ် —
 
 ```
 Cron Syntax:  * * * * *
@@ -51,7 +51,7 @@ Cron Syntax:  * * * * *
 
 ### 3. Webhook Trigger
 
-**External System** (တခြား Website ဒါမှမဟုတ် App) ကနေ HTTP Request ပို့လာတဲ့အခါ Workflow ပြေးမှာပါ။ Real-time Automation တွေအတွက် အကောင်းဆုံးပါပဲ။
+**External System** (တခြား Website ဒါမှမဟုတ် App) ကနေ HTTP Request ပို့လာတဲ့အခါ Workflow Run မှာပါ။ Real-time Automation တွေအတွက် အကောင်းဆုံးပါပဲ။
 
 <FlowDiagram
   nodes={[
@@ -60,29 +60,29 @@ Cron Syntax:  * * * * *
     { label: "Workflow Continues", sublabel: "Processing...", type: "action" }
   ]}
   arrows={["HTTP POST", "200 OK → ဆက်ပြေး"]}
-  caption="Webhook Flow — External System မှ n8n သို့ Data ပို့ခြင်း"
+  caption="Webhook Flow — External System ကနေ n8n ဆီ Data ပို့ပုံ"
 />
 
-**Webhook URL** ကို n8n ကနေ ထုတ်ပေးပြီး External System ထဲကို သွားထည့်ပေးရမှာပါ -
+**Webhook URL** ကို n8n ကနေ ထုတ်ပေးပြီး External System ထဲ သွားထည့်ပေးရမှာပါ —
 
 ```
 Webhook URL Example:
 https://your-n8n-instance.com/webhook/abc123-def456-ghi789
 
-# Test Mode URL (Editor မှ Test လုပ်နေစဉ်)
+# Test Mode URL (Editor ကနေ Test လုပ်နေစဉ်)
 https://your-n8n.com/webhook-test/abc123-def456-ghi789
 
-# Production URL (Workflow Active ထားသောအခါ)
+# Production URL (Workflow Active ထားတဲ့အခါ)
 https://your-n8n.com/webhook/abc123-def456-ghi789
 ```
 
 <Aside type="caution" title="Test vs Production Webhook URL">
-Webhook Node မှာ URL (၂) မျိုး ရှိပါတယ်။ Editor ကနေ Test လုပ်ဖို့အတွက် "Test URL" ကို သုံးပါ။ Workflow ကို Active မလုပ်မချင်း Production URL က အလုပ်လုပ်မှာ မဟုတ်ပါဘူး ခင်ဗျာ။
+Webhook Node မှာ URL (၂) မျိုး ရှိပါတယ်။ Editor ကနေ Test လုပ်ဖို့အတွက် "Test URL" ကို သုံးပါ။ Workflow ကို Active မလုပ်မချင်း Production URL က အလုပ်လုပ်မှာ မဟုတ်ပါဘူး။
 </Aside>
 
 ### 4. App Triggers
 
-Gmail, Slack, GitHub စတဲ့ App တွေမှာ Event တစ်ခုခု ဖြစ်သွားတာကို Poll/Listen ကနေတဆင့် သိနိုင်ပါတယ် -
+Gmail, Slack, GitHub စတဲ့ App တွေမှာ Event တစ်ခုခု ဖြစ်သွားတာကို Poll/Listen ကနေတစ်ဆင့် သိနိုင်ပါတယ် —
 
 - **Gmail** — Email အသစ် ရောက်လာရင်
 - **Slack** — Message အသစ် ဝင်လာရင်
@@ -92,13 +92,13 @@ Gmail, Slack, GitHub စတဲ့ App တွေမှာ Event တစ်ခု�
 - **Stripe** — Payment ဝင်လာရင်
 
 <Aside type="note" title="Polling vs Webhook">
-App Trigger တော်တော်များများက **Polling** (၁ မိနစ်တစ်ကြိမ် ပုံမှန် Check လုပ်တဲ့နည်း) နဲ့ အလုပ်လုပ်ပါတယ်။ တချို့ App တွေကတော့ Webhook ကို တိုက်ရိုက် Support လုပ်တဲ့အတွက် Real-time အလုပ်လုပ်ပါတယ်။
+App Trigger တော်တော်များများက **Polling** (၁ မိနစ်တစ်ကြိမ် ပုံမှန် Check လုပ်တဲ့နည်း) နဲ့ အလုပ်လုပ်ပါတယ်။ တချို့ App တွေကတော့ Webhook ကို တိုက်ရိုက် Support လုပ်လို့ Real-time အလုပ်လုပ်ပါတယ်။
 </Aside>
 
 ## Trigger ရွေးချယ်နည်း
 
 <BranchFlow
-  input="Trigger ရွေးချယ်ရမည်"
+  input="Trigger ရွေးချယ်ရမယ်"
   condition="Real-time Response လိုသလား?"
   truePath={["Webhook Trigger", "App Trigger"]}
   falsePath={["Schedule Trigger", "Manual Trigger"]}
@@ -143,15 +143,15 @@ App Trigger တော်တော်များများက **Polling** (၁
 
 ## Trigger ကို Activate လုပ်နည်း
 
-Webhook တွေ၊ Schedule Trigger တွေ အလုပ်လုပ်ဖို့အတွက် Workflow ကို **Active** လုပ်ထားပေးရပါမယ် -
+Webhook တွေ၊ Schedule Trigger တွေ အလုပ်လုပ်ဖို့ Workflow ကို **Active** လုပ်ထားပေးရပါမယ် —
 
-- **Active** → Trigger ကို Listen နေမယ် / Schedule အတိုင်း Run မယ်
-- **Inactive** → Editor ကနေ Manual Test နှိပ်မှသာ Run မယ်
+- **Active** → Trigger ကို Listen လုပ်နေမယ် / Schedule အတိုင်း Run မယ်
+- **Inactive** → Editor ကနေ Manual Test နှိပ်မှပဲ Run မယ်
 
 Editor ရဲ့ ညာဘက်အပေါ်ထောင့်က Toggle Switch လေးကို နှိပ်ပြီး Active/Inactive ပြောင်းနိုင်ပါတယ်။
 
 <Aside type="tip" title="Development အတွက်">
-Development လုပ်နေတဲ့အချိန်မှာ Workflow ကို **Inactive** အနေအထားနဲ့ပဲ ထားပါ။ Test လုပ်ချင်ရင် Manual Trigger သုံးပြီး Run ပါ။ အားလုံးပြီးလို့ Production Ready ဖြစ်မှသာ Active ပြောင်းပေးပါ။
+Development လုပ်နေတုန်းမှာ Workflow ကို **Inactive** အနေနဲ့ပဲ ထားပါ။ Test လုပ်ချင်ရင် Manual Trigger သုံးပြီး Run ပါ။ အားလုံးပြီးလို့ Production Ready ဖြစ်မှပဲ Active ပြောင်းပေးပါ။
 </Aside>
 
-နောက်သင်ခန်းစာမှာ **Credentials** — API Keys တွေနဲ့ Passwords တွေကို n8n မှာ လုံခြုံအောင် ဘယ်လို သိမ်းဆည်းရမလဲ ဆိုတာကို ဆက်လေ့လာကြပါမယ် ခင်ဗျာ။
+နောက်သင်ခန်းစာမှာ **Credentials** — API Keys တွေနဲ့ Passwords တွေကို n8n မှာ လုံခြုံအောင် ဘယ်လို သိမ်းဆည်းရမလဲ ဆိုတာ ဆက်လေ့လာသွားရအောင်။

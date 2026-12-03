@@ -1,17 +1,17 @@
 ---
 title: "Web Scraping မိတ်ဆက်, Requests & Ethics"
-description: "HTTP Requests ဖြင့် Webpage Data ဆွဲယူခြင်း၊ Custom Headers, Rate Limiting နှင့် robots.txt Ethics"
+description: "HTTP Requests သုံးပြီး Webpage Data ဆွဲယူနည်း၊ Custom Headers, Rate Limiting နဲ့ robots.txt Ethics"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  Website တစ်ခုကနေ ခင်ဗျား လိုချင်တဲ့ Data တွေကို Python နဲ့ အလိုအလျောက် ဆွဲယူ (Scrape) မလုပ်ခင် HTTP Request/Response အလုပ်လုပ်ပုံ၊ `requests` library အသုံးပြုပုံနဲ့ Target server မထိခိုက်စေမယ့် Ethical scraping rules တွေကို နားလည်စေဖို့ ဖြစ်ပါတယ်။
+  Website တစ်ခုကနေ ခင်ဗျား လိုချင်တဲ့ Data တွေကို Python နဲ့ အလိုအလျောက် Scrape မလုပ်ခင် HTTP Request/Response အလုပ်လုပ်ပုံ၊ `requests` library သုံးပုံနဲ့ Target server ကို မထိခိုက်စေမယ့် Ethical scraping rules တွေကို နားလည်စေဖို့ ဖြစ်ပါတယ်။
 </Aside>
 
-## 1. Web Scraping ဘယ်လို အလုပ်လုပ်သလဲ?
+## 1. Web Scraping ဘယ်လို အလုပ်လုပ်လဲ?
 
-Browser က Website တစ်ခုကို ဖွင့်လိုက်တဲ့အခါ Server ဆီ `HTTP GET` request ပို့ပြီး ပြန်ရလာတဲ့ HTML/JSON ကို မျက်နှာပြင်ပေါ် Render လုပ်ပေးသလိုမျိုး Python Script ကလည်း `requests` နဲ့ HTML ကို တိုက်ရိုက် ဆွဲယူနိုင်ပါတယ်။
+Browser က Website တစ်ခုကို ဖွင့်လိုက်တဲ့အခါ Server ဆီ `HTTP GET` request ပို့ပြီး ပြန်ရလာတဲ့ HTML/JSON ကို Screen ပေါ် Render လုပ်ပေးသလိုမျိုး Python Script ကလည်း `requests` နဲ့ HTML ကို တိုက်ရိုက် ဆွဲယူနိုင်ပါတယ်။
 
 ```mermaid
 graph LR
@@ -22,9 +22,9 @@ graph LR
 
 ---
 
-## 2. Python `requests` Library ဖြင့် Page ဆွဲယူခြင်း
+## 2. Python `requests` Library နဲ့ Page ဆွဲယူခြင်း
 
-Server များစွာသည် Default Python User-Agent ကို Block တတ်သဖြင့် Realistic `User-Agent` header နှင့် `timeout` တို့ကို အမြဲ ထည့်သွင်းပေးရပါမယ်။
+Server အများစုက Default Python User-Agent ကို Block တတ်တာကြောင့် တကယ့် Browser နဲ့တူတဲ့ `User-Agent` header နဲ့ `timeout` ကို အမြဲ ထည့်ပေးရပါမယ်။
 
 ```python
 import requests
@@ -36,7 +36,7 @@ headers = {
 }
 
 response = requests.get(url, headers=headers, timeout=10)
-response.raise_for_status()  # 404 / 500 error ဖြစ်လျှင် Exception တက်စေရန်
+response.raise_for_status()  # 404 / 500 error ဖြစ်ရင် Exception တက်စေဖို့
 
 print("Status:", response.status_code)
 print("HTML length:", len(response.text))
@@ -46,7 +46,7 @@ print("HTML length:", len(response.text))
 
 ## 3. Responsible & Ethical Scraping Rules ၄ ချက်
 
-1. **`robots.txt` ကို အရင် စစ်ဆေးပါ**: `https://example.com/robots.txt` ကို ဖတ်ပြီး Disallow လုပ်ထားသော paths များကို ရှောင်ကြဉ်ပါ။
-2. **Rate Limiting (`time.sleep`) ထည့်ပါ**: တစ်စက္ကန့်အတွင်း Request ရာပေါင်းများစွာ ဆက်တိုက် မပို့ပါနဲ့ (`time.sleep(1.5)` ထည့်ပြီး Server ကို အသက်ရှူချိန် ပေးပါ)။ Server overload ဖြစ်လျှင် DDoS Attack ကဲ့သို့ IP Block ခံရနိုင်ပါတယ်။
-3. **Public API ရှိပါက API ကို အရင်သုံးပါ**: HTML scraping ထက် Official REST API က ပိုတည်ငြိမ်ပြီး Error နည်းပါတယ်။
-4. **Personal/Private Data များ မစုဆောင်းပါနဲ့**: Login နောက်ကွယ်မှ Private user data များ၊ Copyright content များကို ခွင့်ပြုချက်မရှိဘဲ Scrape မလုပ်ပါနဲ့။
+1. **`robots.txt` ကို အရင် စစ်ပါ**: `https://example.com/robots.txt` ကို ဖတ်ပြီး Disallow လုပ်ထားတဲ့ paths တွေကို ရှောင်ပါ။
+2. **Rate Limiting (`time.sleep`) ထည့်ပါ**: တစ်စက္ကန့်အတွင်း Request ရာပေါင်းများစာ ဆက်တိုက် မပို့ပါနဲ့ (`time.sleep(1.5)` လောက် ထည့်ပြီး Server ကို အသက်ရှူချိန် ပေးပါ)။ Server overload ဖြစ်ရင် DDoS Attack လို ထင်ပြီး ခင်ဗျားရဲ့ IP Block ခံရနိုင်ပါတယ်။
+3. **Public API ရှိရင် API ကို အရင်သုံးပါ**: HTML scraping လုပ်တာထက် Official REST API ကို သုံးတာက ပိုတည်ငြိမ်ပြီး Error နည်းပါတယ်။
+4. **Personal/Private Data တွေ မစုဆောင်းပါနဲ့**: Login နောက်ကွယ်က Private user data တွေ၊ Copyright content တွေကို ခွင့်ပြုချက်မရှိဘဲ Scrape မလုပ်ပါနဲ့။

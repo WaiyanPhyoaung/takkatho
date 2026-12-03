@@ -1,17 +1,17 @@
 ---
 title: "RAG Pipeline Architecture & Source Citations"
-description: "Retrieval-Augmented Generation (RAG) စနစ်ကို Vector Search နှင့် LLM Grounding ပေါင်းစပ် တည်ဆောက်ပြီး Hallucination လျှော့ချနည်း"
+description: "Retrieval-Augmented Generation (RAG) စနစ်ကို Vector Search နဲ့ LLM Grounding ပေါင်းစပ် တည်ဆောက်ပြီး Hallucination လျှော့ချနည်း"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="📚 Fine-tuning vs RAG">
-  Model တစ်ခုကို နေ့စဉ်ပြောင်းလဲနေတဲ့ Company Documents တွေနဲ့ Fine-tune ပြန်လုပ်နေတာထက် **RAG (Retrieval-Augmented Generation)** ကို သုံးခြင်းက ဈေးပိုသက်သာပြီး Data အသစ်တင်လိုက်တာနဲ့ စက္ကန့်ပိုင်းအတွင်း Update ဖြစ်စေသလို **"ဘယ်စာမျက်နှာ/ဖိုင်ကနေ ကိုးကားဖြေထားသလဲ (Source Citations)"** ကိုပါ ပြသနိုင်ပါတယ်။
+  Model တစ်ခုကို နေ့စဉ်ပြောင်းလဲနေတဲ့ Company Document တွေနဲ့ Fine-tune ပြန်လုပ်နေတာထက် **RAG (Retrieval-Augmented Generation)** ကို သုံးတာက ဈေးပိုသက်သာပြီး Data အသစ်တင်လိုက်တာနဲ့ စက္ကန့်ပိုင်းအတွင်း Update ဖြစ်စေသလို **"ဘယ်စာမျက်နှာ / File ကနေ ကိုးကားဖြေထားသလဲ (Source Citations)"** ကိုပါ ပြသနိုင်ပါတယ်။
 </Aside>
 
 ## 1. End-to-End RAG Architecture
 
-RAG တွင် **Offline Ingestion** နှင့် **Online Retrieval + Generation** ဟူ၍ အပိုင်း ၂ ပိုင်း ပါဝင်ပါတယ် —
+RAG ကို Open-book စာမေးပွဲဖြေသလို မြင်ကြည့်နိုင်ပါတယ် — AI ကို အလွတ်ကျက်ဖြေခိုင်းမယ့်အစား သက်ဆိုင်ရာ စာရွက်စာတမ်း (Chunks) တွေကို အရင်ရှာဖတ်စေပြီးမှ ကိုးကားချက် (**Source Citations**) နဲ့တကွ ဖြေခိုင်းတာ ဖြစ်ပါတယ်။ RAG မှာ **Offline Ingestion** နဲ့ **Online Retrieval + Generation** ဆိုပြီး အပိုင်း ၂ ပိုင်း ပါဝင်ပါတယ် —
 
 ```mermaid
 graph LR
@@ -26,7 +26,7 @@ graph LR
 
 ## 2. Grounded Q&A with Citations Implementation
 
-Model သည် ကိုယ့်သဘောနဲ့ကိုယ် လျှောက်ဖြေ (**Hallucination**) မဖြစ်စေရန် Context ထဲမှာ မပါတဲ့ အချက်ဆိုလျှင် **"Documents ထဲတွင် မတွေ့ပါ"** ဟုသာ ဖြေခိုင်းသည့် Prompt + Structured Output တွဲသုံးနည်း ဖြစ်ပါတယ် —
+Model ဟာ ကိုယ့်သဘောနဲ့ကိုယ် လျှောက်ဖြေ (**Hallucination**) မဖြစ်စေဖို့ Context ထဲမှာ မပါတဲ့ အချက်ဆိုရင် **"Documents ထဲမှာ မတွေ့ပါ"** လို့ပဲ ဖြေခိုင်းတဲ့ Prompt + Structured Output တွဲသုံးနည်း ဖြစ်ပါတယ် —
 
 ```python
 # rag_qa.py — pip install openai chromadb pydantic
@@ -90,8 +90,8 @@ def answer_from_docs(question: str, top_k: int = 4) -> CitedAnswer:
 
 ## 3. Production RAG Prompting Rules ၃ ချက်
 
-1. **No Context -> Explicit Refusal**: `found_in_context: bool` ထည့်ထားခြင်းဖြင့် Model မသေချာတာကို အတင်းမှန်းဖြေခြင်းမှ ကာကွယ်ပေးပါတယ်။
-2. **Distance Threshold Gate**: Retrieval results တွေရဲ့ Cosine distance က အရမ်းဝေးနေရင် (`distance > 0.65`) LLM ခေါ်စရာမလိုဘဲ Early return လုပ်ခြင်းဖြင့် Token cost နဲ့ Hallucination နှစ်ခုလုံး လျှော့ချနိုင်ပါတယ်။
-3. **Chunk Provenance (`metadata`)**: Metadata ထဲမှာ `source_url`, `page_number`, `updated_at` တွေပါ သိမ်းထားမှ Frontend UI မှာ **Clickable Citation Link** ပြပေးနိုင်ပါမယ်။
+1. **No Context -> Explicit Refusal**: `found_in_context: bool` ထည့်ထားခြင်းအားဖြင့် Model မသေချာတာကို အတင်းမှန်းဖြေတာကနေ ကာကွယ်ပေးပါတယ်။
+2. **Distance Threshold Gate**: Retrieval results တွေရဲ့ Cosine distance က အရမ်းဝေးနေရင် (`distance > 0.65`) LLM ခေါ်စရာမလိုဘဲ Early return လုပ်လိုက်ရင် Token cost နဲ့ Hallucination နှစ်ခုလုံး လျှော့ချနိုင်ပါတယ်။
+3. **Chunk Provenance (`metadata`)**: Metadata ထဲမှာ `source_url`, `page_number`, `updated_at` တွေပါ သိမ်းထားမှ Frontend UI မှာ **Clickable Citation Link** ပြပေးနိုင်မှာပါ။
 
 👉 **နောက်တစ်ဆင့်**: RAG Agent နဲ့ စကားပြောတဲ့အခါ User က **"အဲ့ဒါဆို မန္တလေးအတွက်ရော?"** လို့ Follow-up မေးခွန်း မေးလာရင် Vector DB က နားလည်အောင် ဘယ်လို **Query Rewriting & Conversational Memory** ထည့်သွင်းမလဲ ဆိုတာကို **[Module 4.2: RAG Memory & Query Rewriting](/ai-agents/04-rag/02-rag-memory-and-query-rewriting)** မှာ ဆက်ကြည့်ပါမယ်။

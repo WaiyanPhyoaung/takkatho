@@ -1,13 +1,13 @@
 ---
-title: "Vite နှင့် React စတင်ခြင်း"
-description: "React + TypeScript project အသစ်ဖန်တီးပြီး TSX ကို ပထမဆုံး စမ်းသပ်ပါ။"
+title: "Vite နဲ့ React စတင်ခြင်း"
+description: "React + TypeScript project အသစ် ဖန်တီးပြီး TSX ကို စတင် စမ်းသပ်ကြည့်မယ်။"
 ---
 
-React မှာ app တစ်ခုကို UI အစိတ်အပိုင်းများအဖြစ် ခွဲရေးပါတယ်။ ဒီသင်ခန်းစာမှာ Vite ဖြင့် project တစ်ခုဖန်တီးပြီး component တစ်ခုကို ပြင်ပါမယ်။
+React မှာ web app တစ်ခုလုံးကို တစ်နေရာတည်း စုရေးမယ့်အစား သီးခြား UI အစိတ်အပိုင်းလေးတွေ (Components) အဖြစ် ခွဲရေးလေ့ရှိပါတယ်။ ဒီသင်ခန်းစာမှာ Vite ကို သုံးပြီး React + TypeScript project အသစ်တစ်ခု ဆောက်ပြီး ပထမဆုံး component ကို ကိုယ်တိုင် ပြင်ရေးကြည့်ပါမယ်။
 
-## စတင်ရန်
+## Project စတင် တည်ဆောက်ခြင်း
 
-Terminal ထဲမှာ Node.js နှင့် npm version ကို စစ်ပါ။ လက်ရှိ Node.js လိုအပ်ချက်ကို [Vite Guide](https://vite.dev/guide/) တွင် ကြည့်ပါ။
+Terminal ထဲမှာ Node.js နဲ့ npm version တွေ ရှိမရှိ အရင် စစ်ပါ။ လက်ရှိ Vite အတွက် လိုအပ်တဲ့ Node.js version ကို [Vite Guide](https://vite.dev/guide/) မှာ စစ်ကြည့်နိုင်ပါတယ်။
 
 ~~~sh
 node --version
@@ -18,23 +18,25 @@ npm install
 npm run dev
 ~~~
 
-Terminal မှ ဖော်ပြသော local URL ကို ဖွင့်ပါ။ `src/App.tsx` ရှိ အကြောင်းအရာကို အောက်ပါ code ဖြင့် အစားထိုးပါ။
+`npm run dev` run ပြီးရင် Terminal မှာ ပြပေးတဲ့ local URL (ဥပမာ `http://localhost:5173`) ကို browser မှာ ဖွင့်ကြည့်ပါ။ ပြီးရင် `src/App.tsx` File ထဲက code တွေကို အောက်ပါ code နဲ့ အစားထိုးလိုက်ပါ။
 
 ~~~tsx
 export default function App() {
   return (
     <main>
       <h1>အသုံးစရိတ်မှတ်တမ်း</h1>
-      <p>ဒီနေ့ အသုံးစရိတ်ကို မှတ်ထားမယ်။</p>
+      <p>ဒီနေ့ အသုံးစရိတ်တွေကို မှတ်ထားမယ်။</p>
     </main>
   );
 }
 ~~~
 
-JSX တွင် HTML နှင့်ဆင်တူသည့် markup ကို JavaScript ထဲ၌ ရေးပါတယ်။ TypeScript နှင့် တွဲသုံးသည့်ဖိုင်ကို `.tsx` ဟု အမည်ပေးပါ။ Component အမည်ကို `App` ကဲ့သို့ စာလုံးအကြီးဖြင့် စပါ။
+Component ထဲမှာ HTML နဲ့ ဆင်တူတဲ့ UI markup ကို JavaScript/TypeScript ထဲ တိုက်ရိုက် ရေးတာကို **JSX** လို့ ခေါ်ပါတယ်။ TypeScript နဲ့ တွဲသုံးတဲ့ JSX File တွေကို `.tsx` extension နဲ့ သိမ်းရပါတယ်။
 
-## ကိုယ်တိုင်လုပ်ကြည့်ပါ
+Component နာမည်တွေကိုတော့ `App` လိုမျိုး **စာလုံးအကြီး (PascalCase)** နဲ့ အမြဲ စရေးရပါမယ် — ဒါမှ React က `<App />` ကို built-in HTML tag (`<div>`, `<main>`) မဟုတ်ဘဲ ကိုယ်ပိုင် component မှန်း ခွဲခြားသိနိုင်မှာပါ။
 
-ခေါင်းစဉ်အောက်တွင် ကိုယ်ပိုင်ရည်ရွယ်ချက် တစ်ကြောင်းထည့်ပါ။ ဖိုင်သိမ်းပြီး browser တွင် ပြောင်းလဲသွားသည်ကို စစ်ပါ။ Terminal အသစ်တစ်ခုထဲ၌ `npm run build` လုပ်၍ production build အောင်မြင်ကြောင်း စစ်ပါ။
+## ကိုယ်တိုင် လုပ်ကြည့်ပါ
 
-[Components နှင့် props သို့](/react-typescript/components)
+`<h1>` ခေါင်းစဉ်အောက်က `<p>` ထဲမှာ ခင်ဗျားရဲ့ ကိုယ်ပိုင် စာတစ်ကြောင်း (ဥပမာ ဒီ app နဲ့ ဘာမှတ်မလဲ ဆိုတာ) ပြောင်းရေးပြီး File ကို save လုပ်ကြည့်ပါ။ Browser ထဲမှာ ချက်ချင်း ပြောင်းသွားတာကို စစ်ပါ။ ပြီးရင် Terminal အသစ်တစ်ခုမှာ `npm run build` ကို run ပြီး production build error မရှိဘဲ အောင်မြင်မအောင်မြင် စမ်းကြည့်ပါ။
+
+[နောက်သင်ခန်းစာ — Components နဲ့ Props →](/react-typescript/components)

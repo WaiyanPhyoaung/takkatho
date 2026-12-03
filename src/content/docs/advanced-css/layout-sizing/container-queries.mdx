@@ -6,11 +6,11 @@ description: "Container ၏ Scroll အနေအထားပေါ်မူတည
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="Scroll သိတတ်သော စတိုင်များ (Scroll Aware Styling)">
-Container Queries က Element တစ်ခုရဲ့ အရွယ်အစား (Size) ကို သိရှိသလိုပဲ၊ Scroll State Queries ကတော့ အဲ့ဒီ Element က "Scroll လုပ်နေလား? ထိပ်ဆုံးကို ရောက်နေလား?" ဆိုတဲ့ အခြေအနေ (State) ကို သိရှိနိုင်ပါတယ်။
+Container Queries က Element တစ်ခုရဲ့ အရွယ်အစား (Size) ကို သိသလိုပဲ Scroll State Queries ကတော့ အဲဒီ Element က `"Scroll လုပ်နေလား? ထိပ်ဆုံးကို ရောက်နေလား?"` ဆိုတဲ့ အခြေအနေ (`State`) ကို သိနိုင်ပါတယ်။
 </Aside>
 
 ## အသုံးပြုပုံ
-Scroll လုပ်လို့ရမယ့် Container တစ်ခုကို `container-type: scroll-state` လို့ အရင် သတ်မှတ်ပေးရပါတယ်။ အဲ့ဒီနောက် သူ့အထဲက Element တွေကို အခြေအနေပေါ် မူတည်ပြီး ပြောင်းလဲဖို့ `@container` နဲ့ ဖမ်းပြီး ရေးရပါတယ်။
+Scroll လုပ်လို့ရမယ့် Container တစ်ခုကို `container-type: scroll-state` လို့ အရင် သတ်မှတ်ပေးရပါတယ်။ အဲဒီနောက် သူ့အထဲက Element တွေကို အခြေအနေပေါ် မူတည်ပြီး ပြောင်းလဲဖို့ `@container` နဲ့ ဖမ်းပြီး ရေးရပါတယ်။
 
 ```css
 .scroll-container {
@@ -42,5 +42,5 @@ Scroll လုပ်လို့ရမယ့် Container တစ်ခုကိ�
 *   `scroll-state(overflowing: block)`: Content တွေ များလွန်းလို့ ဖုံးကွယ်နေပြီး Scroll Bar ပေါ်လာတဲ့ အချိန်။
 
 <Aside type="tip">
-အရင်တုန်းကဆိုရင် Sticky Header တွေမှာ Shadow ပေါ်လာဖို့ JavaScript (IntersectionObserver) ကို သုံးပြီး ရေးခဲ့ရပါတယ်။ အခုအခါမှာတော့ CSS သက်သက်နဲ့တင် အလွယ်တကူ ဖန်တီးလို့ ရသွားပါပြီ။
+အရင်တုန်းကဆိုရင် Sticky Header တွေမှာ Shadow ပေါ်လာဖို့ JavaScript (`IntersectionObserver`) ကို သုံးပြီး ရေးခဲ့ရပါတယ်။ အခုတော့ CSS သက်သက်နဲ့တင် အလွယ်တကူ ဖန်တီးလို့ ရသွားပါပြီ။
 </Aside>

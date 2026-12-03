@@ -1,15 +1,15 @@
 ---
 title: "Mongoose ODM: Schemas, Validation & Hooks"
-description: "Node.js နှင့် MongoDB တွဲသုံးရာတွင် Mongoose Schema, Data Validation, Populate နှင့် Pre-save Middleware Hooks တည်ဆောက်နည်း"
+description: "Node.js နဲ့ MongoDB တွဲသုံးရာမှာ Mongoose Schema, Data Validation, Populate နဲ့ Pre-save Middleware Hooks တည်ဆောက်ပုံ"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  MongoDB က Schema-less (ဘာ Data ထည့်ထည့် လက်ခံ) ဖြစ်သော်လည်း Production application မှာ Bug မဖြစ်စေဖို့ Data Shape, Required fields နဲ့ Validation တွေကို Code ထဲမှာ စနစ်တကျ ထိန်းချုပ်နိုင်မယ့် **Mongoose ODM** ကို အသုံးချတတ်စေဖို့ ဖြစ်ပါတယ်။
+  MongoDB က Schema-less (ဘာ Data ထည့်ထည့် လက်ခံ) ဖြစ်ပေမဲ့ Production app မှာ Bug မတက်အောင် Data Shape၊ Required fields နဲ့ Validation တွေကို Code ထဲမှာ စနစ်တကျ ထိန်းချုပ်နိုင်မယ့် **Mongoose ODM** ကို သုံးတတ်စေဖို့ ဖြစ်ပါတယ်။
 </Aside>
 
-## 1. Mongoose Schema & Model တည်ဆောက်ခြင်း
+## 1. Mongoose Schema & Model ဆောက်နည်း
 
 ```javascript
 // models/Course.js
@@ -19,7 +19,7 @@ const courseSchema = new mongoose.Schema(
   {
     title: {
       type: String,
-      required: [true, "သင်တန်းအမည် မဖြစ်မနေ ထည့်ရပါမည်"],
+      required: [true, "သင်တန်းနာမည် မဖြစ်မနေ ထည့်ရပါမယ်"],
       trim: true,
       minlength: 3,
     },
@@ -36,7 +36,7 @@ const courseSchema = new mongoose.Schema(
     },
     instructor: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User", // User model နှင့် Reference ချိတ်ဆက်ထားခြင်း
+      ref: "User", // User model နဲ့ Reference ချိတ်ထားပုံ
       required: true,
     },
     price: {
@@ -45,7 +45,7 @@ const courseSchema = new mongoose.Schema(
       default: 0,
     },
   },
-  { timestamps: true }, // createdAt နှင့် updatedAt ကို အလိုအလျောက် ထည့်ပေးသည်
+  { timestamps: true }, // createdAt နဲ့ updatedAt ကို အလိုအလျောက် ထည့်ပေးတယ်
 );
 
 export const Course = mongoose.models.Course || mongoose.model("Course", courseSchema);
@@ -55,7 +55,7 @@ export const Course = mongoose.models.Course || mongoose.model("Course", courseS
 
 ## 2. Middleware Hooks (`pre('save')`)
 
-Document ကို Database ထဲ မသိမ်းခင် Slug အလိုအလျောက် ထုတ်ပေးတာ သို့မဟုတ် Password hash လုပ်တာတွေကို **`pre('save')`** hook မှာ ရေးနိုင်ပါတယ်:
+Document ကို Database ထဲ မသိမ်းခင် Slug အလိုအလျောက် ထုတ်ပေးတာ ဒါမှမဟုတ် Password ကို hash လုပ်တာတွေကို **`pre('save')`** hook ထဲမှာ ရေးနိုင်ပါတယ်:
 
 ```javascript
 userSchema.pre("save", async function () {
@@ -66,10 +66,10 @@ userSchema.pre("save", async function () {
 
 ---
 
-## 3. `populate()` နှင့် `.lean()` Performance Tip
+## 3. `populate()` နဲ့ `.lean()` Performance Tip
 
-- **`populate("instructor", "name email")`**: Reference ID နေရာတွင် Author ၏ `name` နှင့် `email` ကိုသာ ဆွဲထည့်ပေးပါတယ် (Password field များ ချန်လှပ်နိုင်သည်)။
-- **`.lean()`**: Read-only queries များတွင် Mongoose hydration overhead မပါဘဲ Plain JavaScript objects ပြန်ပေးသဖြင့် Memory နှင့် Speed သိသိသာသာ ပိုမြန်ပါတယ်။
+- **`populate("instructor", "name email")`**: Reference ID နေရာမှာ Author ရဲ့ `name` နဲ့ `email` ကိုပဲ ဆွဲထည့်ပေးပါတယ် (Password field တွေ မပါအောင် ချန်ထားနိုင်ပါတယ်)။
+- **`.lean()`**: Read-only query တွေမှာ Mongoose model method တွေ တွဲမထည့်ဘဲ Plain JavaScript objects ပဲ ပြန်ပေးတာမို့ Memory ရော Speed ပါ သိသိသာသာ ပိုမြန်ပါတယ်။
 
 ```javascript
 const courses = await Course.find({ level: "beginner" })

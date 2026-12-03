@@ -22,7 +22,7 @@ Programming လုပ်တဲ့အခါ အရာအားလုံးကိ�
 
 ## Module ဆိုတာ ဘာလဲ?
 
-Module ဆိုတာ Python Code တွေ ရေးထားတဲ့ `.py` ဖိုင် တစ်ခုပါပဲ — Functions, Variables, Classes တွေ ပါဝင်နိုင်ပါတယ်။ `import` လုပ်ပြီး အလွယ်တကူ ယူသုံးနိုင်ပါတယ်:
+Module ဆိုတာ Python Code တွေ ရေးထားတဲ့ `.py` File တစ်ခုပါပဲ — Functions, Variables, Classes တွေ ပါဝင်နိုင်ပါတယ်။ `import` လုပ်ပြီး အလွယ်တကူ ယူသုံးနိုင်ပါတယ်:
 
 ```python
 import math          # ← Module တစ်ခုလုံးကို ယူမယ်
@@ -94,8 +94,8 @@ print(f"မနက်ဖြန်: {tomorrow.strftime('%Y-%m-%d')}")
 import os
 
 print(os.getcwd())              # လက်ရှိ Folder လမ်းကြောင်း (Current Working Directory)
-print(os.listdir("."))          # Folder ထဲက ဖိုင်တွေကို ကြည့်မယ်
-print(os.path.exists("test.txt"))  # ဖိုင်ရှိမရှိ စစ်မယ်
+print(os.listdir("."))          # Folder ထဲက File တွေကို ကြည့်မယ်
+print(os.path.exists("test.txt"))  # File ရှိမရှိ စစ်မယ်
 print(os.path.join("folder", "file.txt"))  # Path လမ်းကြောင်းတွေ ချိတ်ဆက်မယ်
 
 os.makedirs("my_folder", exist_ok=True)  # Folder အသစ် ဆောက်မယ်
@@ -105,7 +105,7 @@ os.makedirs("my_folder", exist_ok=True)  # Folder အသစ် ဆောက်�
 
 ## ကိုယ်ပိုင် Module ဆောက်ခြင်း
 
-Function တွေကို သီးသန့် ဖိုင်တစ်ခုထဲမှာ ထည့်ပြီး Module အဖြစ် ယူသုံးနိုင်ပါတယ်:
+Function တွေကို သီးသန့် File တစ်ခုထဲမှာ ထည့်ပြီး Module အဖြစ် ယူသုံးနိုင်ပါတယ်:
 
 **helpers.py:**
 ```python
@@ -126,7 +126,7 @@ print(helpers.greet("Aung"))   # မင်္ဂလာပါ Aung!
 print(helpers.add(5, 3))       # 8
 print(helpers.PI)              # 3.14159
 
-# သို့မဟုတ် ရွေးချယ်ပြီး Import လုပ်ချင်ရင်
+# ဒါမှမဟုတ် ရွေးချယ်ပြီး Import လုပ်ချင်ရင်
 from helpers import greet, PI
 print(greet("Su"))   # မင်္ဂလာပါ Su!
 ```
@@ -196,7 +196,7 @@ pip install django
 import math
 result = math.sqrt(16)    # Module နာမည်ကို ရှေ့ကနေ အမြဲရေးရမယ်
 
-# နည်း ၂: Function တစ်ချို့ကိုသာ ရွေးယူမယ်
+# နည်း ၂: Function တချို့ကိုသာ ရွေးယူမယ်
 from math import sqrt
 result = sqrt(16)         # တိုက်ရိုက် ခေါ်သုံးလို့ ရမယ်
 
@@ -228,7 +228,7 @@ def get_grade(score):
 def calculate_gpa(scores):
     """Score List ကနေ GPA တွက်ချက်ပါမယ်"""
     if not scores:
-        raise ValueError("Scores list က အလွတ်ဖြစ်နေပါတယ်")
+        raise ValueError("Scores list က ဗလာဖြစ်နေပါတယ်")
     return sum(scores) / len(scores)
 
 

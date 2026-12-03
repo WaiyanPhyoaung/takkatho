@@ -1,18 +1,18 @@
 ---
-title: "UFW Firewall စီမံခြင်း၊ Fail2ban နှင့် Swap Memory Setup"
-description: "UFW (Uncomplicated Firewall) Setup၊ Ports 80, 443, 22 Rules၊ Fail2ban Brute-Force Protection နှင့် 1GB/2GB VPS များအတွက် Swap Memory ဖန်တီးခြင်း"
+title: "UFW Firewall စီမံခန့်ခွဲပုံ၊ Fail2ban နဲ့ Swap Memory Setup"
+description: "UFW (Uncomplicated Firewall) Setup၊ Ports 80, 443, 22 Rules၊ Fail2ban Brute-Force ကာကွယ်မှုနဲ့ 1GB/2GB VPS တွေအတွက် Swap Memory ဆောက်နည်း"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 import Quiz from "../../../../components/mdx/Quiz";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  Server ပေါ်တွင် မလိုအပ်သော Ports များ ပွင့်နေပါက Hacker များ ဝင်ရောက်တိုက်ခိုက်နိုင်ပါတယ်။ ဤသင်ခန်းစာတွင် **UFW Firewall** ဖြင့် Traffic ထိန်းချုပ်ခြင်း၊ **Fail2ban** ဖြင့် တိုက်ခိုက်သူ IP များကို အလိုအလျောက် ပိတ်ဆို့ခြင်းနှင့် RAM နည်းသော VPS များ Out of Memory မဖြစ်စေရန် **Swap Memory** ထည့်သွင်းခြင်းတို့ကို လေ့လာပါမည်။
+  Server ပေါ်မှာ မလိုအပ်တဲ့ Ports တွေ ပွင့်နေရင် Hacker တွေ အလွယ်တကူ ဝင်တိုက်ခိုက်နိုင်ပါတယ်။ ဒီသင်ခန်းစာမှာ **UFW Firewall** နဲ့ Traffic ထိန်းချုပ်ပုံ၊ **Fail2ban** နဲ့ ရန်မူတဲ့ IP တွေကို Auto Ban ပုံနဲ့ RAM နည်းတဲ့ VPS တွေ Out of Memory မဖြစ်အောင် **Swap Memory** ထည့်နည်းတို့ကို လေ့လာသွားပါမယ်။
 </Aside>
 
 ## UFW (Uncomplicated Firewall) ဆိုတာ ဘာလဲ?
 
-UFW သည် Linux Kernel ၏ ရှုပ်ထွေးသော `iptables` စည်းမျဉ်းများကို ရိုးရှင်းသော Commands များဖြင့် လွယ်ကူစွာ စီမံနိုင်စေရန် ပြုလုပ်ထားသော Host-level Firewall ဖြစ်ပါတယ်။
+UFW ဆိုတာ Linux Kernel ထဲက ရှုပ်ထွေးတဲ့ `iptables` စည်းမျဉ်းတွေကို လွယ်ကူတဲ့ Command တိုတိုလေးတွေနဲ့ ထိန်းချုပ်နိုင်အောင် လုပ်ပေးထားတဲ့ Firewall ပါ:
 
 ```mermaid
 graph TD
@@ -36,28 +36,28 @@ graph TD
 ## UFW Firewall စနစ်တကျ Setup လုပ်နည်း
 
 <Aside type="danger" title="🚨 အထူး သတိပြုရန်">
-  Firewall ကို Enable မလုပ်မီ **SSH Port (22)** ကို အရင်ဆုံး Allow လုပ်ထားရပါမည်။ မဟုတ်ပါက လက်ရှိ Server ထဲမှ အပြီးသတ် ကန်ထုတ်ခံရပါမည်။
+  Firewall ကို Enable မဖွင့်ခင် **SSH Port (22)** ကို အရင် Allow လုပ်ထားဖို့ လုံးဝ မမေ့ပါနဲ့။ မဟုတ်ရင် Server က ခင်ဗျားရဲ့ SSH ချိတ်ဆက်မှုကိုပါ ပိတ်ချလိုက်ပြီး ပြန်ဝင်မရ ဖြစ်သွားပါလိမ့်မယ်။
 </Aside>
 
 ### အဆင့် ၁: Default Policy သတ်မှတ်ခြင်း
-အဝင် Traffic အားလုံးကို မူလအားဖြင့် ပိတ်ထားပြီး အထွက် Traffic ကို ခွင့်ပြုပါမည်:
+အပြင်က ဝင်လာတဲ့ Traffic အားလုံးကို ပုံမှန်အားဖြင့် ပိတ်ထားပြီး အထွက် Traffic ကိုတော့ ခွင့်ပြုထားပါမယ်:
 ```bash
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
 ```
 
-### အဆင့် ၂: လိုအပ်သော Ports များကို ဖွင့်ပေးခြင်း
+### အဆင့် ၂: လိုအပ်တဲ့ Ports တွေကို ဖွင့်ပေးခြင်း
 ```bash
-# 1. SSH ဆက်သွယ်မှုကို အရင်ဆုံး ဖွင့်ပါ
+# 1. SSH ဝင်ပေါက်ကို အရင်ဆုံး ဖွင့်ပေးပါ
 sudo ufw allow OpenSSH
-# (သို့မဟုတ် Custom Port သုံးထားပါက: sudo ufw allow 2222/tcp)
+# (Custom Port သုံးထားရင်တော့: sudo ufw allow 2222/tcp)
 
-# 2. Web Traffic များအတွက် HTTP (80) နှင့် HTTPS (443) ကို ဖွင့်ပါ
+# 2. Website Traffic တွေအတွက် HTTP (80) နဲ့ HTTPS (443) ကို ဖွင့်ပါ
 sudo ufw allow 80/tcp
 sudo ufw allow 443/tcp
 ```
 
-### အဆင့် ၃: Firewall ကို စတင် အသက်သွင်းခြင်း
+### အဆင့် ၃: Firewall ကို စတင် ဖွင့်ခြင်း
 ```bash
 sudo ufw enable
 ```
@@ -66,64 +66,64 @@ sudo ufw enable
 ```bash
 sudo ufw status verbose
 ```
-Output တွင် Action ကော်လံ၌ `ALLOW IN` ဖြစ်နေသော Ports များကို ရှင်းလင်းစွာ တွေ့မြင်ရပါမည်။
+Output ထဲက Action ကော်လံမှာ `ALLOW IN` ဖြစ်နေတဲ့ Ports တွေကို ရှင်းရှင်းလင်းလင်း တွေ့ရပါလိမ့်မယ်။
 
 ---
 
-## Fail2ban ဖြင့် Brute-force တိုက်ခိုက်မှုများကို ကာကွယ်ခြင်း
+## Fail2ban နဲ့ Brute-force တိုက်ခိုက်မှုတွေကို ကာကွယ်ခြင်း
 
-Bots များသည် Server သို့ တစ်စက္ကန့်လျှင် အကြိမ်ပေါင်းများစွာ Password မှန်းဆပြီး ဝင်ရောက်ရန် ကြိုးစားတတ်ကြပါတယ်။ **Fail2ban** သည် Authentication Log ဖိုင်များကို စောင့်ကြည့်ပြီး သတ်မှတ်အကြိမ်ထက် ပိုမှားယွင်းပါက ထို IP ကို Firewall မှတစ်ဆင့် ရက်သတ္တပတ်ပေါင်းများစွာ အလိုအလျောက် Ban ပစ်ပါတယ်:
+Bots တွေက Server ဆီ တစ်စက္ကန့်ကို အကြိမ်ပေါင်းများစွာ Password မှန်းပြီး ဝင်ဖို့ ကြိုးစားတတ်ကြပါတယ်။ **Fail2ban** က Login Log တွေကို စောင့်ကြည့်နေပြီး သတ်မှတ်ထားတဲ့ အကြိမ်ထက် ပိုမှားတဲ့ IP ဆိုရင် Firewall ကနေ အလိုအလျောက် Ban (ပိတ်ဆို့) ပေးပါတယ်:
 
 ```bash
-# 1. Fail2ban Install ပြုလုပ်မည်
+# 1. Fail2ban ကို Install လုပ်မယ်
 sudo apt install -y fail2ban
 
-# 2. Custom Configuration File ကူးယူမည်
+# 2. Custom Configuration File ကူးထားမယ်
 sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
 
-# 3. Service စတင်ပြီး Enable လုပ်မည်
+# 3. Service ကို စ Run ပြီး Auto-start Enable လုပ်မယ်
 sudo systemctl enable --now fail2ban
 
-# 4. လက်ရှိ Ban ထားသော Hacker IP စာရင်းကို ကြည့်မည်
+# 4. လက်ရှိ Ban ထားတဲ့ IP စာရင်းကို စစ်ကြည့်မယ်
 sudo fail2ban-client status sshd
 ```
 
 ---
 
-## RAM နည်းသော VPS များအတွက် Swap Memory Setup ပြုလုပ်ခြင်း
+## RAM နည်းတဲ့ VPS တွေအတွက် Swap Memory ထည့်နည်း
 
-အကယ်၍ ခင်ဗျား၏ VPS Server သည် 1GB သို့မဟုတ် 2GB RAM သာရှိပါက Node.js Build လုပ်ချိန် သို့မဟုတ် Database Data များလာချိန်တွင် **"Out of Memory (OOM Kill)"** ဖြစ်ကာ Server Crash ကျတတ်ပါတယ်။
+တကယ်လို့ ခင်ဗျားရဲ့ VPS က 1GB ဒါမှမဟုတ် 2GB RAM ပဲ ရှိမယ်ဆိုရင် Node.js Build လုပ်တဲ့အချိန် ဒါမှမဟုတ် Database Load များလာချိန်မှာ **"Out of Memory (OOM Kill)"** ဖြစ်ပြီး Server Hang ကျသွားတတ်ပါတယ်။
 
-**Swap Memory** သည် Hard Disk ပေါ်တွင် Virtual RAM ၂ Gigabytes ခန့် နေရာချန်ထားပေးခြင်းဖြင့် Server Crash မဖြစ်အောင် ကယ်တင်ပေးနိုင်ပါတယ်:
+**Swap Memory** ဆိုတာ Hard Disk (SSD) ပေါ်မှာ အရေးပေါ် RAM အနေနဲ့ 2GB လောက် နေရာခွဲပေးထားတာ ဖြစ်လို့ RAM ပြည့်သွားတဲ့အခါ Server Crash မကျအောင် ကူညီပေးနိုင်ပါတယ်:
 
 ```mermaid
 graph LR
-    RAM["⚡ Physical RAM (1GB) ပြည့်သွားပါက"] --> Swap["💾 Virtual Swap File (2GB on SSD) သို့ အလိုအလျောက် ကူးပြောင်း သုံးစွဲသည်"]
+    RAM["⚡ Physical RAM (1GB) ပြည့်သွားရင်"] --> Swap["💾 Virtual Swap File (2GB on SSD) ကို အရန်အနေနဲ့ ပြောင်းသုံးတယ်"]
 ```
 
-### 2GB Swap Memory ဖန်တီးနည်း:
+### 2GB Swap Memory ဆောက်နည်း:
 
 ```bash
-# 1. 2GB ရှိသော Swap ဖိုင်တစ်ခု အလွတ်ဆောက်မည်
+# 1. 2GB ရှိတဲ့ Swap File တစ်ခု အလွတ်ဆောက်မယ်
 sudo fallocate -l 2G /swapfile
 
-# 2. ဖိုင်ကို root သာ ဖတ်နိုင်ရန် Permission ပိတ်မည်
+# 2. File ကို root ပဲ ဖတ်နိုင်အောင် Permission ပိတ်မယ်
 sudo chmod 600 /swapfile
 
-# 3. Swap ဖိုင်အဖြစ် Format ချမည်
+# 3. Swap File အဖြစ် Format ချမယ်
 sudo mkswap /swapfile
 
-# 4. Swap ကို ချက်ချင်း စတင် သုံးစွဲမည်
+# 4. Swap ကို ချက်ချင်း စသုံးမယ်
 sudo swapon /swapfile
 
-# 5. Server Reboot ကျတိုင်း အလိုအလျောက် သုံးစေရန် /etc/fstab ထဲ ထည့်မည်
+# 5. Server Reboot ကျတိုင်း Auto ပြန်သုံးအောင် /etc/fstab ထဲ ထည့်ထားမယ်
 echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 ```
 
-စစ်ဆေးရန်:
+စစ်ကြည့်ဖို့:
 ```bash
 free -h
-# Swap ကော်လံတွင် 2.0Gi ပေါ်လာသည်ကို တွေ့ရပါမည်!
+# Swap ကော်လံမှာ 2.0Gi ဆိုပြီး ပေါ်လာတာကို တွေ့ရပါလိမ့်မယ်!
 ```
 
 ---
@@ -136,15 +136,15 @@ free -h
   questions={[
     {
       id: "q1",
-      question: "'sudo ufw enable' မနှိပ်မီ အဘယ်ကြောင့် SSH Port ကို ကြိုတင် allow လုပ်ထားရသနည်း?",
+      question: "'sudo ufw enable' မနှိပ်ခင် ဘာကြောင့် SSH Port ကို ကြိုပြီး allow လုပ်ထားရတာလဲ?",
       options: [
-        "Server Internet လိုင်း ပိုမြန်စေရန်",
-        "ကြိုတင် မဖွင့်ထားပါက Firewall က SSH ကိုပါ ပိတ်ချလိုက်သဖြင့် Server ထဲသို့ ပြန်ဝင်မရတော့သောကြောင့်",
-        "SSL Certificate Auto-renew ဖြစ်စေရန်",
-        "Node.js Port ပြောင်းသွားနိုင်သောကြောင့်"
+        "Server Internet လိုင်း ပိုမြန်အောင်",
+        "ကြိုမဖွင့်ထားရင် Firewall က SSH ကိုပါ ပိတ်ချလိုက်လို့ Server ထဲ ပြန်ဝင်မရတော့မှာမို့",
+        "SSL Certificate Auto-renew ဖြစ်အောင်",
+        "Node.js Port ပြောင်းသွားနိုင်လို့"
       ],
       correctIndex: 1,
-      explanation: "UFW ၏ default policy သည် incoming traffic အားလုံးကို deny လုပ်ထားသဖြင့် SSH ကို ကြိုတင် allow မလုပ်ပါက ခင်ဗျား၏ လက်ရှိ session ပါ ပြတ်တောက်သွားပါမည်။"
+      explanation: "UFW ရဲ့ default policy က အဝင် traffic အားလုံးကို deny လုပ်ထားတာမို့ SSH ကို ကြို allow မလုပ်ရင် ခင်ဗျားရဲ့ လက်ရှိ session ပါ ချက်ချင်း ပြတ်တောက်သွားပါမယ်။"
     }
   ]}
 />

@@ -1,18 +1,18 @@
 ---
 title: "GitHub Actions CI/CD Pipeline အခြေခံသဘောတရားများ"
-description: "Continuous Integration & Deployment (CI/CD) မိတ်ဆက်၊ .github/workflows YAML Syntax၊ Automated Testing၊ Linting နှင့် Dependency Caching"
+description: "Continuous Integration & Deployment (CI/CD) မိတ်ဆက်၊ .github/workflows YAML Syntax၊ Automated Testing၊ Linting နဲ့ Dependency Caching"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 import Quiz from "../../../../components/mdx/Quiz";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  Code အသစ်ရေးတိုင်း Manual build လုပ်ပြီး Server ပေါ်သို့ လက်ဖြင့် လိုက်တင်နေရခြင်းသည် အမှားအယွင်း ဖြစ်လွယ်ပြီး အချိန်ကုန်စေပါတယ်။ ဤသင်ခန်းစာတွင် **GitHub Actions** ဖြင့် `git push` လုပ်လိုက်သည်နှင့် အလိုအလျောက် Test စစ်ဆေးပေးပြီး Build ဆောက်ပေးသည့် **Automated CI Pipeline** ကို တည်ဆောက်ပါမည်။
+  Code အသစ် ရေးပြီးတိုင်း ကိုယ့်စက်မှာ Build ဆွဲပြီး Server ပေါ် လက်နဲ့ လိုက်တင်နေရတာက အမှားဖြစ်လွယ်သလို အချိန်လည်း ကုန်ပါတယ်။ ဒီသင်ခန်းစာမှာ **GitHub Actions** သုံးပြီး `git push` လုပ်လိုက်တာနဲ့ Auto Test စစ်ပေး၊ Build ဆောက်ပေးတဲ့ **Automated CI Pipeline** ကို တည်ဆောက်သွားပါမယ်။
 </Aside>
 
 ## CI/CD ဆိုတာ ဘာလဲ?
 
-**CI/CD** သည် ခေတ်မီ Software Engineering ၏ အခြေခံ အုတ်မြစ်ဖြစ်ပြီး အပိုင်းနှစ်ပိုင်း ပါဝင်ပါတယ်:
+**CI/CD** ဆိုတာ ခေတ်မီ Software Engineering ရဲ့ မရှိမဖြစ် အစိတ်အပိုင်းဖြစ်ပြီး အပိုင်း ၂ ပိုင်း ပါဝင်ပါတယ်:
 
 ```mermaid
 graph LR
@@ -27,33 +27,33 @@ graph LR
     end
 ```
 
-1. **Continuous Integration (CI):** Developer များ Code push လုပ်တိုင်း Unit Tests များ၊ Linter များနှင့် Build များကို Cloud Runner ပေါ်တွင် အလိုအလျောက် စစ်ဆေးပြီး Error ရှိက ချက်ချင်း Alert ပေးခြင်း။
-2. **Continuous Deployment (CD):** စစ်ဆေးမှု အားလုံး အောင်မြင်ပါက Production Server ပေါ်သို့ လူမပါဘဲ အလိုအလျောက် တိုက်ရိုက် Deploy တင်ပေးခြင်း။
+1. **Continuous Integration (CI):** Developer တွေ Code push လုပ်တိုင်း Unit Tests တွေ၊ Linter တွေနဲ့ Build တွေကို Cloud Runner ပေါ်မှာ အလိုအလျောက် စစ်ဆေးပေးပြီး Error ရှိရင် ချက်ချင်း သတိပေးတာပါ။
+2. **Continuous Deployment (CD):** စစ်ဆေးမှု အားလုံး အောင်မြင်သွားပြီဆိုရင် Production Server ပေါ် လူကိုယ်တိုင် ဝင်တင်စရာမလိုဘဲ အလိုအလျောက် Deploy လုပ်ပေးတာ ဖြစ်ပါတယ်။
 
 ---
 
-## GitHub Actions ၏ အဓိက အစိတ်အပိုင်း ၅ ခု
+## GitHub Actions ရဲ့ အဓိက အစိတ်အပိုင်း ၅ ခု
 
-GitHub Actions သည် Repository ထဲရှိ `.github/workflows/*.yml` ဖိုင်များဖြင့် အလုပ်လုပ်ပါတယ်:
+GitHub Actions က Repository ထဲက `.github/workflows/*.yml` File တွေကို ဖတ်ပြီး အလုပ်လုပ်ပါတယ်:
 
 | အစိတ်အပိုင်း | အဓိပ္ပာယ် | ဥပမာ |
 | :--- | :--- | :--- |
-| **1. Event (`on:`)** | Workflow ကို စတင် အစပျိုးပေးသော လှုပ်ရှားမှု | `push: branches: [main]`, `pull_request` |
-| **2. Job** | Runner တစ်ခုတည်းပေါ်တွင် အတူတကွ Run မည့် Steps အစုအဝေး | `jobs: test:`, `jobs: build:` |
-| **3. Runner** | GitHub မှ ပေးထားသော Virtual Machine (VM) | `runs-on: ubuntu-latest` |
-| **4. Step** | Job တစ်ခုအတွင်း အစဉ်လိုက် လုပ်ဆောင်မည့် Task တစ်ခုချင်းစီ | Run script သို့မဟုတ် Pre-built Action |
-| **5. Action** | Community မှ ဖန်တီးထားသော ပြန်သုံးနိုင်သည့် Reusable Tool | `actions/checkout@v4`, `actions/setup-node@v4` |
+| **1. Event (`on:`)** | Workflow ကို စနှိုးပေးမယ့် လှုပ်ရှားမှု | `push: branches: [main]`, `pull_request` |
+| **2. Job** | Runner တစ်ခုတည်းပေါ်မှာ အတူ Run မယ့် Steps အစုအဝေး | `jobs: test:`, `jobs: build:` |
+| **3. Runner** | GitHub က ပေးထားတဲ့ Virtual Machine (VM) | `runs-on: ubuntu-latest` |
+| **4. Step** | Job တစ်ခုထဲမှာ အစဉ်လိုက် လုပ်သွားမယ့် Task တစ်ခုချင်းစီ | Run script ဒါမှမဟုတ် Pre-built Action |
+| **5. Action** | Community က ဆောက်ထားတဲ့ ပြန်သုံးလို့ရတဲ့ Reusable Tool | `actions/checkout@v4`, `actions/setup-node@v4` |
 
 ---
 
-## ပထမဆုံး CI Workflow ဖိုင် ရေးဆွဲခြင်း (`.github/workflows/ci.yml`)
+## ပထမဆုံး CI Workflow File ရေးကြည့်မယ် (`.github/workflows/ci.yml`)
 
-မိမိ Project ၏ Root folder တွင် `.github/workflows/ci.yml` ဖိုင် ဆောက်ပြီး အောက်ပါအတိုင်း ရေးပါ:
+Project ရဲ့ Root folder မှာ `.github/workflows/ci.yml` File ဆောက်ပြီး ဒီလို ရေးထည့်လိုက်ပါ:
 
 ```yaml
 name: Continuous Integration (CI)
 
-# main branch သို့ push လုပ်တိုင်း သို့မဟုတ် PR ဖွင့်တိုင်း Run မည်
+# main branch ကို push လုပ်တိုင်း ဒါမှမဟုတ် PR ဖွင့်တိုင်း Run မယ်
 on:
   push:
     branches: [main]
@@ -66,41 +66,41 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Repository မှ Code များကို Runner ထဲသို့ ဆွဲယူမည်
+      # 1. Repository က Code တွေကို Runner ထဲ ဆွဲယူမယ်
       - name: Checkout Source Code
         uses: actions/checkout@v4
 
-      # 2. Node.js Environment တပ်ဆင်မည် (with NPM Cache for Speed)
+      # 2. Node.js Environment ပြင်ဆင်မယ် (ပိုမြန်အောင် NPM Cache ပါ သုံးမယ်)
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: "npm"
 
-      # 3. Dependencies များ သွင်းမည်
+      # 3. Dependencies တွေ Install လုပ်မယ်
       - name: Install Dependencies
         run: npm ci
 
-      # 4. TypeScript Type Checking ပြုလုပ်မည်
+      # 4. TypeScript Type Checking စစ်မယ်
       - name: Run Type Check
         run: npm run typecheck
         continue-on-error: false
 
-      # 5. Automated Tests များ စစ်ဆေးမည်
+      # 5. Automated Tests တွေ စစ်မယ်
       - name: Run Tests
         run: npm test
 
-      # 6. Production Build အောင်မအောင် စစ်ဆေးမည်
+      # 6. Production Build အောင်မအောင် စစ်မယ်
       - name: Build Application
         run: npm run build
 ```
 
 ---
 
-## GitHub Actions ၏ စွမ်းဆောင်ရည် မြှင့်တင်နည်းများ
+## GitHub Actions ပိုမြန်ပြီး စိတ်ချရအောင် သုံးသင့်တဲ့ နည်းလမ်းတွေ
 
-1. **`npm ci` vs `npm install`:** CI Server များတွင် `npm install` မသုံးဘဲ `package-lock.json` အတိုင်း တိကျစွာ သွင်းပေးသည့် `npm ci` ကိုသာ သုံးရပါမည် (ပိုမိုမြန်ဆန်ပြီး Consistent ဖြစ်စေပါသည်)။
-2. **Dependency Caching:** `actions/setup-node` ၏ `cache: 'npm'` option သည် `node_modules` cache ကို သိမ်းဆည်းထားသဖြင့် Build time ကို မိနစ်ပိုင်းမှ စက္ကန့်ပိုင်းအထိ လျှော့ချပေးပါတယ်။
+1. **`npm ci` vs `npm install`:** CI Server တွေပေါ်မှာ `npm install` မသုံးဘဲ `package-lock.json` အတိုင်း အတိအကျ သွင်းပေးတဲ့ `npm ci` ကိုပဲ သုံးသင့်ပါတယ် (ပိုမြန်သလို Version လွဲသွားတာမျိုးလည်း မဖြစ်တော့ပါဘူး)။
+2. **Dependency Caching:** `actions/setup-node` ရဲ့ `cache: 'npm'` option က `node_modules` cache ကို သိမ်းပေးထားလို့ Build time ကို မိနစ်ပိုင်းကနေ စက္ကန့်ပိုင်းအထိ လျှော့ချပေးနိုင်ပါတယ်။
 
 ---
 
@@ -112,19 +112,19 @@ jobs:
   questions={[
     {
       id: "q1",
-      question: "CI/CD Pipeline Runner ပေါ်တွင် 'npm install' အစား 'npm ci' ကို အဘယ်ကြောင့် အသုံးပြုသင့်သနည်း?",
+      question: "CI/CD Pipeline Runner ပေါ်မှာ 'npm install' အစား 'npm ci' ကို ဘာကြောင့် သုံးသင့်တာလဲ?",
       options: [
-        "npm ci သည် package-lock.json ထဲရှိ version အတိုင်း တိကျစွာ install လုပ်ပေးပြီး အလွန် လျင်မြန်ကာ builds များကို consistent ဖြစ်စေသောကြောင့်",
-        "npm ci သည် GitHub repository ကို အလိုအလျောက် deploy လုပ်ပေးသောကြောင့်",
-        "npm ci သုံးပါက TypeScript compile လုပ်စရာ မလိုတော့သောကြောင့်",
-        "npm install သည် Linux OS ပေါ်တွင် အလုပ်မလုပ်သောကြောင့်"
+        "npm ci က package-lock.json ထဲက version အတိုင်း တိတိကျကျ install လုပ်ပေးပြီး ပိုမြန်ကာ builds တွေကို consistent ဖြစ်စေလို့",
+        "npm ci က GitHub repository ကို အလိုအလျောက် deploy လုပ်ပေးလို့",
+        "npm ci သုံးရင် TypeScript compile လုပ်စရာ မလိုတော့လို့",
+        "npm install က Linux OS ပေါ်မှာ အလုပ်မလုပ်လို့"
       ],
       correctIndex: 0,
-      explanation: "npm ci (Clean Install) သည် package-lock.json အတိုင်း တိကျစွာ match ဖြစ်အောင် install လုပ်ပေးပြီး package version ကွဲလွဲမှုကြောင့် ဖြစ်တတ်သော CI build errors များကို ကာကွယ်ပေးပါသည်။"
+      explanation: "npm ci (Clean Install) က package-lock.json အတိုင်း အတိအကျ match ဖြစ်အောင် install လုပ်ပေးပြီး package version ကွဲလွဲမှုကြောင့် ဖြစ်တတ်တဲ့ CI build errors တွေကို ကာကွယ်ပေးပါတယ်။"
     },
     {
       id: "q2",
-      question: "GitHub Actions workflow ဖိုင်များကို repository ၏ မည်သည့် folder လမ်းကြောင်းတွင် သိမ်းဆည်းရမည်နည်း?",
+      question: "GitHub Actions workflow File တွေကို repository ရဲ့ ဘယ် folder လမ်းကြောင်းထဲမှာ သိမ်းရမလဲ?",
       options: [
         "/scripts/actions/",
         ".github/workflows/",
@@ -132,7 +132,7 @@ jobs:
         "/workflows/"
       ],
       correctIndex: 1,
-      explanation: "GitHub Actions သည် repository root ရှိ .github/workflows/ folder အောက်ရှိ YAML ဖိုင်များ (*.yml သို့မဟုတ် *.yaml) ကိုသာ အလိုအလျောက် detect လုပ်ပြီး execute လုပ်ပေးပါသည်။"
+      explanation: "GitHub Actions က repository root မှာ ရှိတဲ့ .github/workflows/ folder အောက်က YAML File တွေ (*.yml ဒါမှမဟုတ် *.yaml) ကိုပဲ အလိုအလျောက် detect လုပ်ပြီး execute လုပ်ပေးပါတယ်။"
     }
   ]}
 />

@@ -1,6 +1,6 @@
 ---
 title: "Building a Web Server"
-description: "Node.js ၏ http module ကို အသုံးပြု၍ Web Server တည်ဆောက်ခြင်း"
+description: "Node.js ရဲ့ http module ကို သုံးပြီး Web Server တည်ဆောက်နည်း"
 ---
 
 Node.js ရဲ့ အဓိက အလုပ်က Web Server တွေ တည်ဆောက်ဖို့ပါ။ Web Server ဆိုတာ User (Client) ဆီကနေ တောင်းဆိုမှု (Request) တွေကို လက်ခံပြီး၊ လိုအပ်တဲ့ အချက်အလက် (Response) တွေကို ပြန်ပို့ပေးတဲ့ အရာပါ။
@@ -9,41 +9,41 @@ Node.js မှာ အသင့်ပါဝင်တဲ့ `http` module ကိ�
 
 ---
 
-## 1. ရိုးရှင်းသော Web Server တည်ဆောက်ခြင်း
+## 1. ရိုးရှင်းတဲ့ Web Server တည်ဆောက်နည်း
 
-`server.js` ဆိုတဲ့ ဖိုင်တစ်ခု ဖန်တီးပြီး အောက်ပါ Code တွေကို ရေးပါ။
+`server.js` ဆိုတဲ့ File တစ်ခု ဖန်တီးပြီး အောက်ပါ Code တွေကို ရေးပါ။
 
 ```javascript
-// 1. http module ကို ခေါ်ယူခြင်း
+// 1. http module ကို ခေါ်ယူတာ
 import http from 'http';
 
-// 2. Server ဖန်တီးခြင်း
-// req (Request) = User ဆီက လာတဲ့ အချက်အလက်များ
-// res (Response) = User ဆီ ပြန်ပို့မယ့် အချက်အလက်များ
+// 2. Server ဖန်တီးတာ
+// req (Request) = User ဆီက လာတဲ့ အချက်အလက်တွေ
+// res (Response) = User ဆီ ပြန်ပို့မယ့် အချက်အလက်တွေ
 const server = http.createServer((req, res) => {
     
-    // Status Code 200 (OK) နဲ့ Content Type ကို သတ်မှတ်ခြင်း
+    // Status Code 200 (OK) နဲ့ Content Type ကို သတ်မှတ်တာ
     res.writeHead(200, { 'Content-Type': 'text/plain' });
     
-    // User ဆီ စာသား ပြန်ပို့ခြင်း
+    // User ဆီ စာသား ပြန်ပို့တာ
     res.write('Hello, Welcome to my Node.js Server!');
     
-    // အလုပ်ပြီးဆုံးကြောင်း ပြောခြင်း
+    // အလုပ်ပြီးဆုံးကြောင်း ပြောတာ
     res.end();
 });
 
-// 3. Server ကို ဖွင့်ထားခြင်း (Port 3000 မှာ နားထောင်နေပါမယ်)
+// 3. Server ကို ဖွင့်ထားတာ (Port 3000 မှာ နားထောင်နေပါမယ်)
 const PORT = 3000;
 server.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
 });
 ```
 
-Terminal မှာ `node server.js` လို့ ရိုက်ပြီး Run လိုက်ပါ။ ပြီးရင် Browser ကို ဖွင့်ပြီး `http://localhost:3000` ကို သွားကြည့်ရင် သင်ရေးထားတဲ့ စာသားကို တွေ့ရပါလိမ့်မယ်။
+Terminal မှာ `node server.js` လို့ ရိုက်ပြီး Run လိုက်ပါ။ ပြီးရင် Browser ကို ဖွင့်ပြီး `http://localhost:3000` ကို သွားကြည့်ရင် ခင်ဗျားရေးထားတဲ့ စာသားကို တွေ့ရပါလိမ့်မယ်။
 
 ---
 
-## 2. Routing (လမ်းကြောင်းများ ခွဲခြားခြင်း)
+## 2. Routing (လမ်းကြောင်းတွေ ခွဲခြားနည်း)
 
 User က ဘယ်လမ်းကြောင်း (URL) ကို လာသလဲဆိုတာပေါ် မူတည်ပြီး မတူညီတဲ့ စာမျက်နှာတွေ ပြန်ပြချင်ရင် `req.url` ကို သုံးရပါတယ်။
 
@@ -51,10 +51,10 @@ User က ဘယ်လမ်းကြောင်း (URL) ကို လာသလ
 import http from 'http';
 
 const server = http.createServer((req, res) => {
-    // HTML ပြန်ပို့မယ်လို့ သတ်မှတ်ခြင်း
+    // HTML ပြန်ပို့မယ်လို့ သတ်မှတ်တာ
     res.writeHead(200, { 'Content-Type': 'text/html' });
 
-    // User လာတဲ့ လမ်းကြောင်းကို စစ်ဆေးခြင်း
+    // User လာတဲ့ လမ်းကြောင်းကို စစ်ဆေးတာ
     if (req.url === '/') {
         res.write('<h1>Home Page</h1><p>Welcome to our website.</p>');
         res.end();
@@ -82,7 +82,7 @@ server.listen(3000, () => {
 
 ---
 
-## 3. JSON Data ပြန်ပို့ခြင်း (API တည်ဆောက်ခြင်း)
+## 3. JSON Data ပြန်ပို့နည်း (API တည်ဆောက်နည်း)
 
 Web Server တွေဟာ HTML စာမျက်နှာတွေချည်းပဲ ပြန်ပို့တာ မဟုတ်ပါဘူး။ Frontend (React, Vue) တွေ၊ Mobile App တွေကနေ လှမ်းခေါ်တဲ့အခါ **JSON** (JavaScript Object Notation) Data တွေကို ပြန်ပို့ပေးရပါတယ်။ ဒါကို API (Application Programming Interface) လို့ ခေါ်ပါတယ်။
 
@@ -92,7 +92,7 @@ import http from 'http';
 const server = http.createServer((req, res) => {
     
     if (req.url === '/api/users') {
-        // JSON ပြန်ပို့မယ်လို့ သတ်မှတ်ခြင်း
+        // JSON ပြန်ပို့မယ်လို့ သတ်မှတ်တာ
         res.writeHead(200, { 'Content-Type': 'application/json' });
         
         // ပို့ချင်တဲ့ Data (Array of Objects)
@@ -101,7 +101,7 @@ const server = http.createServer((req, res) => {
             { id: 2, name: 'Su Su', age: 22 }
         ];
         
-        // JavaScript Object ကို JSON String အဖြစ် ပြောင်းပြီး ပို့ခြင်း
+        // JavaScript Object ကို JSON String အဖြစ် ပြောင်းပြီး ပို့တာ
         res.write(JSON.stringify(users));
         res.end();
     } else {
@@ -117,4 +117,4 @@ server.listen(3000, () => {
 
 Browser မှာ `http://localhost:3000/api/users` ကို သွားကြည့်ရင် JSON Data တွေကို တွေ့ရပါလိမ့်မယ်။
 
-**မှတ်ချက်:** `http` module ကို သုံးပြီး Server ရေးရတာ အခြေခံကို နားလည်ဖို့ ကောင်းပေမယ့်၊ တကယ့် Project အကြီးတွေမှာတော့ ဒီထက် ပိုလွယ်ကူပြီး စွမ်းဆောင်ရည်ကောင်းတဲ့ **Express.js** ဆိုတဲ့ Framework ကို အသုံးပြုကြပါတယ်။ နောက်သင်ခန်းစာမှာ Express.js အကြောင်း ဆက်လေ့လာပါမယ်။
+**မှတ်ချက်:** `http` module ကို သုံးပြီး Server ရေးရတာ အခြေခံကို နားလည်ဖို့ ကောင်းပေမဲ့၊ တကယ့် Project အကြီးတွေမှာတော့ ဒီထက် ပိုလွယ်ကူပြီး စွမ်းဆောင်ရည်ကောင်းတဲ့ **Express.js** ဆိုတဲ့ Framework ကို အသုံးပြုကြပါတယ်။ နောက်သင်ခန်းစာမှာ Express.js အကြောင်း ဆက်လေ့လာကြရအောင်။

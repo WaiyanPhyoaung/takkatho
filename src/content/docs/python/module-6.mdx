@@ -8,7 +8,7 @@ import { Aside } from "@astrojs/starlight/components";
 <Aside title="ဒီ Module ပြီးရင် ခင်ဗျားလုပ်နိုင်မှာများ">
 - Text File တွေကို ဖတ်နိုင်၊ ရေးနိုင်မယ် (encoding='utf-8' ပါမယ်)
 - JSON File ဖတ်ရေးနိုင်မယ်
-- ဖိုင်ရှိမရှိ စစ်ဆေးနိုင်မယ် (os.path.exists)
+- File ရှိမရှိ စစ်ဆေးနိုင်မယ် (os.path.exists)
 - try/except သုံးပြီး Error ထိန်းချုပ်နိုင်မယ်
 - raise ကိုသုံးပြီး ကိုယ်ပိုင် Error တွေ ဖန်တီးနိုင်မယ်
 </Aside>
@@ -40,7 +40,7 @@ open("file.txt", "r", encoding="utf-8")
 ### File ထဲကို ရေးခြင်း
 
 ```python
-# "w" Mode — ဖိုင်ကို ဆောက်ပြီး ရေးပါမယ် (ရှိပြီးသားဆိုရင် ဖျက်ပြီး ပြန်ရေးပါတယ်)
+# "w" Mode — File ကို ဆောက်ပြီး ရေးပါမယ် (ရှိပြီးသားဆိုရင် ဖျက်ပြီး ပြန်ရေးပါတယ်)
 with open("student.txt", "w", encoding="utf-8") as file:
     file.write("ကျောင်းသားစာရင်း\n")
     file.write("Aung Aung — 85 မှတ်\n")
@@ -50,16 +50,16 @@ print("ရေးပြီးပါပြီ!")
 ```
 
 **`with open(...)` ကို ဘာကြောင့် သုံးမလဲ?**
-`with` Block ပြီးသွားတာနဲ့ ဖိုင်ကို **အလိုအလျောက် ပိတ်** (Close) ပေးပါတယ်။ ကိုယ်တိုင် `file.close()` ရိုက်စရာ မလိုတော့ပါဘူး — မေ့ပြီး မပိတ်မိတာမျိုး မဖြစ်နိုင်တော့ပါဘူး။
+`with` Block ပြီးသွားတာနဲ့ File ကို **အလိုအလျောက် ပိတ်** (Close) ပေးပါတယ်။ ကိုယ်တိုင် `file.close()` ရိုက်စရာ မလိုတော့ပါဘူး — မေ့ပြီး မပိတ်မိတာမျိုး မဖြစ်နိုင်တော့ပါဘူး။
 
 ### File ကနေ ဖတ်ခြင်း
 
 ```python
 import os
 
-# ဖိုင်ရှိမရှိ အရင်စစ်ဆေးပြီးမှ ဖတ်ပါ
+# File ရှိမရှိ အရင်စစ်ဆေးပြီးမှ ဖတ်ပါ
 if not os.path.exists("student.txt"):
-    print("ဖိုင် မတွေ့ပါ!")
+    print("File မတွေ့ပါ!")
 else:
     with open("student.txt", "r", encoding="utf-8") as file:
         # နည်း ၁: အကုန်တစ်ကြိမ်တည်း ဖတ်မယ်
@@ -84,7 +84,7 @@ with open("student.txt", "a", encoding="utf-8") as file:
 
 ## JSON File — Data ကို Structure နဲ့ သိမ်းခြင်း
 
-JSON (JavaScript Object Notation) ဆိုတာ Data ကို **မည်သည့် Programming Language မဆို ဖတ်နိုင်တဲ့** Format နဲ့ သိမ်းပေးတဲ့ Standard ပါ — Python Dictionary ပုံစံနဲ့ ဆင်တူပြီး Program ၂ ခုကြား Data ဖလှယ်ဖို့၊ API တွေမှာ Response Format အဖြစ် ကမ္ဘာတစ်ဝှမ်း သုံးကြပါတယ်:
+JSON (JavaScript Object Notation) ဆိုတာ Data ကို **ဘယ် Programming Language ကမဆို ဖတ်နိုင်တဲ့** Format နဲ့ သိမ်းပေးတဲ့ Standard ပါ — Python Dictionary ပုံစံနဲ့ ဆင်တူပြီး Program ၂ ခုကြား Data ဖလှယ်ဖို့၊ API တွေမှာ Response Format အဖြစ် ကမ္ဘာတစ်ဝှမ်း သုံးကြပါတယ်:
 
 ```python
 import json
@@ -121,7 +121,7 @@ print(loaded["scores"])   # [85, 92, 78]
 print(type(loaded))       # <class 'dict'>
 ```
 
-<Aside type="tip" title="json.dump() Params များ">
+<Aside type="tip" title="json.dump() Parameters များ">
 - `ensure_ascii=False` — Myanmar Unicode ကို မပြောင်းလဲဘဲ မှန်ကန်စွာ သိမ်းပေးပါမယ်
 - `indent=2` — ရှင်းလင်းစွာ ဖတ်ရလွယ်အောင် Format လုပ်ပေးပါမယ် (မပါရင် တစ်ကြောင်းတည်း ရေးသွားပါမယ်)
 </Aside>
@@ -239,5 +239,5 @@ except ValueError as e:
 ```
 
 <Aside title="နောက်တစ်ဆင့်">
-File & Error Handling ပြီးပြီဆိုရင်တော့ **Module 6.5 — Virtual Environments** မှာ Package တွေကို Project တစ်ခုချင်းစီ ဘယ်လို ခွဲခြားသိမ်းရမလဲ ဆိုတာကို ဆက်လက် သင်ကြားပေးသွားပါမယ်!
+File & Error Handling ပြီးပြီဆိုရင်တော့ **Module 6.5 — Virtual Environments** မှာ Package တွေကို Project တစ်ခုချင်းစီ ဘယ်လို ခွဲခြားသိမ်းရမလဲ ဆိုတာကို ဆက်လေ့လာသွားပါမယ်!
 </Aside>

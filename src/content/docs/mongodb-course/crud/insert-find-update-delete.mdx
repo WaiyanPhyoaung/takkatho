@@ -1,17 +1,17 @@
 ---
 title: "CRUD လုပ်ဆောင်ချက်များ"
-description: "ဒေတာ ထည့်ခြင်း၊ ရှာဖွေခြင်း၊ ပြင်ဆင်ခြင်း၊ ဖျက်ခြင်း"
+description: "Data ထည့်ခြင်း၊ ရှာဖွေခြင်း၊ ပြင်ဆင်ခြင်း၊ ဖျက်ခြင်း"
 ---
 
 import Quiz from "@/components/mdx/Quiz";
 
-ဒေတာဘေ့စ်တစ်ခုမှာ အမြဲတမ်း လုပ်ရတဲ့ အလုပ် ၄ ခု (CRUD - Create, Read, Update, Delete) ကို MongoDB မှာ ဘယ်လို လုပ်လဲ ကြည့်ရအောင်။
+Database တစ်ခုမှာ အမြဲတမ်း လုပ်ရတဲ့ အလုပ် ၄ ခု (CRUD - Create, Read, Update, Delete) ကို MongoDB မှာ ဘယ်လို ရေးသလဲ ကြည့်ရအောင်။
 
-ဒီနေရာမှာ `users` ဆိုတဲ့ Collection ကို အသုံးပြုသွားပါမယ်။
+ဒီနမူနာတွေမှာ `users` ဆိုတဲ့ Collection ကို သုံးသွားပါမယ်။
 
-## 1. Create (ဒေတာ အသစ်ထည့်ခြင်း)
+## 1. Create (Data အသစ်ထည့်ခြင်း)
 
-ဒေတာ "တစ်ခုတည်း" ထည့်ချင်ရင် `insertOne` သုံးပြီး၊ "အများကြီး" တစ်ခါတည်း ထည့်ချင်ရင် `insertMany` ကို သုံးပါတယ်။
+Data "တစ်ခုတည်း" ထည့်ချင်ရင် `insertOne` သုံးပြီး၊ "အများကြီး" တစ်ခါတည်း ထည့်ချင်ရင် `insertMany` ကို သုံးပါတယ်:
 
 ```javascript
 // တစ်ခုတည်း ထည့်ခြင်း
@@ -28,12 +28,12 @@ db.users.insertMany([
 ]);
 ```
 
-## 2. Read (ဒေတာ ရှာဖွေခြင်း)
+## 2. Read (Data ရှာဖွေခြင်း)
 
-အားလုံးကို ပြန်ဆွဲထုတ်ဖို့ သို့မဟုတ် သတ်မှတ်ချက်နဲ့ ရှာဖို့ `find` နဲ့ `findOne` ကို သုံးပါတယ်။
+အားလုံးကို ပြန်ဆွဲထုတ်ဖို့ ဒါမှမဟုတ် သတ်မှတ်ချက်နဲ့ ရှာဖို့ `find` နဲ့ `findOne` ကို သုံးပါတယ်:
 
 ```javascript
-// အကုန်ထုတ်ကြည့်မယ်
+// အကုန် ထုတ်ကြည့်မယ်
 db.users.find();
 
 // မြို့က "Yangon" ဖြစ်တဲ့သူတွေကိုပဲ ရှာမယ်
@@ -42,25 +42,27 @@ db.users.find({ city: "Yangon" });
 // အသက် 20 ထက် ကြီးတဲ့သူတွေကို ရှာမယ် ($gt = greater than)
 db.users.find({ age: { $gt: 20 } });
 
-// ထိပ်ဆုံးက တစ်ယောက်ကိုပဲ လိုချင်ရင်
+// ကိုက်ညီတဲ့ ပထမဆုံး တစ်ယောက်ကိုပဲ လိုချင်ရင်
 db.users.findOne({ name: "Su Su" });
 ```
 
-## 3. Update (ဒေတာ ပြင်ဆင်ခြင်း)
+## 3. Update (Data ပြင်ဆင်ခြင်း)
 
-ရေးခဲ့တဲ့ ဒေတာတွေကို အသစ်ပြန်ပြင်မယ်။ `updateOne` နဲ့ `updateMany` ပါ။
+ရှိပြီးသား Data တွေကို ပြန်ပြင်မယ်ဆိုရင် `updateOne` နဲ့ `updateMany` ကို သုံးပါတယ်:
 
 ```javascript
-// နာမည် "Su Su" ကိုရှာပြီး အသက် 23 လို့ ပြင်မယ် ($set ကို မဖြစ်မနေ သုံးရပါတယ်)
+// နာမည် "Su Su" ကို ရှာပြီး အသက် 23 လို့ ပြင်မယ် ($set ကို မဖြစ်မနေ သုံးရပါတယ်)
 db.users.updateOne(
   { name: "Su Su" }, // ဘယ်သူ့ကို ရှာမှာလဲ
   { $set: { age: 23 } } // ဘာသွားပြင်မှာလဲ
 );
 ```
 
-## 4. Delete (ဒေတာ ဖျက်ခြင်း)
+> ⚠️ **သတိထားရန်:** `$set` မထည့်ဘဲ `{ age: 23 }` လို့ ရေးလိုက်ရင် MongoDB က Document တစ်ခုလုံးကို အစားထိုးပစ်တတ်လို့ Field တစ်ခုချင်း ပြင်ချင်ရင် `$set` ကို အမြဲ ထည့်သုံးပါ။
 
-မလိုတော့တဲ့ ဒေတာတွေကို ဖယ်ရှားမယ်ဆိုရင် `deleteOne` နဲ့ `deleteMany` ကို သုံးပါတယ်။
+## 4. Delete (Data ဖျက်ခြင်း)
+
+မလိုတော့တဲ့ Data တွေကို ဖယ်ရှားချင်ရင် `deleteOne` နဲ့ `deleteMany` ကို သုံးပါတယ်:
 
 ```javascript
 // နာမည် "Nyi Nyi" ကို ဖျက်မယ်
@@ -75,7 +77,7 @@ db.users.deleteMany({ age: { $lt: 18 } });
   title="MongoDB CRUD Checkpoint Quiz"
   questions={[
     {
-      question: "MongoDB တွင် Document တစ်ခု၏ Field တန်ဖိုးကိုသာ ပြင်ဆင်ပြီး ကျန် Field များ မပျက်စီးစေရန် updateOne() ထဲ၌ မည်သည့် Operator ကို သုံးရမည်နည်း?",
+      question: "MongoDB မှာ Document တစ်ခုရဲ့ Field တန်ဖိုးကိုပဲ ပြင်ပြီး ကျန် Field တွေ မပျက်စီးစေဖို့ updateOne() ထဲမှာ ဘယ် Operator ကို သုံးရမလဲ?",
       options: [
         "$set",
         "$replace",
@@ -83,18 +85,18 @@ db.users.deleteMany({ age: { $lt: 18 } });
         "$lt"
       ],
       correctIndex: 0,
-      explanation: "$set operator သည် သတ်မှတ်ထားသော Field များကိုသာ Update လုပ်ပေးပြီး Document ထဲရှိ ကျန် Field များကို မူလအတိုင်း ထိန်းသိမ်းထားပေးပါတယ်။"
+      explanation: "$set operator က သတ်မှတ်ထားတဲ့ Field တွေကိုပဲ Update လုပ်ပေးပြီး Document ထဲက ကျန် Field တွေကို မူလအတိုင်း ထိန်းသိမ်းထားပေးပါတယ်။"
     },
     {
-      question: "MongoDB Query တွင် `{ age: { $lt: 18 } }` ဟု ရေးသားထားပါက `$lt` ၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း?",
+      question: "MongoDB Query မှာ `{ age: { $lt: 18 } }` လို့ ရေးထားရင် `$lt` ရဲ့ အဓိပ္ပာယ်က ဘာလဲ?",
       options: [
         "18 ထက် ကြီးသော (Greater Than)",
-        "18 နှင့် တူညီသော (Equal)",
+        "18 နဲ့ တူညီသော (Equal)",
         "18 အောက် ငယ်သော (Less Than)",
         "18 မဟုတ်သော (Not Equal)"
       ],
       correctIndex: 2,
-      explanation: "$lt သည် Less Than (<) ဖြစ်ပြီး $gt သည် Greater Than (>) ဖြစ်ပါတယ်။"
+      explanation: "$lt ဆိုတာ Less Than (<) ဖြစ်ပြီး $gt ကတော့ Greater Than (>) ဖြစ်ပါတယ်။"
     }
   ]}
 />

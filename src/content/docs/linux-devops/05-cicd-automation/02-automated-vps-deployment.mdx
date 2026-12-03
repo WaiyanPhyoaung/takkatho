@@ -1,13 +1,13 @@
 ---
-title: "GitHub Actions ဖြင့် VPS ပေါ်သို့ အလိုအလျောက် Deploy တင်ခြင်း"
-description: "GitHub Secrets Configuration (SSH Key)၊ appleboy/ssh-action ဖြင့် Zero-Downtime Deployment နှင့် Production Server Automation အပြည့်အစုံ"
+title: "GitHub Actions နဲ့ VPS ပေါ် အလိုအလျောက် Deploy တင်နည်း"
+description: "GitHub Secrets Configuration (SSH Key)၊ appleboy/ssh-action သုံးပြီး Zero-Downtime Deployment နဲ့ Production Server Automation"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 import Quiz from "../../../../components/mdx/Quiz";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  CI Pipeline တွင် စစ်ဆေးမှုများ အောင်မြင်သွားပါက `main` branch သို့ Code အသစ်ရောက်သည်နှင့် Cloud VPS ပေါ်သို့ SSH ဖြင့် အလိုအလျောက် ဝင်ရောက်ပြီး **Node.js Service (သို့မဟုတ်) Docker Containers များကို Zero-downtime ဖြင့် Deploy ပြုလုပ်ပေးမည့် Automated CD Pipeline** ကို တည်ဆောက်ပါမည်။
+  CI Pipeline ထဲက စစ်ဆေးမှုတွေ အောင်မြင်ပြီး `main` branch ကို Code အသစ် ရောက်လာတာနဲ့ Cloud VPS ပေါ် SSH ကနေ အလိုအလျောက် ဝင်ပြီး **Node.js Service (ဒါမှမဟုတ်) Docker Containers တွေကို Zero-downtime နဲ့ Deploy တင်ပေးမယ့် Automated CD Pipeline** ကို တည်ဆောက်သွားပါမယ်။
 </Aside>
 
 ## Automated Deployment Workflow အဆင့်ဆင့်
@@ -21,7 +21,7 @@ sequenceDiagram
     
     Dev->>GH: git push origin main
     GH->>GH: Run Linter, Tests & Production Build
-    Note over GH: Tests အားလုံး အောင်မြင်ပါက
+    Note over GH: Tests အားလုံး အောင်မြင်ရင်
     GH->>VPS: Connect via SSH (using GitHub Secrets)
     VPS->>VPS: git pull origin main
     VPS->>VPS: npm install --omit=dev && npm run build
@@ -32,22 +32,22 @@ sequenceDiagram
 
 ---
 
-## အဆင့် ၁: GitHub Secrets ထဲသို့ VPS အချက်အလက်များ ထည့်သွင်းခြင်း
+## အဆင့် ၁: GitHub Secrets ထဲ VPS အချက်အလက်တွေ ထည့်သွင်းခြင်း
 
-လုံခြုံရေးအရ Server IP နှင့် SSH Keys များကို YAML ဖိုင်ထဲတွင် တိုက်ရိုက် မရေးဘဲ **GitHub Repository Settings > Secrets and variables > Actions** ထဲတွင် လျှို့ဝှက် သိမ်းဆည်းရပါမည်:
+လုံခြုံရေးအရ Server IP နဲ့ SSH Keys တွေကို YAML File ထဲမှာ တိုက်ရိုက် မရေးဘဲ **GitHub Repository Settings > Secrets and variables > Actions** ထဲမှာ လျှို့ဝှက် သိမ်းဆည်းထားရပါမယ်:
 
 | Secret Name | တန်ဖိုး (Value) |
 | :--- | :--- |
-| **`VPS_HOST`** | ခင်ဗျား၏ Server Public IP (ဥပမာ `159.65.130.45`) |
-| **`VPS_USERNAME`** | Server ပေါ်ရှိ User အမည် (ဥပမာ `ubuntu`) |
-| **`VPS_SSH_KEY`** | Server သို့ ဝင်ရောက်နိုင်သော SSH Private Key အပြည့်အစုံ |
-| **`VPS_PORT`** | SSH Port (ဥပမာ `22` သို့မဟုတ် `2222`) |
+| **`VPS_HOST`** | ခင်ဗျားရဲ့ Server Public IP (ဥပမာ `159.65.130.45`) |
+| **`VPS_USERNAME`** | Server ပေါ်က User နာမည် (ဥပမာ `ubuntu`) |
+| **`VPS_SSH_KEY`** | Server ထဲ ဝင်ခွင့်ရှိတဲ့ SSH Private Key အပြည့်အစုံ |
+| **`VPS_PORT`** | SSH Port (ဥပမာ `22` ဒါမှမဟုတ် `2222`) |
 
 ---
 
-## အဆင့် ၂: Automated Deployment Workflow ရေးဆွဲခြင်း (`.github/workflows/deploy.yml`)
+## အဆင့် ၂: Automated Deployment Workflow ရေးခြင်း (`.github/workflows/deploy.yml`)
 
-`.github/workflows/deploy.yml` တွင် အောက်ပါအတိုင်း ရေးဆွဲပါမည်:
+`.github/workflows/deploy.yml` File မှာ အောက်ပါအတိုင်း ရေးဆွဲပါမယ်:
 
 ```yaml
 name: Deploy to Production VPS
@@ -66,7 +66,7 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # SSH Action ဖြင့် VPS ပေါ်သို့ လှမ်းဝင်ပြီး Script များ Run မည်
+      # SSH Action နဲ့ VPS ပေါ် လှမ်းဝင်ပြီး Script တွေ Run မယ်
       - name: Execute Remote Deployment via SSH
         uses: appleboy/ssh-action@v1.0.3
         with:
@@ -79,17 +79,17 @@ jobs:
             echo "🚀 Deployment Started..."
             cd /home/ubuntu/projects/my-api
 
-            # 1. နောက်ဆုံး Code အသစ်များကို ဆွဲယူမည်
+            # 1. နောက်ဆုံး Code အသစ်တွေကို ဆွဲယူမယ်
             git pull origin main
 
-            # 2. Production Dependencies သွင်းပြီး Build ဆောက်မည်
+            # 2. Production Dependencies သွင်းပြီး Build ဆောက်မယ်
             npm ci --omit=dev
             npm run build
 
-            # 3. Systemd Service ကို Restart ပြုလုပ်မည် (Zero-downtime)
+            # 3. Systemd Service ကို Restart လုပ်မယ် (Zero-downtime)
             sudo systemctl restart myapi
 
-            # 4. Service အခြေအနေ ကောင်းမကောင်း စစ်ဆေးမည်
+            # 4. Service အခြေအနေ ကောင်းမကောင်း စစ်ဆေးမယ်
             sudo systemctl is-active --quiet myapi && echo "✅ Service is Active & Running!"
 ```
 
@@ -97,23 +97,23 @@ jobs:
 
 ## Zero-Downtime Deployment အတွက် အကြံပြုချက်များ
 
-1. **PM2 Cluster Mode သို့မဟုတ် Docker Swarm/K8s:** Traffic အလွန်များသော System များတွင် Service တစ်ခုလုံး ရပ်တန့်မသွားစေရန် Multiple Instances များကို အလှည့်ကျ Restart ချသည့် **Rolling Restart** နည်းပညာကို သုံးနိုင်ပါသည်။
-2. **Nginx Health Checks:** Nginx မှ Backend App အသစ် အမှန်တကယ် နိုးထလာမှသာ User Traffic များကို ဖွင့်ပေးခြင်းဖြင့် 502 Bad Gateway Error များကို ရှောင်ရှားနိုင်ပါသည်။
-3. **Database Migrations:** DB Schema အပြောင်းအလဲ ရှိပါက Code အသစ် မတက်မီ Migration Script များကို အရင်ဆုံး Run ရပါမည်။
+1. **PM2 Cluster Mode ဒါမှမဟုတ် Docker Swarm/K8s:** Traffic အရမ်းများတဲ့ System တွေမှာ Service တစ်ခုလုံး ပြတ်တောက်မသွားစေဖို့ Instance အများကြီးကို အလှည့်ကျ Restart ချတဲ့ **Rolling Restart** နည်းလမ်းကို သုံးနိုင်ပါတယ်။
+2. **Nginx Health Checks:** Nginx က Backend App အသစ် တကယ် နိုးထလာမှ User Traffic တွေကို လွှဲပေးတာဖြစ်လို့ 502 Bad Gateway Error တွေကို ရှောင်ရှားနိုင်ပါတယ်။
+3. **Database Migrations:** DB Schema အပြောင်းအလဲ ရှိရင် Code အသစ် မတက်ခင် Migration Script တွေကို အရင် Run ပေးရပါမယ်။
 
 ---
 
 ## 🏆 Course Wrap-up & Production Deployment Checklist
 
-ဂုဏ်ယူပါသည်! ခင်ဗျားသည် Linux Server စီမံခန့်ခွဲခြင်းမှသည် Production Cloud DevOps အထိ မရှိမဖြစ် လိုအပ်သော အသိပညာများကို အောင်မြင်စွာ တတ်မြောက်သွားပြီ ဖြစ်ပါသည်။
+ဂုဏ်ယူပါတယ်! ခင်ဗျားက Linux Server စီမံခန့်ခွဲပုံကနေ Production Cloud DevOps အထိ မရှိမဖြစ် လိုအပ်တဲ့ အသိပညာတွေကို အောင်မြင်စွာ တတ်မြောက်သွားပါပြီ။
 
 ### Final Production Checklist:
-- [x] **Linux CLI & Permissions:** `chmod 644`, `755` ဖြင့် ဖိုင်လုံခြုံရေး စနစ်တကျ သတ်မှတ်ထားခြင်း။
-- [x] **Process Management:** `systemd` Service ဖြင့် Background ၂၄ နာရီ Auto-restart Run ထားခြင်း။
-- [x] **Server Security:** Password Authentication ပိတ်ပြီး Ed25519 SSH Key သာ သုံးထားခြင်း။
-- [x] **Firewall Hardening:** UFW Firewall (80, 443, 22) ဖွင့်ထားပြီး Fail2ban တပ်ဆင်ထားခြင်း။
-- [x] **Reverse Proxy & SSL:** Nginx Proxy နှင့် Let's Encrypt Certbot ဖြင့် HTTPS Auto-renewal သတ်မှတ်ထားခြင်း။
-- [x] **CI/CD Automation:** GitHub Actions ဖြင့် `git push` လုပ်တိုင်း VPS ပေါ်သို့ အလိုအလျောက် Deploy တင်ပေးခြင်း။
+- [x] **Linux CLI & Permissions:** `chmod 644`, `755` နဲ့ File လုံခြုံရေး စနစ်တကျ သတ်မှတ်ထားခြင်း။
+- [x] **Process Management:** `systemd` Service နဲ့ Background ၂၄ နာရီ Auto-restart Run ထားခြင်း။
+- [x] **Server Security:** Password Authentication ပိတ်ပြီး Ed25519 SSH Key ပဲ သုံးထားခြင်း။
+- [x] **Firewall Hardening:** UFW Firewall (80, 443, 22) ဖွင့်ထားပြီး Fail2ban ထည့်ထားခြင်း။
+- [x] **Reverse Proxy & SSL:** Nginx Proxy နဲ့ Let's Encrypt Certbot သုံးပြီး HTTPS Auto-renewal ချိတ်ထားခြင်း။
+- [x] **CI/CD Automation:** GitHub Actions နဲ့ `git push` လုပ်တိုင်း VPS ပေါ် အလိုအလျောက် Deploy တင်ပေးခြင်း။
 
 ---
 
@@ -125,15 +125,15 @@ jobs:
   questions={[
     {
       id: "q1",
-      question: "GitHub Actions တွင် Production Server ၏ SSH Private Key ကို အဘယ်ကြောင့် GitHub Secrets ထဲတွင် သိမ်းဆည်းရသနည်း?",
+      question: "GitHub Actions မှာ Production Server ရဲ့ SSH Private Key ကို ဘာကြောင့် GitHub Secrets ထဲမှာ သိမ်းရတာလဲ?",
       options: [
-        "Repository Public ဖြစ်နေပါကလည်း အခြားသူများ မမြင်တွေ့နိုင်ဘဲ လုံခြုံစွာ Encrypt လုပ်ထားနိုင်သောကြောင့်",
-        "Build time ပိုမို မြန်ဆန်စေရန်",
-        "Nginx Reverse Proxy က အလိုအလျောက် ဖတ်ရှုနိုင်ရန်",
-        "Ubuntu Package Manager က တောင်းဆိုသောကြောင့်"
+        "Repository Public ဖြစ်နေရင်တောင် တခြားသူတွေ မမြင်နိုင်ဘဲ လုံခြုံစွာ Encrypt လုပ်ထားနိုင်လို့",
+        "Build time ပိုမြန်စေချင်လို့",
+        "Nginx Reverse Proxy က အလိုအလျောက် ဖတ်နိုင်အောင်",
+        "Ubuntu Package Manager က တောင်းဆိုလို့"
       ],
       correctIndex: 0,
-      explanation: "GitHub Secrets သည် Sensitive API keys နှင့် SSH credentials များကို Logs များနှင့် Public Codebase ထဲတွင် မပေါ်စေဘဲ Runner ကသာ သုံးစွဲနိုင်ရန် လုံခြုံစွာ Encrypt ပြုလုပ်ပေးထားပါသည်။"
+      explanation: "GitHub Secrets က Sensitive API keys နဲ့ SSH credentials တွေကို Logs တွေနဲ့ Public Codebase ထဲမှာ မပေါ်စေဘဲ Runner ကပဲ သုံးနိုင်အောင် လုံခြုံစွာ Encrypt လုပ်ပေးထားပါတယ်။"
     }
   ]}
 />

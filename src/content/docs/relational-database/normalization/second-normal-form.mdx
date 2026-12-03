@@ -1,6 +1,6 @@
 ---
 title: "Second Normal Form (2NF)"
-description: "Normalization ၏ ဒုတိယအဆင့် (2NF) နှင့် Functional Dependency"
+description: "Normalization ရဲ့ ဒုတိယအဆင့် (2NF) နဲ့ Functional Dependency"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
@@ -10,59 +10,59 @@ import secondNFOrderItems from "@/assets/relational-database/second-nf-orderitem
 import secondNFBooks from "@/assets/relational-database/second-nf-books.png";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  Second Normal Form (2NF) သဘောတရားကို နားလည်ရန်အတွက် Functional Dependency နှင့် Partial Dependency ဖယ်ရှားနည်းများကို ရှင်းရှင်းလင်းလင်း လေ့လာသွားကြပါမယ်။
+  Second Normal Form (2NF) သဘောတရားကို နားလည်ဖို့အတွက် Functional Dependency နဲ့ Partial Dependency ဖယ်ရှားနည်းတွေကို ရှင်းရှင်းလင်းလင်း လေ့လာသွားပါမယ်။
 </Aside>
 
-## 2NF ၏ မဖြစ်မနေ စည်းမျဉ်း ၂ ခု
+## 2NF ရဲ့ မဖြစ်မနေ စည်းမျဉ်း ၂ ခု
 
-Table တစ်ခုသည် Second Normal Form (2NF) အဆင့်သို့ ရောက်ရှိရန် အောက်ပါ စည်းမျဉ်း ၂ ခုနှင့် ကိုက်ညီရပါမည်:
+Table တစ်ခုက Second Normal Form (2NF) အဆင့် ရောက်ဖို့ အောက်က စည်းမျဉ်း ၂ ခုနဲ့ ကိုက်ညီရပါမယ်:
 
-1. **1NF အဆင့် ပြီးမြောက်ပြီးသား ဖြစ်ရမည်။**
-2. **No Partial Dependency (တစ်စိတ်တစ်ပိုင်း မှီခိုမှု လုံးဝ မရှိရပါ):**
-   Table ထဲရှိ Non-Key Attributes (Primary Key မဟုတ်သော Columns) တိုင်းသည် Composite Primary Key **တစ်ခုလုံး အပေါ်၌သာ** အပြည့်အဝ မှီခိုမှု (Fully Functionally Dependent) ရှိရပါမည်။
+1. **1NF အဆင့် ပြီးမြောက်ပြီးသား ဖြစ်ရမယ်။**
+2. **No Partial Dependency (တစ်စိတ်တစ်ပိုင်း မှီခိုမှု လုံးဝ မရှိရ):**
+   Table ထဲက Non-Key Columns (Primary Key မဟုတ်တဲ့ Column တွေ) တိုင်းဟာ Composite Primary Key **တစ်ခုလုံး အပေါ်မှာပဲ** အပြည့်အဝ မှီခိုနေ (Fully Functionally Dependent) ရပါမယ်။ Key ထဲက Column တစ်ခုတည်းအပေါ်ပဲ မှီခိုနေတာမျိုး မဖြစ်ရပါဘူး။
 
 ---
 
 ## Functional Dependency ဆိုတာ ဘာလဲ?
 
-**Functional Dependency (FD)** ဆိုတာ Column တစ်ခု၏ တန်ဖိုး (Value) ကို သိရှိရရုံဖြင့် အခြား Column တစ်ခု၏ တန်ဖိုးကို တိကျစွာ ခန့်မှန်း ဆုံးဖြတ်ပေးနိုင်သော ဆက်စပ်မှုကို ခေါ်ဆိုခြင်း ဖြစ်ပါတယ်။
+**Functional Dependency (FD)** ဆိုတာ Column တစ်ခုရဲ့ တန်ဖိုးကို သိရုံနဲ့ နောက် Column တစ်ခုရဲ့ တန်ဖိုးကို တိတိကျကျ ဆုံးဖြတ်သိနိုင်တဲ့ ဆက်စပ်မှုကို ခေါ်တာပါ။
 
-သင်္ကေတ အားဖြင့် **A -> B** ဟု ရေးသားကြပါတယ်:
-- **A (Determinant):** ကို သိပါက **B (Dependent)** ကို တိကျစွာ ရရှိနိုင်သည်။
+သင်္ကေတအနေနဲ့ **A -> B** လို့ ရေးပါတယ်:
+- **A (Determinant):** ကို သိရင် **B (Dependent)** ကို တိတိကျကျ သိနိုင်တယ်။
 
 <Aside title="💡 ဥပမာ">
   `employee_id -> first_name, last_name`
   
-  `employee_id` (`101`) ကို သိရုံဖြင့် ဝန်ထမ်း၏ နာမည် "Sarah Connor" ဖြစ်သည်ကို တိကျစွာ ရရှိသဖြင့် `first_name` နှင့် `last_name` တို့သည် `employee_id` အပေါ် မှီခို (Dependent) နေပါတယ်။
+  `employee_id` (`101`) ကို သိတာနဲ့ အဲဒီဝန်ထမ်းရဲ့ နာမည်က "Sarah Connor" ဆိုတာ တိတိကျကျ သိနိုင်တာမို့ `first_name` နဲ့ `last_name` တို့က `employee_id` အပေါ် မှီခို (Dependent) နေတယ်လို့ ခေါ်ပါတယ်။
 </Aside>
 
 ---
 
 ## Full vs. Partial Dependency
 
-Composite Primary Key (Column ၂ ခု သို့မဟုတ် ၎င်းထက်ပို၍ ပေါင်းစပ်ထားသော Primary Key) တွင် Dependency ၂ မျိုး ကွဲပြားပါတယ်:
+Composite Primary Key (Column ၂ ခု ဒါမှမဟုတ် ၂ ခုထက်ပို ပေါင်းထားတဲ့ Primary Key) မှာ Dependency ၂ မျိုး ရှိပါတယ်:
 
-- **Full Dependency (အပြည့်အဝ မှီခိုမှု):** Non-Key Column သည် Composite Primary Key ၏ အစိတ်အပိုင်း **အားလုံး** အပေါ်တွင်သာ မှီခိုနေခြင်း။
-- **Partial Dependency (တစ်စိတ်တစ်ပိုင်း မှီခိုမှု):** Non-Key Column သည် Composite Primary Key ၏ **တစ်စိတ်တစ်ပိုင်း (Column တစ်ခုတည်း)** အပေါ်၌သာ မှီခိုနေခြင်း။
+- **Full Dependency (အပြည့်အဝ မှီခိုမှု):** Non-Key Column က Composite Primary Key ထဲက Column **အားလုံး** အပေါ်မှာ မှီခိုနေတာ။
+- **Partial Dependency (တစ်စိတ်တစ်ပိုင်း မှီခိုမှု):** Non-Key Column က Composite Primary Key ရဲ့ **တစ်စိတ်တစ်ပိုင်း (Column တစ်ခုတည်း)** အပေါ်မှာပဲ မှီခိုနေတာ။
 
 ---
 
-## 1NF မှ 2NF သို့ ပြောင်းလဲခြင်း
+## 1NF ကနေ 2NF ဆီ ပြောင်းလဲခြင်း
 
-1NF Table တွင် `(order_id, book_id)` သည် Composite Primary Key ဖြစ်ခဲ့ပါတယ်။
+1NF Table မှာ `(order_id, book_id)` က Composite Primary Key ဖြစ်ခဲ့ပါတယ်။
 
-Functional Dependencies များကို စစ်ဆေးပါက:
-- `customer_name`, `customer_address` တို့သည် `order_id` အပေါ်၌သာ မှီခိုနေပါတယ် (Partial Dependency)။
-- `book_title`, `price` တို့သည် `book_id` အပေါ်၌သာ မှီခိုနေပါတယ် (Partial Dependency)။
-- `quantity` သည်သာ `order_id` နှင့် `book_id` နှစ်ခုလုံး သိမှ ရရှိနိုင်ပါတယ် (Full Dependency)။
+Functional Dependency တွေကို စစ်ကြည့်လိုက်ရင်:
+- `customer_name`, `customer_address` တို့က `order_id` တစ်ခုတည်းအပေါ်မှာပဲ မှီခိုနေပါတယ် (Partial Dependency — `book_id` နဲ့ မဆိုင်ပါ)။
+- `book_title`, `price` တို့က `book_id` တစ်ခုတည်းအပေါ်မှာပဲ မှီခိုနေပါတယ် (Partial Dependency — `order_id` နဲ့ မဆိုင်ပါ)။
+- `quantity` တစ်ခုတည်းပဲ `order_id` ရော `book_id` ပါ နှစ်ခုလုံး သိမှ ရနိုင်တာပါ (Full Dependency)။
 
-2NF ပြုလုပ်ရန်အတွက် အဆိုပါ **Partial Dependencies များကို ဖယ်ရှား၍ Table သီးခြား ခွဲထုတ်** ရပါမယ်။
+2NF ဖြစ်အောင် ဒီ **Partial Dependency တွေကို ဖယ်ရှားပြီး Table သီးခြားစီ ခွဲထုတ်** ပေးရပါမယ်။
 
-ခွဲထုတ်လိုက်သည့်အခါ အောက်ပါအတိုင်း Table ၃ ခု ရရှိလာပါမည်:
+ခွဲထုတ်လိုက်တဲ့အခါ အောက်ကအတိုင်း Table ၃ ခု ရလာပါလိမ့်မယ်:
 
 | Orders Table (2NF) | OrderItems Table (2NF) | Books Table (2NF) |
 |:---:|:---:|:---:|
 | <ContentImage src={secondNFOrders} alt="2NF Orders Table" /> | <ContentImage src={secondNFOrderItems} alt="2NF Order Items Table" /> | <ContentImage src={secondNFBooks} alt="2NF Books Table" /> |
-| Customer အချက်အလက်များ | Order နှင့် Book ချိတ်ဆက်မှု (Quantity) | စာအုပ် အချက်အလက်များ |
+| Order နဲ့ Customer အချက်အလက်များ | Order နဲ့ Book ချိတ်ဆက်မှု (Quantity) | စာအုပ် အချက်အလက်များ |
 
-ယခုဆိုပါက Table တိုင်းတွင် Partial Dependency လုံးဝ မရှိတော့သဖြင့် **Second Normal Form (2NF)** အဆင့်သို့ အောင်မြင်စွာ ရောက်ရှိသွားပြီ ဖြစ်ပါတယ်။
+အခုဆိုရင် Table တိုင်းမှာ Partial Dependency လုံးဝ မရှိတော့တဲ့အတွက် **Second Normal Form (2NF)** အဆင့်ကို အောင်မြင်စွာ ရောက်သွားပါပြီ။

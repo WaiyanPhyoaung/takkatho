@@ -1,17 +1,17 @@
 ---
 title: "LLM APIs, Tokens & System Prompts Architecture"
-description: "Chat UI နှင့် LLM API ကွာခြားချက်၊ Messages Array ဖွဲ့စည်းပုံ၊ Tokenization, Temperature နှင့် Streaming Responses များကို Python SDK ဖြင့် နားလည်အောင် လေ့လာခြင်း"
+description: "Chat UI နဲ့ LLM API ကွာခြားချက်၊ Messages Array ဖွဲ့စည်းပုံ၊ Tokenization, Temperature နဲ့ Streaming Response တွေကို Python SDK နဲ့ နားလည်အောင် လေ့လာခြင်း"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="🎯 ဒီသင်ခန်းစာမှာ ဘာတွေ သင်ရမလဲ">
-  Browser ထဲက ChatGPT/Gemini App မှာ စကားပြောတာနဲ့ **Software Backend ထဲကနေ LLM API ခေါ်သုံးတာ** ဘာကွာသလဲ၊ API Calls တွေမှာ State (မှတ်ဉာဏ်) ဘာကြောင့် မပါသလဲ၊ ပြီးတော့ Tokens, Context Window နဲ့ `temperature` တွေကို ဘယ်လို ထိန်းချုပ်ရသလဲ ဆိုတာကို ခင်ဗျားအနေနဲ့ လက်တွေ့ Code တွေနဲ့ တွေ့မြင်ရမှာ ဖြစ်ပါတယ်။
+  Browser ထဲက ChatGPT/Gemini App မှာ စကားပြောတာနဲ့ **Software Backend ထဲကနေ LLM API ခေါ်သုံးတာ** ဘာကွာသလဲ၊ API Call တွေမှာ State (မှတ်ဉာဏ်) ဘာကြောင့် မပါသလဲ၊ ပြီးတော့ Token, Context Window နဲ့ `temperature` တွေကို ဘယ်လို ထိန်းချုပ်ရသလဲ ဆိုတာကို ခင်ဗျားအနေနဲ့ လက်တွေ့ Code တွေနဲ့ တွေ့မြင်ရမှာ ဖြစ်ပါတယ်။
 </Aside>
 
-## 1. Chat App နှင့် LLM API ၏ အခြေခံ ကွာခြားချက်
+## 1. Chat App နဲ့ LLM API ရဲ့ အခြေခံ ကွာခြားချက်
 
-Browser ထဲမှာ AI နဲ့ စကားပြောတဲ့အခါ ရှေ့မှာ ပြောခဲ့သမျှကို AI က မှတ်မိနေတယ်လို့ ထင်ရပေမယ့် **LLM API ကိုယ်တိုင်ကတော့ 100% Stateless (မှတ်ဉာဏ်မရှိသော HTTP Endpoint)** ဖြစ်ပါတယ်။ API Request တစ်ကြိမ် ပို့တိုင်း ခင်ဗျားရဲ့ Application Server က စကားဝိုင်း သမိုင်းကြောင်း (`messages` list) တစ်ခုလုံးကို အစအဆုံး ပြန်ပို့ပေးရပါတယ်။
+Browser ထဲမှာ AI နဲ့ စကားပြောတဲ့အခါ ရှေ့မှာ ပြောခဲ့သမျှကို AI က မှတ်မိနေတယ်လို့ ထင်ရပေမဲ့ **LLM API ကိုယ်တိုင်ကတော့ 100% Stateless (ကိုယ့်ဘာသာ မှတ်ဉာဏ် သိမ်းမထားတဲ့ HTTP Endpoint)** ဖြစ်ပါတယ်။ ဆိုလိုတာက — API Call တစ်ခုချင်းစီဟာ အရင်က ဘာပြောခဲ့လဲ မမှတ်မိတဲ့ လူသစ်တစ်ယောက်နဲ့ စကားပြောရသလိုပါပဲ။ Request အသစ်တစ်ကြိမ် ပို့တိုင်း ခင်ဗျားရဲ့ Application Server က စကားဝိုင်း သမိုင်းကြောင်း (`messages` list) တစ်ခုလုံးကို အစအဆုံး ပြန်တွဲပို့ပေးရပါတယ်။
 
 ```mermaid
 sequenceDiagram
@@ -22,21 +22,21 @@ sequenceDiagram
     User->>App: "ပထမ မေးခွန်း"
     App->>LLM: "messages: [system, user1]"
     LLM-->>App: "assistant1"
-    App->>App: "DB ထဲတွင် assistant1 ကို သိမ်း"
+    App->>App: "DB ထဲမှာ assistant1 ကို သိမ်း"
     User->>App: "နောက်ဆက်တွဲ မေးခွန်း"
     App->>LLM: "messages: [system, user1, assistant1, user2]"
-    LLM-->>App: "assistant2 (Context အပြည့်ဖြင့်)"
+    LLM-->>App: "assistant2 (Context အပြည့်နဲ့)"
 ```
 
 ---
 
 ## 2. Messages Array Roles (`system`, `user`, `assistant`)
 
-Modern LLM APIs အများစု (OpenAI, Gemini, Anthropic) သည် စကားဝိုင်းကို **Role ၃ မျိုး** ခွဲ၍ လက်ခံပါတယ် —
+Modern LLM API အများစု (OpenAI, Gemini, Anthropic) ဟာ စကားဝိုင်းကို **Role ၃ မျိုး** ခွဲပြီး လက်ခံပါတယ် —
 
-- **`system` (သို့) `developer` role**: Model ရဲ့ ကိုယ်ရည်ကိုယ်သွေး၊ စည်းကမ်းချက်၊ Response format နဲ့ ဘာလုပ်ရမယ်/မလုပ်ရဘူး ဆိုတဲ့ **App-level Instructions** များ ဖြစ်ပါတယ်။ User input ထက် ဦးစားပေးမြင့်ပါတယ်။
-- **`user` role**: End-user ဆီက ဝင်လာတဲ့ မေးခွန်း သို့မဟုတ် Task prompt များ ဖြစ်ပါတယ်။
-- **`assistant` role**: Model က ယခင်အလှည့်မှာ ပြန်ဖြေထားခဲ့တဲ့ Response များကို History အနေနဲ့ ပြန်ထည့်ပေးခြင်း ဖြစ်ပါတယ်။
+- **`system` (သို့) `developer` role**: Model ရဲ့ ကိုယ်ရည်ကိုယ်သွေး၊ စည်းကမ်းချက်၊ Response format နဲ့ ဘာလုပ်ရမယ်/မလုပ်ရဘူး ဆိုတဲ့ **App-level Instructions** တွေ ဖြစ်ပါတယ်။ User input ထက် ဦးစားပေးအဆင့် ပိုမြင့်ပါတယ်။
+- **`user` role**: End-user ဆီက ဝင်လာတဲ့ မေးခွန်း ဒါမှမဟုတ် Task prompt တွေ ဖြစ်ပါတယ်။
+- **`assistant` role**: Model က အရင်အလှည့်တွေမှာ ပြန်ဖြေထားခဲ့တဲ့ Response တွေကို History အနေနဲ့ ပြန်ထည့်ပေးတာ ဖြစ်ပါတယ်။
 
 ```python
 # llm_basics.py — pip install openai
@@ -71,37 +71,37 @@ print(response.choices[0].message.content)
 print("Token usage:", response.usage.total_tokens)
 ```
 
-<Aside type="tip" title="💡 OpenAI SDK ဖြင့် Multi-provider သုံးနိုင်ခြင်း">
-  Google Gemini, Groq, OpenRouter နဲ့ Local **Ollama** တို့သည် **OpenAI-compatible endpoint** (`base_url` နှင့် `api_key` ပြောင်းပေးရုံ) ကို Support လုပ်ကြတာကြောင့် SDK တစ်မျိုးတည်းနဲ့ Provider မျိုးစုံဆီ အလွယ်တကူ Switch လုပ်နိုင်ပါတယ်။
+<Aside type="tip" title="💡 OpenAI SDK နဲ့ Multi-provider သုံးနိုင်ခြင်း">
+  Google Gemini, Groq, OpenRouter နဲ့ Local **Ollama** တို့က **OpenAI-compatible endpoint** (`base_url` နဲ့ `api_key` ပြောင်းပေးရုံ) ကို Support လုပ်ကြတာကြောင့် SDK တစ်မျိုးတည်းနဲ့ Provider မျိုးစုံဆီ အလွယ်တကူ Switch လုပ်နိုင်ပါတယ်။
 </Aside>
 
 ---
 
 ## 3. Tokens, Context Window & Cost Engineering
 
-LLM များသည် စာလုံး (Words) အနေနဲ့ မဖတ်ဘဲ **Tokens** လို့ခေါ်တဲ့ Sub-word အပိုင်းအစလေးများအဖြစ် ဖြတ်တောက် ဖတ်ရှုပါတယ်။
+LLM တွေဟာ ကျွန်တော်တို့လို စာလုံး (Words) အတိုင်း မဖတ်ဘဲ **Tokens** လို့ခေါ်တဲ့ စာလုံးအပိုင်းအစလေးတွေ (Sub-word pieces) အဖြစ် ဖြတ်တောက် ဖတ်ရှုပါတယ်။ ဆိုပါစို့ — `"unbelievable"` ဆိုတဲ့ စာလုံးတစ်လုံးတည်းကို `un` / `believ` / `able` လို အပိုင်း ၃ ပိုင်း ခွဲဖတ်တာမျိုးပါ။ API ဈေးနှုန်းနဲ့ Memory ကန့်သတ်ချက် အားလုံးကို ဒီ Token အရေအတွက်နဲ့ပဲ တွက်ချက်ပါတယ်။
 
 | Metric | ယေဘုယျ အတိုင်းအတာ | Production Impact |
 | :--- | :--- | :--- |
-| **English Text** | `1 token` ခန့်မှန်း `~4 characters` (`~0.75 words`) | Prompt ရှည်လေ Input Token ကုန်ကျစရိတ် မြင့်လေ |
-| **Unicode / Burmese Text** | Burmese script တစ်လုံးလျှင် `2–4 tokens` အထိ ရှိနိုင် | System prompt & JSON keys ကို English လိုရေးခြင်းက Tokens ချွေတာနိုင် |
-| **Context Window** | Model အလိုက် `128k` မှ `1M+ tokens` | History တအားများလာလျှင် Latency တက်ပြီး Accuracy ကျ (`Lost in the Middle`) |
-| **`max_tokens`** | Model ပြန်ထုတ်ပေးမည့် အများဆုံး Output tokens | JSON မပြတ်တောက်အောင် မျှတစွာ သတ်မှတ်ပေးရန် လိုအပ် |
+| **English Text** | `1 token` ခန့်မှန်း `~4 characters` (`~0.75 words`) | Prompt ရှည်လေ Input Token ကုန်ကျစရိတ် ပိုများလေ |
+| **Unicode / Burmese Text** | မြန်မာစာ တစ်လုံးကို `2–4 tokens` လောက်အထိ ယူနိုင် | System prompt နဲ့ JSON key တွေကို English လိုရေးတာက Token ချွေတာနိုင် |
+| **Context Window** | Model အလိုက် `128k` ကနေ `1M+ tokens` | History တအားများလာရင် Latency တက်ပြီး Accuracy ကျတတ် (`Lost in the Middle`) |
+| **`max_tokens`** | Model ပြန်ထုတ်ပေးမယ့် အများဆုံး Output tokens | JSON မပြတ်တောက်အောင် မျှတအောင် သတ်မှတ်ပေးဖို့ လိုအပ် |
 
 ---
 
-## 4. `temperature`, `top_p` နှင့် Streaming (SSE)
+## 4. `temperature`, `top_p` နဲ့ Streaming (SSE)
 
 ### Temperature ရွေးချယ်နည်း
 
-`temperature` (`0.0` မှ `2.0`) သည် Model ရဲ့ Next-token probability ကို ဘယ်လောက် ကျပန်း (Random/Creative) ရွေးချယ်ခွင့်ပေးမလဲဆိုတာ ထိန်းချုပ်ပါတယ် —
+`temperature` (`0.0` ကနေ `2.0`) ဟာ Model က နောက်ထပ် Token တစ်ခု ရွေးထုတ်တဲ့အခါ ဘယ်လောက် ကျပန်း (Random/Creative) ရွေးချယ်ခွင့် ပေးမလဲဆိုတာကို ထိန်းချုပ်ပေးပါတယ် —
 
-- **`temperature = 0.0 – 0.2`**: Deterministic & Consistent ဖြစ်ပါတယ်။ **Classification, SQL generation, JSON Extraction နဲ့ Tool Calling Agents** များအတွက် အသင့်တော်ဆုံး ဖြစ်ပါတယ်။
-- **`temperature = 0.7 – 1.0`**: Creative writing, Brainstorming နဲ့ Conversational brainstorming များအတွက် သုံးပါတယ်။
+- **`temperature = 0.0 – 0.2`**: Deterministic & Consistent ဖြစ်ပါတယ်။ တစ်ခါမေးတိုင်း အဖြေတူနီးပါး ထွက်စေချင်တဲ့ **Classification, SQL generation, JSON Extraction နဲ့ Tool Calling Agents** တွေအတွက် အသင့်တော်ဆုံး ဖြစ်ပါတယ်။
+- **`temperature = 0.7 – 1.0`**: Creative writing, Brainstorming နဲ့ Conversational replies တွေအတွက် သုံးပါတယ်။
 
 ### Streaming Responses (`stream=True`)
 
-LLM Response တစ်ခုလုံး ပြီးဆုံးအောင် စောင့်မနေဘဲ Token တစ်ခု ထွက်လာတာနဲ့ User screen ပေါ် ချက်ချင်း စီးဆင်းပြသ (**Server-Sent Events / Time-To-First-Token လျှော့ချခြင်း**) နိုင်ပါတယ် —
+LLM Response တစ်ခုလုံး ရေးပြီးတဲ့အထိ စောင့်မနေဘဲ Token တစ်ခု ထွက်လာတာနဲ့ User screen ပေါ်မှာ စာတန်းလေးတွေ ချက်ချင်း တစ်လုံးချင်း စီးဆင်းပြသနိုင်ပါတယ် (**Server-Sent Events / Time-To-First-Token ကို လျှော့ချပေးတာ** ဖြစ်ပါတယ်) —
 
 ```python
 stream = client.chat.completions.create(
@@ -117,4 +117,4 @@ for chunk in stream:
         print(delta, end="", flush=True)
 ```
 
-👉 **နောက်တစ်ဆင့်**: API ကနေ စာသား (Plain Text) မဟုတ်ဘဲ Backend Database ထဲ တိုက်ရိုက်သိမ်းနိုင်မယ့် **100% Schema-valid JSON (`Structured Outputs`)** ဘယ်လို ထုတ်ယူမလဲ ဆိုတာကို **[Module 1.2: Structured Outputs](/ai-agents/01-llm-foundations/02-structured-outputs)** မှာ ဆက်လက် လေ့လာကြပါမယ်။
+👉 **နောက်တစ်ဆင့်**: API ကနေ Plain Text စာသားသက်သက် မဟုတ်ဘဲ Backend Database ထဲ တိုက်ရိုက်သိမ်းနိုင်မယ့် **100% Schema-valid JSON (`Structured Outputs`)** ကို ဘယ်လို ထုတ်ယူမလဲ ဆိုတာကို **[Module 1.2: Structured Outputs](/ai-agents/01-llm-foundations/02-structured-outputs)** မှာ ဆက်လက် လေ့လာကြပါမယ်။

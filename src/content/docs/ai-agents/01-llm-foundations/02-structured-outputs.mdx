@@ -1,27 +1,27 @@
 ---
 title: "Structured Outputs & JSON Schema Validation"
-description: "LLM APIs မှ JSON Schema, Pydantic နှင့် Typed Enums များသုံးပြီး 100% Reliable Structured Data ထုတ်ယူနည်း"
+description: "LLM API တွေကနေ JSON Schema, Pydantic နဲ့ Typed Enums တွေသုံးပြီး 100% Reliable Structured Data ထုတ်ယူနည်း"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="🎯 ဘာကြောင့် Structured Outputs လိုအပ်သလဲ">
-  User ကို စာသားပြဖို့ မဟုတ်ဘဲ **ခင်ဗျားရဲ့ Backend Code, Database သို့မဟုတ် Frontend UI** ထဲကို Data ပို့ချင်တဲ့အခါ "Please reply ONLY in JSON" လို့ Prompt ထဲ ရေးရုံနဲ့ မလုံလောက်ပါဘူး။ Model က Markdown fence (` ```json `) ညှပ်ထည့်တာ၊ Key name လွဲတာတွေ ဖြစ်နိုင်လို့ **Schema-constrained Structured Outputs** ကို အသုံးပြုရပါတယ်။
+  User ကို စာသားပြဖို့ မဟုတ်ဘဲ **ခင်ဗျားရဲ့ Backend Code, Database ဒါမှမဟုတ် Frontend UI** ထဲကို Data ပို့ချင်တဲ့အခါ "Please reply ONLY in JSON" လို့ Prompt ထဲ ရေးရုံနဲ့ မလုံလောက်ပါဘူး။ Model က Markdown fence (` ```json `) ညှပ်ထည့်တာ၊ Key name လွဲတာတွေ ဖြစ်နိုင်ပါတယ်။ **Structured Outputs** ဆိုတာက API level မှာတင် Model ရဲ့ token ရွေးချယ်မှုကို ခင်ဗျားသတ်မှတ်ထားတဲ့ Schema အတိုင်းပဲ ထွက်အောင် ထိန်းချုပ်ပေးတာ (**Constrained Decoding**) ဖြစ်ပါတယ်။
 </Aside>
 
 ## 1. JSON Mode vs Strict Structured Outputs
 
-| Approach | အာမခံချက် | ဖြစ်နိုင်သော ပြဿနာ |
+| Approach | အာမခံချက် | ကြုံရတတ်တဲ့ ပြဿနာ |
 | :--- | :--- | :--- |
-| **Prompt Only** ("Return JSON") | 85–95% ခန့်သာ Valid ဖြစ် | Intro text ("Here is your JSON:") ပါလာပြီး `json.loads()` Crash ဖြစ်တတ် |
-| **JSON Mode** (`response_format={"type": "json_object"}`) | Valid JSON syntax အာမခံ | Required fields ပျောက်ခြင်း၊ Data type (`"12000"` string vs `12000` int) မှားခြင်း ဖြစ်နိုင် |
-| **Strict Structured Outputs** (Pydantic / JSON Schema) | **100% Schema-compliant** (Constrained Decoding) | Schema design ရှင်းလင်းစွာ သတ်မှတ်ထားရန် လို |
+| **Prompt Only** ("Return JSON") | 85–95% လောက်ပဲ Valid ဖြစ် | Intro text ("Here is your JSON:") ပါလာပြီး `json.loads()` Crash ဖြစ်တတ် |
+| **JSON Mode** (`response_format={"type": "json_object"}`) | Valid JSON syntax တော့ အာမခံ | Required field တွေ ပျောက်တာ၊ Data type (`"12000"` string vs `12000` int) မှားတာ ဖြစ်နိုင် |
+| **Strict Structured Outputs** (Pydantic / JSON Schema) | **100% Schema-compliant** (Constrained Decoding) | Schema design ကို ရှင်းရှင်းလင်းလင်း သတ်မှတ်ထားဖို့ လို |
 
 ---
 
-## 2. Pydantic Models ဖြင့် Typed Output ထုတ်ယူခြင်း
+## 2. Pydantic Models နဲ့ Typed Output ထုတ်ယူခြင်း
 
-Customer Support Ticket သို့မဟုတ် Burmese Chat Message တစ်ခုထဲကနေ **Intent, Priority Level, Product Name နှင့် Reply Summary** ကို Database ထဲ တိုက်ရိုက်သိမ်းနိုင်တဲ့ Python object အဖြစ် ထုတ်ယူကြည့်ပါမယ်။
+Customer Support Ticket ဒါမှမဟုတ် မြန်မာလို Chat Message တစ်ခုထဲကနေ **Intent, Priority Level, Product Name နဲ့ Reply Summary** ကို Database ထဲ တိုက်ရိုက်သိမ်းနိုင်တဲ့ Python object အဖြစ် ထုတ်ယူကြည့်ပါမယ်။
 
 ```python
 # structured_ticket.py — pip install openai pydantic
@@ -47,7 +47,7 @@ class SupportTicket(BaseModel):
 
 
 customer_msg = (
-    "မင်္ဂလာပါ ခင်ဗျာ။ ကျွန်တော် ORD-8821 နဲ့ မှာထားတဲ့ Router က "
+    "မင်္ဂလာပါ။ ကျွန်တော် ORD-8821 နဲ့ မှာထားတဲ့ Router က "
     "၅ ရက်ကျော်ပြီ အခုထိ မရောက်သေးလို့ Delivery status စစ်ပေးပါဦး။"
 )
 
@@ -69,15 +69,15 @@ if ticket:
     print(ticket.model_dump_json(indent=2))
 ```
 
-<Aside type="note" title="🔍 Literal / Enum များ၏ အစွမ်း">
-  `Literal["low", "medium", "high", "urgent"]` လို Allowed values တွေကို တိတိကျကျ ပိတ်ပေးထားခြင်းအားဖြင့် Model သည် `"critical"` သို့မဟုတ် `"HIGH"` လို မသတ်မှတ်ထားတဲ့ စာလုံးအသစ်တွေ ထုတ်ပေးခွင့် မရှိတော့ဘဲ ခင်ဗျားရဲ့ SQL Database `ENUM` သို့မဟုတ် Routing `if/elif` Logic တွေ ဘယ်တော့မှ မပျက်စီးတော့ပါဘူး။
+<Aside type="note" title="🔍 Literal / Enum တွေရဲ့ အစွမ်း">
+  `Literal["low", "medium", "high", "urgent"]` လို Allowed values တွေကို တိတိကျကျ ပိတ်ပေးထားလိုက်ရင် Model ဟာ `"critical"` ဒါမှမဟုတ် `"HIGH"` လို မသတ်မှတ်ထားတဲ့ စာလုံးအသစ်တွေ ထုတ်ပေးခွင့် မရှိတော့ဘဲ ခင်ဗျားရဲ့ SQL Database `ENUM` ဒါမှမဟုတ် Routing `if/elif` Logic တွေ ဘယ်တော့မှ မပျက်စီးတော့ပါဘူး။
 </Aside>
 
 ---
 
-## 3. Google Gemini SDK (`google-genai`) တွင် Structured Output သုံးနည်း
+## 3. Google Gemini SDK (`google-genai`) မှာ Structured Output သုံးနည်း
 
-Gemini API ကို တိုက်ရိုက်သုံးတဲ့ Project များတွင်လည်း **Pydantic Class** ကိုပင် `response_schema` ထဲ တိုက်ရိုက်ထည့်၍ အလားတူ အသုံးပြုနိုင်ပါတယ် —
+Gemini API ကို တိုက်ရိုက်သုံးတဲ့ Project တွေမှာလည်း **Pydantic Class** ကိုပဲ `response_schema` ထဲ တိုက်ရိုက်ထည့်ပြီး အလားတူ အသုံးပြုနိုင်ပါတယ် —
 
 ```python
 # gemini_structured.py — pip install google-genai pydantic
@@ -106,8 +106,8 @@ print(ticket.intent, ticket.order_id)
 
 ## 4. Production Patterns: Refusal Handling & Fallback Retry
 
-1. **Refusal Checks**: Policy နှင့် မညီသော Prompt ဝင်လာပါက Model သည် JSON အစား `message.refusal` ပြန်ပေးတတ်ပါတယ်။ `.parsed` မသုံးမီ `if message.refusal:` အရင်စစ်ပါ။
-2. **Schema Complexity Limit**: Nested objects အဆင့်ဆင့် အရမ်းရှုပ်ထွေးအောင် မရေးဘဲ Flat & Clear fields များသုံးပါ။
-3. **`Field(description=...)` ကို Prompt Engineering အဖြစ် သုံးပါ**: Field တစ်ခုချင်းစီရဲ့ `description` သည် Model က Value ဖြည့်ရာမှာ တိုက်ရိုက်ဖတ်သည့် Documentation ဖြစ်သောကြောင့် Example pattern များ ထည့်ရေးပေးသင့်ပါတယ်။
+1. **Refusal Checks**: Policy နဲ့ မညီတဲ့ Prompt ဝင်လာရင် Model က JSON အစား `message.refusal` ပြန်ပေးတတ်ပါတယ်။ `.parsed` မသုံးခင် `if message.refusal:` နဲ့ အရင်စစ်ပါ။
+2. **Schema Complexity Limit**: Nested object တွေ အဆင့်ဆင့် အရမ်းရှုပ်ထွေးအောင် မရေးဘဲ Flat & Clear field တွေသုံးပါ။
+3. **`Field(description=...)` ကို Prompt Engineering အဖြစ် သုံးပါ**: Field တစ်ခုချင်းစီရဲ့ `description` ဟာ Model က Value ဖြည့်ရာမှာ တိုက်ရိုက်ဖတ်တဲ့ Documentation ဖြစ်တာကြောင့် Example pattern တွေပါ ထည့်ရေးပေးသင့်ပါတယ်။
 
-👉 **နောက်တစ်ဆင့်**: LLM က Data ထုတ်ပေးရုံသာမက **Database Query လုပ်ခြင်း၊ Weather API ခေါ်ခြင်းစတဲ့ Real-world Tools တွေကို ဘယ်လို ခေါ်သုံးခိုင်းမလဲ** ဆိုတာကို **[Module 2.1: Function Calling & Tool Use](/ai-agents/02-tool-use/01-function-calling-basics)** မှာ ဆက်လက် လေ့လာပါမယ်။
+👉 **နောက်တစ်ဆင့်**: LLM က Data ထုတ်ပေးရုံသာမက **Database Query လုပ်တာ၊ Weather API ခေါ်တာစတဲ့ Real-world Tool တွေကို ဘယ်လို ခေါ်သုံးခိုင်းမလဲ** ဆိုတာကို **[Module 2.1: Function Calling & Tool Use](/ai-agents/02-tool-use/01-function-calling-basics)** မှာ ဆက်လက် လေ့လာပါမယ်။

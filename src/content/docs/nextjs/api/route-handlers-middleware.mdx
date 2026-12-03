@@ -1,12 +1,12 @@
 ---
 title: "Route Handlers (API Endpoints) & Middleware"
-description: "Next.js App Router တွင် route.ts ဖြင့် REST API / Webhook Endpoints များ တည်ဆောက်ခြင်းနှင့် middleware.ts Route Protection"
+description: "Next.js App Router မှာ route.ts နဲ့ REST API / Webhook Endpoints တွေ တည်ဆောက်နည်းနဲ့ middleware.ts Route Protection"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  Server Actions တွေက UI Form mutations တွေအတွက် ကောင်းမွန်သော်လည်း External Webhooks (Stripe, Telegram Bot), Mobile App Clients, သို့မဟုတ် REST endpoints တွေအတွက် **Route Handlers (`route.ts`)** နဲ့ Request မဝင်မီ စစ်ဆေးပေးမယ့် **Middleware (`middleware.ts`)** ကို တည်ဆောက်တတ်စေဖို့ ဖြစ်ပါတယ်။
+  Server Actions တွေက UI Form mutations တွေအတွက် ကောင်းပေမဲ့ External Webhooks (Stripe, Telegram Bot), Mobile App Clients, ဒါမှမဟုတ် REST endpoints တွေအတွက် **Route Handlers (`route.ts`)** နဲ့ Request မဝင်ခင် စစ်ဆေးပေးမယ့် **Middleware (`middleware.ts`)** ကို တည်ဆောက်တတ်စေဖို့ ဖြစ်ပါတယ်။
 </Aside>
 
 ## Next.js Request Lifecycle
@@ -22,7 +22,7 @@ graph LR
 
 ## 1. Route Handlers (`app/api/courses/route.ts`)
 
-App Router တွင် `page.tsx` မရှိသော Route folder တစ်ခုထဲ၌ `route.ts` ဖိုင်တည်ဆောက်ပြီး HTTP Methods (`GET`, `POST`, `PATCH`, `DELETE`) များကို Export လုပ်နိုင်ပါတယ်။
+App Router မှာ `page.tsx` မရှိတဲ့ Route folder တစ်ခုထဲမှာ `route.ts` File တည်ဆောက်ပြီး HTTP Methods (`GET`, `POST`, `PATCH`, `DELETE`) တွေကို Export လုပ်နိုင်ပါတယ်။
 
 ```typescript
 // app/api/courses/route.ts
@@ -31,7 +31,7 @@ import { NextRequest, NextResponse } from "next/server";
 export async function GET(request: NextRequest) {
   const difficulty = request.nextUrl.searchParams.get("difficulty");
 
-  // Database မှ Query လုပ်သည့် ဥပမာ
+  // Database ကနေ Query လုပ်တဲ့ ဥပမာ
   const courses = [
     { id: 1, title: "Docker Mastery", difficulty: "intermediate" },
     { id: 2, title: "Next.js App Router", difficulty: "intermediate" },
@@ -61,14 +61,14 @@ export async function POST(request: NextRequest) {
 ```
 
 <Aside type="caution" title="သတိပြုရန်">
-  Folder တစ်ခုတည်းမှာ `page.tsx` နဲ့ `route.ts` ကို အတူတွဲထားလို့ မရပါဘူး။ API Routes များကို `app/api/` အောက်တွင် သီးသန့် ခွဲထားခြင်းက URL conflict မဖြစ်စေပါဘူး။
+  Folder တစ်ခုတည်းမှာ `page.tsx` နဲ့ `route.ts` ကို အတူတွဲထားလို့ မရပါဘူး။ API Routes တွေကို `app/api/` အောက်မှာ သီးသန့် ခွဲထားတာက URL conflict မဖြစ်စေပါဘူး။
 </Aside>
 
 ---
 
 ## 2. Dynamic API Route Parameters (`app/api/courses/[id]/route.ts`)
 
-Next.js 15+ တွင် Dynamic `params` သည် **Promise** ဖြစ်သောကြောင့် `await params` ဖြင့် ယူရပါမည်:
+Next.js 15+ မှာ Dynamic `params` က **Promise** ဖြစ်တာကြောင့် `await params` နဲ့ ယူရပါမယ်:
 
 ```typescript
 // app/api/courses/[id]/route.ts
@@ -87,7 +87,7 @@ export async function GET(
 
 ## 3. Next.js Middleware (`src/middleware.ts`)
 
-Middleware သည် Page သို့မဟုတ် Route Handler ဆီ မရောက်ခင် **Edge/Server layer** မှာ အရင်ဆုံး Run ပါတယ်။ Dashboard pages တွေကို Session cookie ရှိ/မရှိ စစ်ပြီး `/login` သို့ Redirect ပို့ရာမှာ အများဆုံး သုံးပါတယ်။
+Middleware က Page ဒါမှမဟုတ် Route Handler ဆီ မရောက်ခင် **Edge/Server layer** မှာ အရင်ဆုံး Run ပါတယ်။ Dashboard pages တွေကို Session cookie ရှိ/မရှိ စစ်ပြီး `/login` ဆီ Redirect ပို့ရာမှာ အများဆုံး သုံးပါတယ်။
 
 ```typescript
 // src/middleware.ts
@@ -105,7 +105,7 @@ export function middleware(request: NextRequest) {
   return NextResponse.next();
 }
 
-// Static assets နဲ့ _next ဖိုင်များကို Middleware မ run စေရန် Matcher သတ်မှတ်ခြင်း
+// Static assets နဲ့ _next File တွေကို Middleware မ run စေဖို့ Matcher သတ်မှတ်တာ
 export const config = {
   matcher: ["/dashboard/:path*", "/api/private/:path*"],
 };

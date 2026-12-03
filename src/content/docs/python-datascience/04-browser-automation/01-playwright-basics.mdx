@@ -1,19 +1,19 @@
 ---
-title: "Playwright ဖြင့် Dynamic JS Websites များ Scrape လုပ်ခြင်း"
-description: "Headless Browser Automation: Playwright Python ဖြင့် SPA Websites များကို Render လုပ်၍ Data ထုတ်ယူခြင်း"
+title: "Playwright နဲ့ Dynamic JS Websites တွေ Scrape လုပ်နည်း"
+description: "Headless Browser Automation: Playwright Python နဲ့ SPA Websites တွေကို Render လုပ်ပြီး Data ထုတ်ယူပုံ"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  Hidden JSON API ရှာမရဘဲ JavaScript ဖြင့် ရှုပ်ထွေးစွာ Render လုပ်ထားသော Dynamic Web Apps (SPAs) များကို **Playwright** (Headless Chromium) သုံးပြီး တကယ့် Browser တစ်ခုလို ဖွင့်ဖတ် Scrape လုပ်နည်းကို လေ့လာရန် ဖြစ်ပါတယ်။
+  Hidden JSON API ရှာမရဘဲ JavaScript နဲ့ ရှုပ်ထွေးစွာ Render လုပ်ထားတဲ့ Dynamic Web Apps (SPAs) တွေကို **Playwright** (Headless Chromium) သုံးပြီး တကယ့် Browser တစ်ခုလို ဖွင့်ဖတ် Scrape လုပ်နည်းကို လေ့လာသွားပါမယ်။
 </Aside>
 
 ## 1. `requests` vs. Playwright — ဘယ်အချိန်မှာ ဘာသုံးမလဲ?
 
 ```mermaid
 graph TD
-    Start["Target Website ကို Scrape လုပ်မည်"] --> Q1{"Static HTML သို့ JSON API ရှိလား?"}
+    Start["Target Website ကို Scrape လုပ်မယ်"] --> Q1{"Static HTML ဒါမှမဟုတ် JSON API ရှိလား?"}
     Q1 -->|"Yes"| Req["⚡ requests + BeautifulSoup (အမြန်ဆုံး & RAM အနည်းဆုံး)"]
     Q1 -->|"No (JS Render / Interactive)"| PW["🎭 Playwright Headless Chromium (Click, Scroll & Wait)"]
 ```
@@ -29,9 +29,9 @@ playwright install chromium
 
 ---
 
-## 3. Dynamic Page တစ်ခုမှ Data ဆွဲထုတ်ခြင်း (Auto-Waiting)
+## 3. Dynamic Page တစ်ခုကနေ Data ဆွဲထုတ်ခြင်း (Auto-Waiting)
 
-Selenium နဲ့ မတူဘဲ Playwright မှာ **Auto-waiting** ပါဝင်တာကြောင့် Element ပေါ်လာတဲ့အထိ `time.sleep()` ခန့်မှန်းစောင့်နေစရာမလိုဘဲ `wait_for()` / `locator()` တွေက တိကျစွာ စောင့်ပေးပါတယ်။
+Selenium နဲ့ မတူဘဲ Playwright မှာ **Auto-waiting** ပါပြီးသားမို့ Element ပေါ်လာတဲ့အထိ `time.sleep()` နဲ့ ခန့်မှန်းစောင့်နေစရာ မလိုဘဲ `wait_for()` / `locator()` တွေက တိတိကျကျ စောင့်ပေးပါတယ်:
 
 ```python
 from playwright.sync_api import sync_playwright
@@ -55,16 +55,16 @@ with sync_playwright() as p:
 
 ---
 
-## 4. Infinite Scroll Websites များကို Scroll ဆွဲခြင်း
+## 4. Infinite Scroll Websites တွေကို Scroll ဆွဲခြင်း
 
-Social feeds သို့မဟုတ် E-Commerce product grids တွေဟာ အောက်ကို Scroll ဆွဲမှ Data အသစ်တွေ Load တက်လာတတ်ပါတယ်:
+Social feeds ဒါမှမဟုတ် E-Commerce product grids တွေက အောက်ကို Scroll ဆွဲမှ Data အသစ်တွေ Load တက်လာတတ်ပါတယ်:
 
 ```python
 for _ in range(3):
     page.mouse.wheel(0, 2000)
-    page.wait_for_timeout(1200)  # Items အသစ်များ Render ဖြစ်ရန် ခေတ္တစောင့်ခြင်း
+    page.wait_for_timeout(1200)  # Items အသစ်တွေ Render ဖြစ်အောင် ခဏစောင့်ပေးမယ်
 ```
 
 <Aside type="tip">
-  Data အများကြီး Scrape လုပ်တဲ့အခါ ပုံ (Images) တွေနဲ့ Fonts တွေ Load မလုပ်ဘဲ HTML/JS သက်သက်ပဲ Run အောင် `page.route("**/*.{png,jpg,jpeg,webp,woff2}", lambda r: r.abort())` ဖြင့် Bandwidth နဲ့ Speed ကို သိသိသာသာ မြှင့်တင်နိုင်ပါတယ် ခင်ဗျာ။
+  Data အများကြီး Scrape လုပ်တဲ့အခါ ပုံ (Images) တွေနဲ့ Fonts တွေ Load မလုပ်ဘဲ HTML/JS သက်သက်ပဲ Run အောင် `page.route("**/*.{png,jpg,jpeg,webp,woff2}", lambda r: r.abort())` နဲ့ Bandwidth ရော Speed ပါ သိသိသာသာ မြှင့်တင်နိုင်ပါတယ်။
 </Aside>

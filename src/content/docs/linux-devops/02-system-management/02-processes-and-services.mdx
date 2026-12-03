@@ -1,70 +1,70 @@
 ---
-title: "Linux Processes, System Resources နှင့် Systemd Services"
-description: "Process Monitoring (htop, ps, free, df)၊ Systemd Background Services ဖန်တီးခြင်း၊ Auto-restart Configuration နှင့် Journalctl Log Streaming"
+title: "Linux Processes, System Resources နဲ့ Systemd Services"
+description: "Process Monitoring (htop, ps, free, df)၊ Systemd Background Services ဆောက်ပုံ၊ Auto-restart Configuration နဲ့ Journalctl Live Logs"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 import Quiz from "../../../../components/mdx/Quiz";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  Terminal ကို ပိတ်လိုက်သော်လည်း Backend Application (Node.js / Python / Go) များသည် Server ပေါ်တွင် **၂၄ နာရီ မရပ်မနား အလုပ်လုပ်နေစေရန်** နှင့် Server Crash ဖြစ်သွားပါက အလိုအလျောက် ပြန်လည် စတင်နိုင်စေရန် **Linux Systemd Services** ကို စနစ်တကျ ရေးဆွဲရပါမည်။
+  Terminal ပိတ်လိုက်ရင်တောင် Backend Application (Node.js / Python / Go) တွေ Server ပေါ်မှာ **၂၄ နာရီ မရပ်မနား Run နေအောင်** နဲ့ Crash ဖြစ်သွားရင် အလိုအလျောက် ပြန်တက်လာအောင် **Linux Systemd Services** ကို စနစ်တကျ ဆောက်တတ်ဖို့ လိုပါတယ်။
 </Aside>
 
-## Server Resources စစ်ဆေးခြင်း (`free`, `df`, `htop`)
+## Server Resources စစ်ဆေးနည်း (`free`, `df`, `htop`)
 
-Server လေးလံနေသည့်အခါ အဓိက အကြောင်းရင်း ၃ ခုဖြစ်သည့် **CPU, RAM သို့မဟုတ် Disk Space** ပြည့်မပြည့်ကို အရင်ဆုံး စစ်ဆေးရပါမည်:
+Server လေးလံနေပြီဆိုရင် အဓိက အကြောင်းရင်း ၃ ခုဖြစ်တဲ့ **CPU, RAM ဒါမှမဟုတ် Disk Space** ပြည့်နေလားဆိုတာ အရင် စစ်ကြည့်ရပါမယ်:
 
 ```bash
-# 1. RAM Memory သုံးစွဲမှုကို MB/GB ဖြင့် ရှင်းလင်းစွာ ကြည့်ခြင်း
+# 1. RAM Memory သုံးစွဲမှုကို MB/GB နဲ့ ရှင်းရှင်းလင်းလင်း ကြည့်မယ်
 free -h
 
-# 2. Hard Disk Storage ပမာဏ ကျန်ရှိမှုကို ကြည့်ခြင်း (Disk Free)
+# 2. Hard Disk Storage ဘယ်လောက် ကျန်သေးလဲ ကြည့်မယ် (Disk Free)
 df -h
 
-# 3. CPU Core အလိုက် နှင့် RAM သုံးစွဲနေသော Processes များကို Real-time UI ဖြင့် ကြည့်ခြင်း
+# 3. CPU Core အလိုက် နဲ့ RAM သုံးနေတဲ့ Process တွေကို Real-time UI နဲ့ ကြည့်မယ်
 htop
 ```
 
 ---
 
-## Running Processes များကို ရှာဖွေခြင်းနှင့် ပိတ်ပစ်ခြင်း (`ps`, `kill`)
+## Run နေတဲ့ Processes တွေကို ရှာပြီး ပိတ်ပစ်နည်း (`ps`, `kill`)
 
-အကယ်၍ Application တစ်ခုသည် Hang ဖြစ်နေပါက သို့မဟုတ် Port တစ်ခုကို မလွှတ်ဘဲ ဖြစ်နေပါက:
+တကယ်လို့ Application တစ်ခုက Hang ဖြစ်နေရင် ဒါမှမဟုတ် Port တစ်ခုကို ဖွင့်မရအောင် ငြိနေရင်:
 
 ```bash
-# Node.js နှင့် သက်ဆိုင်သော Running Process များကို ရှာမည်
+# Node.js နဲ့ ဆိုင်တဲ့ Run နေတဲ့ Process တွေကို ရှာမယ်
 ps aux | grep node
 
-# Port 3000 ကို မည်သည့် Process က သုံးနေကြောင်း ရှာမည်
+# Port 3000 ကို ဘယ် Process က ယူသုံးနေလဲ ရှာမယ်
 sudo lsof -i :3000
 ```
 
-ရှာတွေ့သော **PID (Process ID)** ကို သုံး၍ ပိတ်ပစ်နိုင်ပါတယ်:
+ရှာတွေ့တဲ့ **PID (Process ID)** နံပါတ်ကို သုံးပြီး ပိတ်ပစ်နိုင်ပါတယ်:
 
 ```bash
-# Process ID 14205 ကို အတင်းအကျပ် ပိတ်ပစ်မည် (-9 Force Kill)
+# Process ID 14205 ကို အတင်း ပိတ်ချမယ် (-9 Force Kill)
 kill -9 14205
 
-# node နာမည်ပါသော process အားလုံးကို တစ်ခါတည်း သတ်ပစ်မည်
+# node နာမည်ပါတဲ့ process အားလုံးကို တစ်ခါတည်း ပိတ်မယ်
 pkill -f node
 ```
 
 ---
 
-## အဘယ်ကြောင့် `node server.js` ဟု တိုက်ရိုက် Run ရုံဖြင့် မလုံလောက်သနည်း?
+## ဘာကြောင့် `node server.js` လို့ တိုက်ရိုက် Run ရုံနဲ့ မလုံလောက်တာလဲ?
 
-Developer များ အလေ့အကျင့်မှားတစ်ခုမှာ Terminal တွင် `node server.js &` ဟု Run ထားခဲ့ခြင်း ဖြစ်သည်။ ၎င်းတွင် ဆိုးကျိုး ၃ ခု ရှိပါတယ်:
-1. SSH Terminal Session ပြတ်တောက်သွားပါက App ရပ်တန့်သွားနိုင်သည်။
-2. Unhandled Exception ကြောင့် App Crash ဖြစ်သွားပါက အလိုအလျောက် ပြန်မတက်နိုင်ပါ။
-3. Server Reboot ကျသွားပါက Application ပြန်လည် အလုပ်မလုပ်တော့ပါ။
+Developer တွေ လုပ်လေ့ရှိတဲ့ အမှားတစ်ခုက Terminal မှာ `node server.js &` ဆိုပြီး ပစ်ထားတတ်တာပါ။ အဲဒီလို Run ရင် ပြဿနာ ၃ ခု ရှိပါတယ်:
+1. ခင်ဗျားရဲ့ SSH Terminal Session ပြတ်သွားတာနဲ့ App လည်း ရပ်သွားနိုင်တယ်။
+2. Error တစ်ခုခုတက်ပြီး App Crash ဖြစ်သွားရင် အလိုအလျောက် ပြန်မတက်လာဘူး။
+3. Server Reboot ကျသွားတဲ့အခါ Application ပြန် Run မလာတော့ဘူး။
 
-**ဖြေရှင်းချက်:** Linux ၏ တရားဝင် Service Manager ဖြစ်သော **Systemd** ကို သုံးရပါမည်။
+**ဖြေရှင်းချက်:** Linux ရဲ့ တရားဝင် Service Manager ဖြစ်တဲ့ **Systemd** ကို သုံးရပါမယ်။
 
 ---
 
-## Production Systemd Service ဖန်တီးနည်း (လက်တွေ့ ဥပမာ)
+## Production Systemd Service ဆောက်နည်း (လက်တွေ့ ဥပမာ)
 
-Node.js Backend API အတွက် Systemd Service ဖိုင်တစ်ခု ရေးဆွဲကြည့်ပါမည်:
+Node.js Backend API တစ်ခုအတွက် Systemd Service File ဆောက်ကြည့်ရအောင်:
 
 ### အဆင့် ၁: Service File အသစ် ဆောက်ခြင်း
 ```bash
@@ -90,48 +90,48 @@ Environment=NODE_ENV=production PORT=3000
 WantedBy=multi-user.target
 ```
 
-### အဓိက အရေးကြီးသော အချက်များ:
-- **`User=ubuntu`:** လုံခြုံရေးအရ root အစား သာမန် user အနေဖြင့် Run စေခြင်း။
-- **`Restart=always`:** Error ကြောင့် Crash ဖြစ်သွားပါက ၅ စက္ကန့်အတွင်း အလိုအလျောက် ပြန် Restart လုပ်ပေးရန် သတ်မှတ်ခြင်း။
-- **`Environment`:** Production Environment Variables များကို သတ်မှတ်ပေးခြင်း။
+### အဓိက အရေးကြီးတဲ့ အချက်တွေ:
+- **`User=ubuntu`:** လုံခြုံရေးအရ root အစား သာမန် user အနေနဲ့ Run ခိုင်းတာပါ။
+- **`Restart=always`:** Error ကြောင့် Crash ဖြစ်သွားရင် ၅ စက္ကန့်အတွင်း အလိုအလျောက် Restart ပြန်လုပ်ပေးမယ်။
+- **`Environment`:** Production Environment Variables တွေကို တစ်ခါတည်း ထည့်ပေးထားတာပါ။
 
 ---
 
-## `systemctl` ဖြင့် Service ကို ထိန်းချုပ်ခြင်း
+## `systemctl` နဲ့ Service ကို ထိန်းချုပ်နည်း
 
-Service file ရေးဆွဲပြီးပါက Linux စနစ်ကို ပြန်လည် Reload လုပ်ပြီး စတင်ရပါမည်:
+Service File ရေးပြီးရင် Systemd ကို Reload ပြန်လုပ်ပြီး စတင် Run ပေးရပါမယ်:
 
 ```bash
-# 1. Systemd Daemon ကို Configuration အသစ် ဖတ်ခိုင်းခြင်း
+# 1. Systemd ကို Service Configuration အသစ်တွေ ပြန်ဖတ်ခိုင်းမယ်
 sudo systemctl daemon-reload
 
-# 2. Service ကို ချက်ချင်း စတင် Run မည်
+# 2. Service ကို ချက်ချင်း စ Run မယ်
 sudo systemctl start myapi
 
-# 3. Server Reboot ကျတိုင်း အလိုအလျောက် စတင် Run ရန် Enable လုပ်မည်
+# 3. Server Reboot ကျတိုင်း Auto ပြန်တက်အောင် Enable လုပ်မယ်
 sudo systemctl enable myapi
 
-# 4. Service အခြေအနေ (Active / Running) မှန်မမှန် စစ်ဆေးမည်
+# 4. Service အခြေအနေ (Active / Running) မှန်မမှန် စစ်မယ်
 sudo systemctl status myapi
 ```
 
-အခြား အသုံးဝင်သော Commands များ:
+တခြား အသုံးဝင်တဲ့ Commands တွေ:
 ```bash
-sudo systemctl stop myapi     # ရပ်တန့်မည်
-sudo systemctl restart myapi  # ပြန်လည်စတင်မည်
+sudo systemctl stop myapi     # ရပ်လိုက်မယ်
+sudo systemctl restart myapi  # Restart ပြန်ချမယ်
 ```
 
 ---
 
-## `journalctl` ဖြင့် Service Logs များကို Live စောင့်ကြည့်ခြင်း
+## `journalctl` နဲ့ Service Logs တွေကို Live စောင့်ကြည့်နည်း
 
-Systemd ဖြင့် Run ထားသော Service ၏ `console.log()` အားလုံးကို **`journalctl`** ဖြင့် စစ်ဆေးနိုင်ပါတယ်:
+Systemd နဲ့ Run ထားတဲ့ Service ရဲ့ `console.log()` တွေ အားလုံးကို **`journalctl`** နဲ့ တိုက်ရိုက် ကြည့်နိုင်ပါတယ်:
 
 ```bash
-# myapi ၏ နောက်ဆုံး Log များကို Real-time Streaming ဖြင့် စောင့်ကြည့်မည် (-f Follow, -u Unit)
+# myapi ရဲ့ နောက်ဆုံး Log တွေကို Live စောင့်ကြည့်မယ် (-f Follow, -u Unit)
 journalctl -u myapi -f
 
-# နောက်ဆုံးထွက် Log လိုင်း ၁၀၀ ကိုသာ ကြည့်မည်
+# နောက်ဆုံး Log လိုင်း ၁၀၀ ကိုပဲ ထုတ်ကြည့်မယ်
 journalctl -u myapi -n 100 --no-pager
 ```
 
@@ -145,15 +145,15 @@ journalctl -u myapi -n 100 --no-pager
   questions={[
     {
       id: "q1",
-      question: "Systemd Service File တွင် 'Restart=always' ဟု ထည့်သွင်းခြင်း၏ အကျိုးကျေးဇူးမှာ အဘယ်နည်း?",
+      question: "Systemd Service File မှာ 'Restart=always' ထည့်ထားခြင်းရဲ့ အကျိုးကျေးဇူးက ဘာလဲ?",
       options: [
-        "Server Disk Space ကို သက်သာစေသည်",
-        "Application သည် Error ကြောင့် ရပ်တန့်သွားပါက အလိုအလျောက် ပြန်လည် စတင်ပေးသည်",
-        "RAM အသုံးပြုမှုကို ထက်ဝက် လျှော့ချပေးသည်",
-        "SSH Port ကို အလိုအလျောက် ပိတ်ပေးသည်"
+        "Server Disk Space ကို သက်သာစေတယ်",
+        "Application က Error ကြောင့် ရပ်သွားရင် အလိုအလျောက် ပြန်စပေးတယ်",
+        "RAM သုံးစွဲမှုကို ထက်ဝက် လျှော့ချပေးတယ်",
+        "SSH Port ကို အလိုအလျောက် ပိတ်ပေးတယ်"
       ],
       correctIndex: 1,
-      explanation: "'Restart=always' သည် App Crash ဖြစ်သွားတိုင်း စက္ကန့်ပိုင်းအတွင်း အလိုအလျောက် ပြန်လည် အသက်သွင်းပေးသဖြင့် Zero-downtime ဖြစ်စေပါသည်။"
+      explanation: "'Restart=always' က App Crash ဖြစ်သွားတိုင်း စက္ကန့်ပိုင်းအတွင်း အလိုအလျောက် ပြန်နှိုးပေးလို့ Service မပြတ်တောက်အောင် ကူညီပေးပါတယ်။"
     }
   ]}
 />

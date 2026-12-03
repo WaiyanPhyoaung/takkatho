@@ -36,7 +36,7 @@ async function fetchData<ResponseType>(url: string): Promise<ApiResponse<Respons
     return data;
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown fetch error";
-    // data ကို null လို့ သတ်မှတ်ထားတယ်၊ ဒါပေမယ့် ResponseType အနေနဲ့ ယူဆမယ်လို့ 'as ResponseType' နဲ့ ပြောထားတယ်
+    // data ကို null လို့ သတ်မှတ်ထားတယ်၊ ဒါပေမဲ့ ResponseType အနေနဲ့ ယူဆမယ်လို့ 'as ResponseType' နဲ့ ပြောထားတယ်
     return { data: null as ResponseType, success: false, error: message };
   }
 }
@@ -46,7 +46,7 @@ async function getUser(userId: number) {
   // fetchData ကို ခေါ်တဲ့အခါ ApiResponse ထဲက data ဟာ User Type ဖြစ်ရမယ်လို့ <User> ဆိုပြီး ပြောလိုက်တယ်
   const userResponse = await fetchData<User>(\`/api/users/\${userId}\`);
   if (userResponse.success) {
-    // userResponse.data ရဲ့ Type ဟာ User ဖြစ်မှန်း TypeScript က အတိအကျ သိနေပြီ။ ဒါ့ကြောင့် .name ကို ရဲရဲဝံ့ဝံ့ သုံးလို့ရတယ်
+    // userResponse.data ရဲ့ Type ဟာ User ဖြစ်မှန်း TypeScript က အတိအကျ သိနေပြီ။ ဒါကြောင့် .name ကို ရဲရဲဝံ့ဝံ့ သုံးလို့ရတယ်
     console.log("Fetched User:", userResponse.data.name);
   } else {
     // Error ရှိရင်လည်း userResponse.error ကို သုံးလို့ရတယ်
@@ -64,7 +64,7 @@ interface SelectOption<ValueType> {
   value: ValueType;
 }
 
-// Select Component ရဲ့ Props တွေအတွက် Interface (ဒါလည်း Generic ပဲ)
+// Select Component ရဲ့ Props တွေအတွက် Interface (ဒါလည်း Generic ပါပဲ)
 interface SelectProps<ValueType> {
   options: SelectOption<ValueType>[];
   selectedValue: ValueType | null;
@@ -117,27 +117,27 @@ const ratingOptions: SelectOption<number>[] = [ // options array ရဲ့ Type 
 // ဒီလို သုံးလိုက်တာနဲ့ Select Component ရဲ့ ValueType က number ဖြစ်သွားပြီ၊ onChange callback ကလည်း number Type ကိုပဲ ပြန်ပို့ပေးမယ်လို့ TypeScript က သိတယ်
 `;
 
-## Data များကို Generic ပုံစံဖြင့် ဆွဲယူခြင်း (Fetching Data)
+## Data တွေကို Generic ပုံစံနဲ့ ဆွဲယူခြင်း (Fetching Data)
 
-ကျွန်တော်တို့ Application တွေ ရေးတဲ့အခါ အပြင်က API (Application Programming Interface) တွေဆီကနေ Data တွေ သွားယူရတာကို အမြဲလိုလို လုပ်ရပါတယ်။ ဒီ Data ယူတဲ့ Logic (အလုပ်လုပ်ပုံ) တစ်ခုလုံးကို Generic ဖြစ်အောင် ရေးထားတာက အရမ်းကို အသုံးဝင်ပြီး၊ လုပ်ငန်းခွင်မှာ လုပ်ရိုးလုပ်စဉ် (Best Practice) လိုတောင် ဖြစ်နေပါပြီ။
+ကျွန်တော်တို့ Application တွေ ရေးတဲ့အခါ အပြင်က API (Application Programming Interface) တွေဆီကနေ Data တွေ သွားယူရတာကို အမြဲလိုလို လုပ်ရပါတယ်။ ဒီ Data ယူတဲ့ Logic (အလုပ်လုပ်ပုံ) တစ်ခုလုံးကို Generic ဖြစ်အောင် ရေးထားတာက အရမ်း အသုံးဝင်ပြီး လုပ်ငန်းခွင်မှာ လုပ်ရိုးလုပ်စဉ် (Best Practice) လိုတောင် ဖြစ်နေပါပြီ။
 
-အရင် သင်ခန်းစာမှာ ကျွန်တော်တို့ `ApiResponse` ဆိုတဲ့ Generic Interface လေးတစ်ခု သတ်မှတ်ခဲ့တာ မှတ်မိဦးမယ် ထင်ပါတယ်။ API ကနေ ဘယ်လို Data အမျိုးအစားပဲ ပြန်လာလာ၊ ဒီ `ApiResponse` ပုံစံအတိုင်း အလွယ်တကူ ထည့်သုံးလို့ ရတာပေါ့။
+အရင် သင်ခန်းစာမှာ ကျွန်တော်တို့ `ApiResponse` ဆိုတဲ့ Generic Interface လေးတစ်ခု သတ်မှတ်ခဲ့တာ မှတ်မိဦးမယ် ထင်ပါတယ်။ API ကနေ ဘယ်လို Data အမျိုးအစားပဲ ပြန်လာလာ ဒီ `ApiResponse` ပုံစံအတိုင်း အလွယ်တကူ ထည့်သုံးလို့ ရတာပေါ့။
 
 <Code code={dataFetching} lang="typescript" title="index.ts" />
 
 <br />
 <Aside title="💡 ရှင်းပြချက်">
-  ဒီ Function ကို ကြည့်ရင် `ResponseType` ဆိုတဲ့ Generic Type နဲ့ ရေးထားတာ တွေ့ရပါမယ်။ ဒီ Function ကို ခေါ်တဲ့အခါ (ဥပမာ `fetchData` မှာ `User` Type သတ်မှတ်ပြီး ခေါ်တာမျိုး) `ResponseType` နေရာမှာ ဘယ် Type (ဥပမာ `User` Type) ဖြစ်ရမယ်ဆိုတာကို ကျွန်တော်တို့ တိတိကျကျ သတ်မှတ်ပေးလိုက်တယ်။ ဒါကြောင့် API ကနေ ပြန်လာမယ့် `ApiResponse` ထဲက `data` Field ဟာ ကျွန်တော်တို့ သတ်မှတ်လိုက်တဲ့ `User` Type ဖြစ်ရမယ်လို့ TypeScript က အလိုအလျောက် သိသွားပါပြီ။ ဒီလိုရေးတာက API Call တွေကို Type မှန်ကန်စိတ်ချရစေပြီး၊ Data ယူတဲ့ Logic ကိုလည်း နေရာတိုင်းမှာ ပြန်လည် အသုံးပြုလို့ရအောင် လုပ်ပေးပါတယ်။ `Axios` လိုမျိုး Data ယူတဲ့ နာမည်ကြီး Libraries တွေမှာလည်း ဒီလို Generic နည်းလမ်းတွေ အများဆုံး သုံးထားတာ တွေ့ရပါလိမ့်မယ်။
+  ဒီ Function ကို ကြည့်ရင် `ResponseType` ဆိုတဲ့ Generic Type နဲ့ ရေးထားတာ တွေ့ရပါမယ်။ ဒီ Function ကို ခေါ်တဲ့အခါ (ဥပမာ `fetchData` မှာ `User` Type သတ်မှတ်ပြီး ခေါ်တာမျိုး) `ResponseType` နေရာမှာ ဘယ် Type (ဥပမာ `User` Type) ဖြစ်ရမယ်ဆိုတာကို ကျွန်တော်တို့ တိတိကျကျ သတ်မှတ်ပေးလိုက်တယ်။ ဒါကြောင့် API ကနေ ပြန်လာမယ့် `ApiResponse` ထဲက `data` Field ဟာ ကျွန်တော်တို့ သတ်မှတ်လိုက်တဲ့ `User` Type ဖြစ်ရမယ်လို့ TypeScript က အလိုအလျောက် သိသွားပါပြီ။ ဒီလိုရေးတာက API Call တွေကို Type မှန်ကန်စိတ်ချရစေပြီး Data ယူတဲ့ Logic ကိုလည်း နေရာတိုင်းမှာ ပြန်သုံးလို့ရအောင် လုပ်ပေးပါတယ်။ `Axios` လိုမျိုး Data ယူတဲ့ နာမည်ကြီး Libraries တွေမှာလည်း ဒီလို Generic နည်းလမ်းတွေ အများဆုံး သုံးထားတာ တွေ့ရပါလိမ့်မယ်။
 </Aside>
 
 ## UI Components များ (ဥပမာ - React)
 
-Website ဒါမှမဟုတ် Application တွေအတွက် UI (User Interface) Components တွေ ရေးတဲ့အခါ (ဥပမာ - Lists တွေ၊ Tables တွေ၊ Dropdowns တွေ) Data အမျိုးမျိုးကို ပြသနိုင်တဲ့ Components တွေ လိုအပ်လာတတ်ပါတယ်။ ဒီလို Components တွေကို Generic သုံးပြီး ရေးတာက တကယ်ကို လက်တွေ့ကျကျ အသုံးဝင်ပါတယ်။
+Website ဒါမှမဟုတ် Application တွေအတွက် UI (User Interface) Components တွေ ရေးတဲ့အခါ (ဥပမာ - Lists တွေ၊ Tables တွေ၊ Dropdowns တွေ) Data အမျိုးမျိုးကို ပြနိုင်တဲ့ Components တွေ လိုအပ်လာတတ်ပါတယ်။ ဒီလို Components တွေကို Generic သုံးပြီး ရေးတာက တကယ်ကို လက်တွေ့ကျကျ အသုံးဝင်ပါတယ်။
 
-React Framework ကို ဥပမာယူပြီး ရေးထားတဲ့ Code လေး ကြည့်ရအောင် (ဒါက Concept ကို ပြချင်တာမို့လို့၊ React Syntax ကို အသေးစိတ် နားမလည်ရင်လည်း ကိစ္စမရှိပါဘူး)။ Dropdown List (`Select` Box) Component လေးတစ်ခု ရေးကြည့်ပါမယ်။
+React Framework ကို ဥပမာယူပြီး ရေးထားတဲ့ Code လေး ကြည့်ရအောင် (ဒါက Concept ကို ပြချင်တာမို့ React Syntax ကို အသေးစိတ် နားမလည်ရင်လည်း ကိစ္စမရှိပါဘူး)။ Dropdown List (`Select` Box) Component လေးတစ်ခု ရေးကြည့်ပါမယ်။
 
 <Code code={react} lang="typescript" title="index.tsx" />
 
 <Aside title="💡 ရှင်းပြချက်" type="note">
-  ဒီ `Select` Component ဟာ `ValueType` ဆိုတဲ့ Generic Type တစ်ခုပေါ်မှာ အခြေခံပြီး အလုပ်လုပ်ပါတယ်။ သူက Options တွေမှာ ပါဝင်တဲ့ တကယ့် တန်ဖိုး (Value) က `string` Type ဖြစ်နေစေ၊ `number` Type ဖြစ်နေစေ (ဒါမှမဟုတ် `extends string | number` လို့ ကန့်သတ်ထားတဲ့ တခြား ရိုးရှင်းတဲ့ Type တွေဖြစ်ပါစေ) လက်ခံပြီး အလုပ်လုပ်နိုင်ပါတယ်။ Option ပြောင်းတဲ့အခါ ခေါ်မယ့် `onChange` Function ကလည်း မှန်ကန်တဲ့ `ValueType` အတိုင်း Data ကို ပြန်ပို့ပေးပါတယ်။ ဒါကြောင့် `ThemeSelect`, `RatingSelect` စသဖြင့် Type တစ်ခုချင်းစီအတွက် Components တွေ သီးသန့် ခွဲရေးနေစရာ မလိုတော့ပါဘူး။ ဒီ Generic `Select` Component တစ်ခုတည်းနဲ့တင် Data အမျိုးမျိုးအတွက် ပြန်သုံးလို့ရသွားပြီ ဖြစ်ပါတယ်။
+  ဒီ `Select` Component က `ValueType` ဆိုတဲ့ Generic Type တစ်ခုပေါ်မှာ အခြေခံပြီး အလုပ်လုပ်ပါတယ်။ သူက Options တွေမှာ ပါတဲ့ တကယ့် တန်ဖိုး (Value) က `string` Type ဖြစ်နေစေ၊ `number` Type ဖြစ်နေစေ (ဒါမှမဟုတ် `extends string | number` လို့ ကန့်သတ်ထားတဲ့ တခြား ရိုးရှင်းတဲ့ Type တွေဖြစ်ပါစေ) လက်ခံပြီး အလုပ်လုပ်နိုင်ပါတယ်။ Option ပြောင်းတဲ့အခါ ခေါ်မယ့် `onChange` Function ကလည်း မှန်ကန်တဲ့ `ValueType` အတိုင်း Data ကို ပြန်ပို့ပေးပါတယ်။ ဒါကြောင့် `ThemeSelect`, `RatingSelect` စသဖြင့် Type တစ်ခုချင်းစီအတွက် Components တွေ သီးသန့် ခွဲရေးနေစရာ မလိုတော့ပါဘူး။ ဒီ Generic `Select` Component တစ်ခုတည်းနဲ့တင် Data အမျိုးမျိုးအတွက် ပြန်သုံးလို့ရသွားပြီ ဖြစ်ပါတယ်။
 </Aside>

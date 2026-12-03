@@ -1,38 +1,38 @@
 ---
 title: "Database Operations (MySQL, PostgreSQL & Supabase)"
-description: "Google Sheets မှ တကယ့် Production Database များဆီသို့ ပြောင်းလဲခြင်း၊ CRUD Operations၊ Least Privilege User Security နှင့် Transactions"
+description: "Google Sheets ကနေ တကယ့် Production Database တွေဆီ ပြောင်းသုံးပုံ၊ CRUD Operations၊ Least Privilege User Security နဲ့ Transactions"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  Google Sheets ၏ Data အရေအတွက် ကန့်သတ်ချက်များကို ကျော်လွန်၍ n8n တွင် **MySQL, PostgreSQL သို့မဟုတ် Supabase** Database များကို အသုံးပြုကာ CRUD Operations (Create, Read, Update, Delete) များနှင့် Atomic Transactions များကို လုံခြုံစွာ တည်ဆောက်သွားရန် ဖြစ်ပါတယ်။
+  Google Sheets ရဲ့ Data အရေအတွက် ကန့်သတ်ချက်တွေကို ကျော်လွှားနိုင်ဖို့ n8n မှာ **MySQL, PostgreSQL ဒါမှမဟုတ် Supabase** Database တွေ ချိတ်ဆက်ပြီး CRUD Operations နဲ့ Atomic Transactions တွေကို လုံလုံခြုံခြုံ တည်ဆောက်နိုင်စေဖို့ ဖြစ်ပါတယ်။
 </Aside>
 
-## ဘာကြောင့် Google Sheets မှ Database သို့ ပြောင်းလဲရသလဲ?
+## ဘာကြောင့် Google Sheets ကနေ Database ဆီ ပြောင်းသင့်တာလဲ?
 
-Google Sheets တွင် Data Row ၅,၀၀၀ မှ ၁၀,၀၀၀ အထက် ရောက်ရှိလာပါက:
-- Loading ချိန် ကြာမြင့်လာခြင်း (Latency မြင့်မားခြင်း)။
-- Concurrent Writes (လူအများအပြား တစ်ချိန်တည်း ဝင်ရောက် ရေးသားပါက) Data ပျောက်ဆုံးခြင်း။
-- Complex Queries (ဥပမာ - Customer တစ်ဦး၏ လစဉ် အဝယ်စာရင်း ပေါင်းစပ်တွက်ချက်ခြင်း) ပြုလုပ်ရန် ခက်ခဲခြင်း။
+Google Sheets ထဲမှာ Data Row ၅,၀၀၀ ကနေ ၁၀,၀၀၀ ကျော်လာပြီဆိုရင်:
+- Loading ချိန် အရမ်း ကြာလာပါတယ် (Latency မြင့်လာပါတယ်)။
+- Concurrent Writes (လူအများကြီး တစ်ချိန်တည်း ဝင်ရေးတဲ့အခါ) Data ကျန်ခဲ့တာ၊ ပျောက်တာမျိုး ဖြစ်တတ်ပါတယ်။
+- Complex Queries (ဥပမာ - Customer တစ်ယောက်ရဲ့ လစဉ် အဝယ်စာရင်း ပေါင်းတွက်တာ) လုပ်ရ ခက်ခဲပါတယ်။
 
 ---
 
-## 1. Database Engines ၃ မျိုး နှိုင်းယှဉ်ချက်
+## 1. Database Engine ၃ မျိုး နှိုင်းယှဉ်ချက်
 
-| Engine | သင့်တော်သော အသုံးပြုမှု | n8n တည်ဆောက်ပုံ |
+| Engine | သင့်တော်တဲ့ အသုံးပြုမှု | n8n တည်ဆောက်ပုံ |
 |---|---|---|
-| **MySQL** | WooCommerce / WordPress Base e-Commerce ဆိုင်များ | Dedicated MySQL Node |
-| **PostgreSQL** | Large-scale Production, Complex JSON Query များ, Self-host n8n Backend | Dedicated Postgres Node |
+| **MySQL** | WooCommerce / WordPress Base e-Commerce ဆိုင်တွေ | Dedicated MySQL Node |
+| **PostgreSQL** | Large-scale Production, Complex JSON Query တွေ, Self-host n8n Backend | Dedicated Postgres Node |
 | **Supabase** | Cloud-hosted Backend-as-a-Service (PostgreSQL based) | REST API / PostgREST Headers |
 
 ---
 
 ## 2. Least Privilege Security (CRUD-only Database User)
 
-n8n Credential တွင် Root / Admin Database Account များကို **တိုက်ရိုက် မသုံးပါနှင့်**။
+n8n Credential ထဲမှာ Root / Admin Database Account တွေကို **တိုက်ရိုက် မသုံးပါနဲ့**။
 
-Principle of Least Privilege အတိုင်း သီးသန့် ကန့်သတ်ထားသော Database User ကိုသာ ဖန်တီး အသုံးပြုပါ:
+Principle of Least Privilege အတိုင်း လိုအပ်တဲ့ Table တွေပေါ်မှာပဲ လုပ်ပိုင်ခွင့် ကန့်သတ်ထားတဲ့ Database User ကို ဖန်တီးသုံးပါ:
 
 ```sql
 -- MySQL / Postgres User Creation Example
@@ -44,32 +44,32 @@ FLUSH PRIVILEGES;
 
 ---
 
-## 3. n8n တွင် အသုံးပြုနိုင်သော 5 Database Operation Modes
+## 3. n8n မှာ သုံးနိုင်တဲ့ Database Operation Mode ၅ မျိုး
 
 ```mermaid
 graph TD
-    A[Database Node] --> B[1. Select: Data ရှာဖွေဖတ်ယူခြင်း]
-    A --> C[2. Insert: Data အသစ် ထည့်သွင်းခြင်း]
-    A --> D[3. Update: Data ပြင်ဆင်ပြောင်းလဲခြင်း]
-    A --> E[4. Delete: Data ဟောင်းများ ဖျက်ဆီးခြင်း]
-    A --> F[5. Execute Query: Custom SQL / JOINs ရေးသားခြင်း]
+    A[Database Node] --> B[1. Select: Data ရှာဖတ်ခြင်း]
+    A --> C[2. Insert: Data အသစ် ထည့်ခြင်း]
+    A --> D[3. Update: Data ပြင်ဆင်ခြင်း]
+    A --> E[4. Delete: Data ဟောင်းတွေ ဖျက်ခြင်း]
+    A --> F[5. Execute Query: Custom SQL / JOINs ရေးခြင်း]
 ```
 
-### Hand-on Examples:
-1. **Telegram Webhook → Insert Order:** ဝင်လာသော မက်ဆေ့ချ်များကို `orders` Table သို့ `INSERT` ပြုလုပ်ခြင်း။
+### လက်တွေ့ ဥပမာများ:
+1. **Telegram Webhook → Insert Order:** ဝင်လာတဲ့ Order Message တွေကို `orders` Table ထဲ `INSERT` ထည့်ခြင်း။
 2. **JOIN Query:** `SELECT o.id, c.name, o.total FROM orders o JOIN customers c ON o.customer_id = c.id WHERE o.status = 'pending';`
-3. **Payment Status Update:** KPay/WavePay Confirmation ရရှိပါက Status ကို `pending` မှ `paid` သို့ `UPDATE` ပြုလုပ်ခြင်း။
-4. **Scheduled Cleanup:** ရက်ပေါင်း ၉၀ ကျော်လွန်ပြီးသော Temp Session များကို အလိုအလျောက် `DELETE` ပြုလုပ်ခြင်း။
+3. **Payment Status Update:** KPay/WavePay Confirmation ရလာရင် Status ကို `pending` ကနေ `paid` ဆီ `UPDATE` ပြောင်းခြင်း။
+4. **Scheduled Cleanup:** ရက် ၉၀ ကျော်သွားပြီဖြစ်တဲ့ Temp Session တွေကို Auto `DELETE` ရှင်းပစ်ခြင်း။
 
 ---
 
 ## 4. Transactions & Rollback (Atomic Operations)
 
-Order ထည့်သွင်းခြင်း နှင့် Stock နှုတ်ခြင်း ကဲ့သို့သော အလုပ် ၂ ခုတွင် တစ်ခုခု Error တက်ပါက Data လွဲမှားမှု မဖြစ်စေရန် **Atomic Operation (BEGIN ... COMMIT / ROLLBACK)** ဖြင့် ကိုင်တွယ်ရပါမည်:
+Order ထည့်တာနဲ့ Stock နှုတ်တာလိုမျိုး အလုပ် ၂ ခုတွဲမှာ တစ်ခုခု Error တက်သွားရင် Data လွဲမသွားအောင် **Atomic Operation (BEGIN ... COMMIT / ROLLBACK)** နဲ့ ထိန်းချုပ်ပေးရပါတယ်:
 
 ```sql
 START TRANSACTION;
 INSERT INTO orders (customer_id, total) VALUES (101, 25000);
 UPDATE products SET stock = stock - 1 WHERE id = 5;
-COMMIT; -- Error ဖြစ်ပါက ROLLBACK;
+COMMIT; -- Error တက်ရင် ROLLBACK;
 ```

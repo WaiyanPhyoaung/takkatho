@@ -1,28 +1,28 @@
 ---
 title: "Production Self-Hosting (VPS & Docker Deployment)"
-description: "n8n ကို VPS Server ပေါ်တွင် Docker Compose, PostgreSQL 15, Nginx Reverse Proxy, Let's Encrypt SSL နှင့် Backups များဖြင့် Production-ready Deploy ပြုလုပ်ခြင်း"
+description: "n8n ကို VPS Server ပေါ်မှာ Docker Compose, PostgreSQL 15, Nginx Reverse Proxy, Let's Encrypt SSL နဲ့ Backups တွေနဲ့ Production-ready Deploy လုပ်ပုံ"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  n8n Cloud ၏ Execution Cost ကြီးမြင့်မှုများကို ကျော်လွန်၍ မိမိ၏ ကိုယ်ပိုင် VPS Server ပေါ်တွင် **Docker Compose (PostgreSQL 15 + n8n)** ဖြင့် တည်ငြိမ် လုံခြုံစွာ Production Self-Host ပြုလုပ်နည်းကို အစအဆုံး သင်ယူရန် ဖြစ်ပါတယ်။
+  n8n Cloud ရဲ့ Execution Cost ကြီးမြင့်မှုတွေကို သက်သာစေဖို့ ကိုယ်ပိုင် VPS Server ပေါ်မှာ **Docker Compose (PostgreSQL 15 + n8n)** နဲ့ တည်တည်ငြိမ်ငြိမ် လုံလုံခြုံခြုံ Production Self-Host လုပ်နည်းကို အစအဆုံး သိရှိနိုင်စေဖို့ ဖြစ်ပါတယ်။
 </Aside>
 
 ## n8n Cloud vs. Self-hosted VPS
 
 | အကြောင်းအရာ | n8n Cloud | Self-hosted VPS (Recommended) |
 |---|---|---|
-| **ကုန်ကျစရိတ်** | $20+ / လ (Execution အရေအတွက်ပေါ် မူတည်၍ တက်သည်) | $5 - $10 / လ (Flat Rate - Unlimited Executions) |
+| **ကုန်ကျစရိတ်** | $20+ / လ (Execution အရေအတွက်အလိုက် ဈေးတက်) | $5 - $10 / လ (Flat Rate - Unlimited Executions) |
 | **Database Engine** | Managed Database | PostgreSQL 15 (Docker Container) |
-| **Data Control** | Third-party Cloud | မိမိ၏ ကိုယ်ပိုင် VPS (Full Privacy) |
+| **Data Control** | Third-party Cloud | ကိုယ်ပိုင် VPS (Full Privacy) |
 | **Maintenance** | Auto-managed | Docker Compose, Backups, SSL ကိုယ်တိုင် ထိန်းချုပ် |
 
 ---
 
 ## 1. Docker Compose Stack (PostgreSQL 15 + n8n)
 
-VPS Server (Ubuntu 22.04 LTS, 1-2 vCPU, 2GB RAM) ပေါ်တွင် အဆင်သင့် သုံးနိုင်သော `docker-compose.yml` တည်ဆောက်ပုံ:
+VPS Server (Ubuntu 22.04 LTS, 1-2 vCPU, 2GB RAM) ပေါ်မှာ အသင့်သုံးနိုင်တဲ့ `docker-compose.yml` ဖွဲ့စည်းပုံ:
 
 ```yaml
 version: '3.8'
@@ -62,15 +62,15 @@ volumes:
   n8n_storage:
 ```
 
-<Aside type="caution" title="⚠️ N8N_ENCRYPTION_KEY ၏ အရေးပါမှု">
-  `openssl rand -hex 32` ဖြင့် ထုတ်ယူရရှိသော `N8N_ENCRYPTION_KEY` သည် မိမိ၏ Credentials များ (API Keys, Passwords) ကို Encrypt လုပ်ရန် သုံးသော သော့ဖြစ်ပါတယ်။ ဤ Key ပျောက်ဆုံးပါက Credentials များ အားလုံး ပျက်စီးသွားမည် ဖြစ်သဖြင့် လုံခြုံစွာ Backup မှတ်ထားပါ။
+<Aside type="caution" title="⚠️ N8N_ENCRYPTION_KEY ရဲ့ အရေးပါမှု">
+  `openssl rand -hex 32` နဲ့ ထုတ်ယူထားတဲ့ `N8N_ENCRYPTION_KEY` က ခင်ဗျားရဲ့ Credentials တွေ (API Keys, Passwords) ကို Encrypt လုပ်ထားတဲ့ သော့ပါ။ ဒီ Key ပျောက်သွားရင် Credentials တွေ အကုန် ပြန်ဖတ်မရ ဖြစ်သွားမှာမို့ သေချာ Backup သိမ်းထားပါ။
 </Aside>
 
 ---
 
 ## 2. Domain, Nginx Reverse Proxy & SSL Setup
 
-Telegram Trigger Webhook များ (HTTPS မဖြစ်မနေ လိုအပ်သည်) အလုပ်လုပ်စေရန် Nginx နှင့် Let's Encrypt SSL (Certbot) ကို တပ်ဆင်ရပါမည်:
+Telegram Trigger Webhook တွေ (HTTPS မဖြစ်မနေ လိုအပ်ပါတယ်) အလုပ်လုပ်ဖို့ Nginx နဲ့ Let's Encrypt SSL (Certbot) ကို ထည့်သွင်းပေးရပါမယ်:
 
 ```nginx
 server {
@@ -88,7 +88,7 @@ server {
 ```
 
 ```bash
-# Obtain Free SSL Certificate
+# Free SSL Certificate ထုတ်ယူခြင်း
 sudo certbot --nginx -d n8n.yourdomain.com
 ```
 
@@ -96,8 +96,8 @@ sudo certbot --nginx -d n8n.yourdomain.com
 
 ## 3. Maintenance & Automated Backups (Cron Job)
 
-- **Execution Cleanup (Prune):** Database မဖောင်းပွစေရန် `EXECUTIONS_DATA_PRUNE=true` ဖြင့် ၇ ရက်ထက် ကျော်လွန်သော Log များကို အလိုအလျောက် ရှင်းထုတ်ပါ။
-- **Automated Backup Script:** ညစဉ် 2 AM တွင် Postgres Dump ယူ၍ Backup ပြုလုပ်ရန် Cron Job သတ်မှတ်ပါ:
+- **Execution Cleanup (Prune):** Database ဖောင်းပွမလာအောင် `EXECUTIONS_DATA_PRUNE=true` နဲ့ ၇ ရက်ထက် ကျော်တဲ့ Log တွေကို အလိုအလျောက် ရှင်းထုတ်ပါ။
+- **Automated Backup Script:** ညစဉ် 2 AM တိုင်း Postgres Dump ယူပြီး Backup သိမ်းဖို့ Cron Job ထည့်ထားပါ:
 
 ```bash
 0 2 * * * pg_dump -U n8n -h localhost n8n > /backups/n8n_backup_$(date +\%F).sql

@@ -1,62 +1,62 @@
 ---
-title: "Nodes, Triggers, Credentials: n8n ၏ အုတ်မြစ် ၃ ခု"
-description: "n8n Architecture တွင် ပါဝင်သော Nodes, Triggers နှင့် Credentials အယူအဆများ"
+title: "Nodes, Triggers, Credentials: n8n ရဲ့ အုတ်မြစ် ၃ ခု"
+description: "n8n Architecture မှာ ပါဝင်တဲ့ Nodes, Triggers နဲ့ Credentials အယူအဆတွေ"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  n8n ၏ အခြေခံ အုတ်မြစ် ၃ ခုဖြစ်သော Nodes (အလုပ်လုပ်ပေးသော အစိတ်အပိုင်းများ)၊ Triggers (စတင်စေသောအချက်များ) နှင့် Credentials (လုံခြုံရေးသော့များ) တို့ကို တိကျစွာ နားလည်စေရန် ဖြစ်ပါတယ်။
+  n8n ရဲ့ အခြေခံ အုတ်မြစ် ၃ ခုဖြစ်တဲ့ Nodes (အလုပ်လုပ်ပေးတဲ့ အစိတ်အပိုင်းတွေ)၊ Triggers (စတင်စေတဲ့ အချက်တွေ) နဲ့ Credentials (လုံခြုံရေးသော့တွေ) ကို ရှင်းရှင်းလင်းလင်း နားလည်စေဖို့ ဖြစ်ပါတယ်။
 </Aside>
 
 ## 1. Node ဆိုတာ ဘာလဲ?
 
-n8n တွင် Workflow တစ်ခုလုံး၏ အခြေခံအကျဆုံး အစိတ်အပိုင်းကို **Node** ဟု ခေါ်ဆိုပါတယ်။
+n8n မှာ Workflow တစ်ခုလုံးရဲ့ အခြေခံအကျဆုံး အစိတ်အပိုင်းကို **Node** လို့ ခေါ်ပါတယ်။
 
-Node များကို **LEGO တုံးများ** ကဲ့သို့ စဉ်းစားနိုင်ပါတယ်။ တုံးတစ်တုံးချင်းစီသည် သီးသန့် အလုပ်တစ်ခုစီ လုပ်ဆောင်ပေးပြီး၊ ထိုတုံးများကို မြှားများဖြင့် ဆက်စပ်လိုက်ပါက Workflow ကြီးတစ်ခု ဖြစ်လာပါတယ်။
+Node တွေကို **LEGO တုံးလေးတွေ** လို စဉ်းစားနိုင်ပါတယ်။ တုံးတစ်တုံးချင်းစီက သီးသန့် အလုပ်တစ်ခုစီ လုပ်ပေးပြီး အဲဒီတုံးတွေကို မြှားတွေနဲ့ ဆက်လိုက်တဲ့အခါ Workflow ကြီးတစ်ခု ဖြစ်လာတာပါ။
 
-### Node တစ်ခု၏ ပါဝင်သော အစိတ်အပိုင်း ၃ ခု:
-- **Input:** ယခင် Node ဆီမှ စီးဆင်း ဝင်ရောက်လာသော Data များ (JSON items)။
-- **Parameters:** ထို Node အနေဖြင့် မည်သို့ အလုပ်လုပ်ရမည်ကို သတ်မှတ်ပေးသည့် Setting များ။
-- **Output:** Node မှ အလုပ်လုပ်ပြီး၍ ထွက်ရှိလာသော ရလဒ် Data များ (နောက် Node ထံသို့ ဆက်လက် စီးဆင်းမည်)။
+### Node တစ်ခုမှာ ပါဝင်တဲ့ အစိတ်အပိုင်း ၃ ခု:
+- **Input:** ရှေ့ Node ကနေ စီးဆင်းဝင်လာတဲ့ Data တွေ (JSON items)။
+- **Parameters:** အဲဒီ Node အနေနဲ့ ဘယ်လို အလုပ်လုပ်ရမလဲ သတ်မှတ်ပေးတဲ့ Setting တွေ။
+- **Output:** Node က အလုပ်လုပ်ပြီး ထွက်လာတဲ့ ရလဒ် Data တွေ (နောက် Node ဆီ ဆက်စီးဆင်းသွားမယ်)။
 
 ---
 
 ## 2. Node အမျိုးအစား ၃ ခု (Categories)
 
-n8n တွင် Node မျိုးစုံ ရာပေါင်းများစွာ ပါဝင်သော်လည်း အဓိက အုပ်စု ၃ စုအဖြစ် ခွဲခြားနိုင်ပါတယ်။
+n8n မှာ Node ပေါင်း ရာနဲ့ချီ ပါဝင်ပေမဲ့ အဓိက အုပ်စု ၃ စုအဖြစ် ခွဲကြည့်နိုင်ပါတယ်:
 
-| Node အမျိုးအစား | တာဝန် | ဥပမာများ |
+| Node အမျိုးအစား | တာဝန် | ဥပမာ |
 |---|---|---|
-| **1. Trigger Nodes** | Workflow ကို အလိုအလျောက် စတင်စေခြင်း | Schedule (Cron), Webhook, Gmail Trigger, Manual Trigger |
-| **2. Action Nodes** | သီးသန့် အလုပ်တစ်ခုခုကို ဆောင်ရွက်ပေးခြင်း | Google Sheets (Append Row), Telegram (Send Message), HTTP Request |
-| **3. Core / Utility Nodes** | Data များကို စီမံခန့်ခွဲခြင်းနှင့် လမ်းကြောင်းခွဲခြင်း | IF, Switch, Set (Edit Fields), Merge, Code (JS/Python) |
+| **1. Trigger Nodes** | Workflow ကို အလိုအလျောက် စနှိုးပေးခြင်း | Schedule (Cron), Webhook, Gmail Trigger, Manual Trigger |
+| **2. Action Nodes** | သီးသန့် အလုပ်တစ်ခုခုကို လုပ်ဆောင်ပေးခြင်း | Google Sheets (Append Row), Telegram (Send Message), HTTP Request |
+| **3. Core / Utility Nodes** | Data တွေကို စီမံခန့်ခွဲခြင်းနဲ့ လမ်းကြောင်းခွဲခြင်း | IF, Switch, Set (Edit Fields), Merge, Code (JS/Python) |
 
 ---
 
-## 3. Data စီးဆင်းပုံနှင့် Expression များ
+## 3. Data စီးဆင်းပုံနဲ့ Expression တွေ
 
-n8n တွင် Data များသည် အမြဲတမ်း **ဘယ်ဘက်မှ ညာဘက်သို့ (Left-to-Right)** စီးဆင်းသွားပါတယ်။
+n8n မှာ Data တွေက အမြဲတမ်း **ဘယ်ဘက်ကနေ ညာဘက် (Left-to-Right)** စီးဆင်းသွားပါတယ်။
 
-Data များသည် **JSON Format** ဖြင့် စီးဆင်းသွားပြီး၊ ရှေ့ Node ထံမှ Data များကို ကိုးကားရန် **Expressions** များကို အသုံးပြုရပါတယ်။
+Data တွေက **JSON Format** နဲ့ စီးဆင်းသွားတာ ဖြစ်ပြီး ရှေ့ Node ဆီက Data တွေကို ယူသုံးဖို့ **Expressions** တွေကို သုံးရပါတယ်:
 
-- `{{ $json.fieldName }}` : လက်ရှိ Node သို့ ဝင်ရောက်လာသော Data ထဲမှ `fieldName` ၏ တန်ဖိုးကို ယူသုံးခြင်း။
-- `{{ $node["NodeName"].json.fieldName }}` : သီးသန့် 지정ထားသော Node ထံမှ Data ကို ယူသုံးခြင်း။
+- `{{ $json.fieldName }}` : လက်ရှိ Node ထဲ ဝင်လာတဲ့ Data ထဲက `fieldName` တန်ဖိုးကို ယူသုံးတာ။
+- `{{ $node["NodeName"].json.fieldName }}` : သတ်မှတ်ထားတဲ့ Node တစ်ခုဆီက Data ကို တိုက်ရိုက် ယူသုံးတာ။
 
 ---
 
 ## 4. Credentials & Security (လုံခြုံရေး)
 
-API Keys များ၊ Password များနှင့် Token များကို Workflow ၏ Node Parameters ထဲတွင် တိုက်ရိုက် မရေးဘဲ **Credentials Manager** တွင် သီးသန့် လုံခြုံစွာ Encrypt (AES-256) လုပ်၍ သိုလှောင်ရပါတယ်။
+API Keys တွေ၊ Password တွေနဲ့ Token တွေကို Workflow ရဲ့ Node Parameters ထဲမှာ တိုက်ရိုက် ရေးမထားဘဲ **Credentials Manager** ထဲမှာ သီးသန့် Encrypt (AES-256) လုပ်ပြီး လုံလုံခြုံခြုံ သိမ်းထားရပါတယ်။
 
-### Credential အမျိုးအစားများ:
-1. **API Key:** Third-party Service များမှ ထုတ်ပေးသော Secret Key (ဥပမာ - OpenAI API Key, Telegram Bot Token)။
-2. **OAuth2:** Google Sheets, Facebook Graph API တို့ကဲ့သို့ Account Permission ပေး၍ ချိတ်ဆက်ခြင်း။
-3. **Basic Auth:** Username/Password ဖြင့် ချိတ်ဆက်ခြင်း။
+### Credential အမျိုးအစားတွေ:
+1. **API Key:** Third-party Service တွေက ထုတ်ပေးတဲ့ Secret Key (ဥပမာ - OpenAI API Key, Telegram Bot Token)။
+2. **OAuth2:** Google Sheets, Facebook Graph API တို့လို Account Permission ပေးပြီး ချိတ်ဆက်တာ။
+3. **Basic Auth:** Username/Password နဲ့ ချိတ်ဆက်တာ။
 
 ---
 
-## ဖြစ်တတ်သော အတွေ့များသည့် အမှားများ (Common Pitfalls)
+## ဖြစ်တတ်တဲ့ အမှားတွေ (Common Pitfalls)
 
-- **Hardcoding Secrets:** API Key များကို Node Parameters ထဲတွင် တိုက်ရိုက် ရေးမိခြင်း (အခြားသူများ ပေါက်ကြားနိုင်ပါသည်)။
-- **Credential Scopes:** OAuth2 ပေးစဉ် Scope (Permission) လုံလောက်အောင် မပေးမိခြင်း။
+- **Hardcoding Secrets:** API Key တွေကို Node Parameters ထဲ တိုက်ရိုက် ရေးထည့်မိတာ (Workflow Export/Share လုပ်ရင် တခြားသူတွေဆီ ပေါက်ကြားသွားနိုင်ပါတယ်)။
+- **Credential Scopes:** OAuth2 ချိတ်တဲ့အခါ လိုအပ်တဲ့ Scope (Permission) အပြည့် မပေးမိတာ။

@@ -1,36 +1,36 @@
 ---
 title: "Data Transformation: Data ကို ပုံသွင်းခြင်း"
-description: "Data Format ချို့ယွင်းမှုများကို ပြုပြင်ခြင်း၊ Field များ Map ပြုလုပ်ခြင်း၊ Node ဖြင့် ရေဆေးသန့်စင်ခြင်းနှင့် Branching Nodes (IF / Switch / Merge)"
+description: "Data Format ကွဲလွဲမှုတွေကို ပြင်ဆင်နည်း၊ Field တွေ Map လုပ်နည်း၊ Data သန့်စင်ခြင်းနဲ့ Branching Nodes (IF / Switch / Merge)"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  မတူညီသော App များထံမှ စီးဆင်းလာသော Data များ (Data Format Mismatches) ကို စနစ်တကျ ရေဆေးသန့်စင်ခြင်း၊ Field Name များ Map ပြုလုပ်ခြင်းနှင့် လမ်းကြောင်း ခွဲခြားခြင်း (Branching) များကို နားလည်စေရန် ဖြစ်ပါတယ်။
+  မတူညီတဲ့ App တွေဆီက စီးဆင်းလာတဲ့ Data Format ကွဲလွဲမှုတွေ (Data Format Mismatches) ကို စနစ်တကျ သန့်စင်ပြင်ဆင်တတ်ဖို့၊ Field Name တွေ Map လုပ်တတ်ဖို့နဲ့ လမ်းကြောင်းခွဲတာ (Branching) တွေကို နားလည်စေဖို့ ဖြစ်ပါတယ်။
 </Aside>
 
-## ဘာကြောင့် Data Transformation ကို ပြုလုပ်ရသလဲ?
+## ဘာကြောင့် Data Transformation လုပ်ရတာလဲ?
 
-Automation စနစ်များ ပျက်စီးရသည့် အဓိက အကြောင်းရင်းမှာ **App တစ်ခုနှင့် တစ်ခု Data လက်ခံသည့် Format မတူညီခြင်း** ကြောင့် ဖြစ်ပါတယ်။
+Automation စနစ်တွေ ပျက်တတ်တဲ့ အဓိက အကြောင်းရင်းက **App တစ်ခုနဲ့ တစ်ခု Data လက်ခံတဲ့ Format မတူလို့** ပါ။
 
-ဥပမာ - Website Form ဘက်မှ `{ "user_name": "Mg Mg", "EMAIL": "MG@GMAIL.COM" }` ဟု ပေးပို့လိုက်သော်လည်း Google Sheets ဘက်မှ `username` နှင့် `email` စာလုံးအသေးဟု တောင်းဆိုနေပါက ကြားထဲတွင် **Data Transformation (Adapter)** ပြုလုပ်ပေးရန် လိုအပ်ပါတယ်။
+ဥပမာ - Website Form ဘက်က `{ "user_name": "Mg Mg", "EMAIL": "MG@GMAIL.COM" }` လို့ ပို့လိုက်ပေမဲ့ Google Sheets ဘက်က `username` နဲ့ `email` စာလုံးအသေးကိုပဲ လက်ခံမယ်ဆိုရင် ကြားထဲမှာ **Data Transformation (Adapter)** နဲ့ ပုံစံပြောင်းပေးဖို့ လိုအပ်ပါတယ်။
 
 ---
 
 ## 1. Set (Edit Fields) Node
 
-**Set Node** သည် Field များ အသစ် ဖန်တီးပေးခြင်း၊ Field Name များ Map ပြုလုပ်ပေးခြင်းနှင့် တန်ဖိုးများကို ပြောင်းလဲပေးခြင်းတို့တွင် အဓိက သုံးသော Node ဖြစ်ပါတယ်။
+**Set Node** က Field အသစ်တွေ ထည့်ပေးတာ၊ Field Name တွေ ပြန်ချိန် (Map) ပေးတာနဲ့ တန်ဖိုးတွေ ပြောင်းပေးတာမျိုးမှာ အဓိက သုံးတဲ့ Node ပါ:
 
-### အသုံးများသော Built-in Functions:
+### အသုံးများတဲ့ Built-in Functions:
 
 #### String Manipulation (စာသားများ):
-- `{{ $json.name.toLowerCase() }}` : စာလုံးအသေး ပြောင်းခြင်း။
-- `{{ $json.name.trim() }}` : မလိုလားအပ်သော ရှေ့နောက် Space များကို ဖယ်ရှားခြင်း။
-- `{{ $json.text.slice(0, 100) }}` : စာလုံး ၁၀၀ ဖြတ်ယူခြင်း။
+- `{{ $json.name.toLowerCase() }}` : စာလုံးအသေး ပြောင်းပေးတယ်။
+- `{{ $json.name.trim() }}` : ရှေ့နောက် ပိုနေတဲ့ Space တွေကို ဖြတ်ထုတ်ပေးတယ်။
+- `{{ $json.text.slice(0, 100) }}` : စာလုံး ၁၀၀ အထိပဲ ဖြတ်ယူတယ်။
 
-#### Number & Date (ဂဏန်းနှင့် ရက်စွဲ):
-- `{{ Math.round($json.price) }}` : အနီးစပ်ဆုံး ကိန်းပြည့် ပြောင်းခြင်း။
-- `{{ $now.plus({ days: 7 }).toFormat('dd MMM yyyy') }}` : ရက်စွဲ ပြင်ဆင်ခြင်း။
+#### Number & Date (ဂဏန်းနဲ့ ရက်စွဲ):
+- `{{ Math.round($json.price) }}` : အနီးစပ်ဆုံး ကိန်းပြည့် ပြောင်းပေးတယ်။
+- `{{ $now.plus({ days: 7 }).toFormat('dd MMM yyyy') }}` : ရက်စွဲပုံစံ ပြင်ပေးတယ်။
 
 ---
 
@@ -44,20 +44,20 @@ graph TD
 ```
 
 ### IF Node (လမ်းကြောင်း ၂ ခု ခွဲခြင်း)
-- Condition တစ်ခုကို စစ်ဆေး၍ `True` သို့မဟုတ် `False` လမ်းကြောင်း ၂ ခုသို့ ခွဲပေးပါတယ်။
-- **ဥပမာ:** Order Total > 50,000 MMK ဖြစ်ပါက VIP Path သို့ သွားရန်၊ မဟုတ်ပါက Standard Path သို့ သွားရန်။
+- Condition တစ်ခုကို စစ်ပြီး `True` ဒါမှမဟုတ် `False` လမ်းကြောင်း ၂ ခု ခွဲပေးပါတယ်။
+- **ဥပမာ:** Order Total > 50,000 MMK ဖြစ်ရင် VIP Path ကို သွားမယ်၊ မဟုတ်ရင် Standard Path ကို သွားမယ်။
 
-### Switch Node (လမ်းကြောင်း အများအပြား ခွဲခြင်း)
-- Condition အများအပြား (ဥပမာ - Payment Method အလိုက် KPay / WavePay / KBZ Bank / CB Bank) ဖြင့် လမ်းကြောင်း ၄-၅ ခုအထိ ခွဲထုတ်ပေးနိုင်ပါတယ်။
+### Switch Node (လမ်းကြောင်း အများကြီး ခွဲခြင်း)
+- Condition အများကြီး (ဥပမာ - Payment Method အလိုက် KPay / WavePay / KBZ Bank / CB Bank) နဲ့ လမ်းကြောင်း ၄-၅ ခုအထိ ခွဲထုတ်ပေးနိုင်ပါတယ်။
 
-### Merge Node (လမ်းကြောင်း ပြန်လည် ပေါင်းစပ်ခြင်း)
-- သီးခြား စီးဆင်းလာသော လမ်းကြောင်း ၂ ခု သို့မဟုတ် Data များကို ပြန်လည် ပေါင်းစည်းရန် (Combine / Append / Choose Branch) သုံးစွဲပါတယ်။
+### Merge Node (လမ်းကြောင်း ပြန်ပေါင်းခြင်း)
+- သီးခြားစီ ခွဲထွက်သွားတဲ့ လမ်းကြောင်း ၂ ခု ဒါမှမဟုတ် Data တွေကို တစ်နေရာတည်းမှာ ပြန်ပေါင်းချင်ရင် (Combine / Append / Choose Branch) သုံးပါတယ်။
 
 ---
 
 ## 3. Code Node (Custom JS / Python)
 
-Set Node ဖြင့် မလုံလောက်သော Complex Data Logic များ (ဥပမာ - Array များထဲမှ Data သီးသန့် Filter လုပ်ခြင်း) အတွက် **Code Node** တွင် Custom JavaScript / Python ရေးသားနိုင်ပါတယ်:
+Set Node နဲ့တင် မလုံလောက်တဲ့ Complex Data Logic တွေ (ဥပမာ - Array တွေထဲက Data သီးသန့် Filter လုပ်တာမျိုး) အတွက် **Code Node** ထဲမှာ Custom JavaScript / Python ရေးနိုင်ပါတယ်:
 
 ```javascript
 // Complex Array Transformation

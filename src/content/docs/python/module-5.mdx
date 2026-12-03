@@ -60,7 +60,7 @@ d = Dog()
 d.bark()    # TypeError: bark() takes 0 positional arguments but 1 was given
 ```
 
-`self` ဟာ Python က Object ကိုယ်တိုင်ကို Argument အနေနဲ့ Pass ပေးနေတာကြောင့် Method ဖော်ပြချက်မှာ `self` ကို ဦးစွာ ထည့်ပေးရပါတယ်။
+Python က Object ကိုယ်တိုင်ကို Argument အဖြစ် အလိုအလျောက် ပို့ပေးနေတာကြောင့် Method ရေးတဲ့အခါ Parameter ထဲမှာ `self` ကို အရင်ဆုံး ထည့်ပေးရပါတယ်။
 </Aside>
 
 ---
@@ -263,7 +263,7 @@ print(acc.get_balance())  # 12000
 class Student:
     """ကျောင်းသားတစ်ယောက်ကို ကိုယ်စားပြုတဲ့ Class"""
     
-    school_name = "ရန်ကုန် Technological University"  # Class Attribute
+    school_name = "Yangon Technological University"  # Class Attribute
     
     def __init__(self, name, roll_no, scores):
         self.name     = name        # ကျောင်းသားနာမည်
@@ -307,12 +307,12 @@ print(f"ကျောင်း: {Student.school_name}")
 
 OOP ဟာ **Project ကြီးတွေ**၊ **Data နဲ့ Behavior တွဲနေတဲ့အရာ** တွေမှာ အသုံးဝင်ပါတယ်:
 
-| သင့်လျော် | မသင့်လျော် |
+| သုံးသင့်တဲ့နေရာ | မသုံးသင့်တဲ့နေရာ |
 |--------|--------|
 | User, Product, Order Model | Simple Script |
 | Game Characters, Items | တစ်ကြိမ်သုံး Calculation |
 | Data + Methods တွဲရမယ့်ပြဿနာ | ရိုးရှင်းတဲ့ Function တစ်ခုနဲ့ ဖြေရှင်းနိုင်တဲ့အရာ |
 
 <Aside title="နောက်တစ်ဆင့်">
-OOP ကို ကောင်းကောင်းသိပြီဆိုရင်တော့ **Module 6 — File & Error Handling** မှာ Data ကို File ထဲ သိမ်းနည်း ဆက်လက် သင်ကြားပေးသွားပါမယ်!
+OOP ကို ကောင်းကောင်းသိပြီဆိုရင်တော့ **Module 6 — File & Error Handling** မှာ Data ကို File ထဲ သိမ်းနည်း ဆက်လေ့လာသွားကြရအောင်!
 </Aside>

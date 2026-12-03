@@ -1,18 +1,18 @@
 ---
 title: "Real Database Connections, API Testing & Graceful Shutdown"
-description: "Production Node.js Backend တွင် Database Connection Pooling, node:test Built-in Test Runner နှင့် Graceful Shutdown တည်ဆောက်နည်း"
+description: "Production Node.js Backend မှာ Database Connection Pooling, node:test Built-in Test Runner နဲ့ Graceful Shutdown တည်ဆောက်ပုံ"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 import Quiz from "@/components/mdx/Quiz";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  Module 7 က In-memory array အစား Real Database တွေနဲ့ Connection Pooling ချိတ်ဆက်နည်း၊ `node:test` သုံးပြီး Automated Tests ရေးနည်းနဲ့ Deploy လုပ်တဲ့အခါ User request တွေ ပြတ်တောက်မသွားစေမယ့် **Graceful Shutdown** တွေကို လေ့လာရန် ဖြစ်ပါတယ်။
+  Module 7 က In-memory array အစား Real Database တွေနဲ့ Connection Pooling ချိတ်ဆက်ပုံ၊ `node:test` သုံးပြီး Automated Tests ရေးပုံနဲ့ Deploy လုပ်တဲ့အခါ User request တွေ ပြတ်တောက်မသွားစေမယ့် **Graceful Shutdown** တွေကို လေ့လာသွားပါမယ်။
 </Aside>
 
 ## 1. Database Connection Pooling
 
-HTTP Request ဝင်လာတိုင်း Database connection အသစ် ဖွင့်-ပိတ် လုပ်နေမယ်ဆိုရင် Server အရမ်းနှေးသွားပါမယ်။ ဒါကြောင့် Connection Pool (`pg.Pool`, Prisma, သို့မဟုတ် Mongoose connection pool) ကို App စတင်ချိန်မှာ တစ်ကြိမ်သာ တည်ဆောက်ထားပြီး ပြန်လည် မျှဝေသုံးစွဲရပါတယ်။
+HTTP Request ဝင်လာတိုင်း Database connection အသစ် ဖွင့်-ပိတ် လုပ်နေမယ်ဆိုရင် Server အရမ်း နှေးသွားပါမယ်။ ဒါကြောင့် Connection Pool (`pg.Pool`, Prisma, ဒါမှမဟုတ် Mongoose connection pool) ကို App စတင်ချိန်မှာ တစ်ကြိမ်တည်း ဆောက်ထားပြီး ပြန်လည် မျှဝေသုံးစွဲရပါတယ်:
 
 ```javascript
 // db/pool.js (PostgreSQL Example with pg)
@@ -24,7 +24,7 @@ export const pool = new pg.Pool({
   idleTimeoutMillis: 30000,
 });
 
-// SQL Injection ကာကွယ်ရန် Parameterized Query ($1) ကို အမြဲသုံးပါ
+// SQL Injection ကာကွယ်ဖို့ Parameterized Query ($1) ကို အမြဲသုံးပါ
 export async function getUserByEmail(email) {
   const { rows } = await pool.query(
     "SELECT id, email, role FROM users WHERE email = $1",
@@ -38,7 +38,7 @@ export async function getUserByEmail(email) {
 
 ## 2. Node.js Built-in Test Runner (`node --test`)
 
-Modern Node.js တွင် Jest သို့မဟုတ် Mocha ထပ် Install စရာမလိုဘဲ **`node:test`** နှင့် **`node:assert/strict`** တို့ တစ်ပါတည်း ပါဝင်လာပါတယ်။
+Modern Node.js မှာ Jest ဒါမှမဟုတ် Mocha ထပ် Install စရာ မလိုဘဲ **`node:test`** နဲ့ **`node:assert/strict`** တို့ တစ်ခါတည်း ပါဝင်လာပါတယ်:
 
 ```javascript
 // tests/math.test.js
@@ -62,7 +62,7 @@ test("throws on invalid percentage", () => {
 ```
 
 ```bash
-# Terminal တွင် စမ်းသပ် Run ကြည့်ခြင်း
+# Terminal မှာ စမ်း Run ကြည့်ခြင်း
 node --test
 ```
 
@@ -70,7 +70,7 @@ node --test
 
 ## 3. Graceful Shutdown (`SIGTERM` / `SIGINT`)
 
-VPS သို့မဟုတ် Docker container ကို Restart/Deploy လုပ်တဲ့အခါ Server process ဆီ `SIGTERM` signal ဝင်လာပါတယ်။ လက်ရှိ ဝင်နေဆဲ Requests တွေ ပြီးအောင် စောင့်ပြီးမှ HTTP Server နဲ့ DB Pool ကို သေချာ ပိတ်ပေးရပါတယ်။
+VPS ဒါမှမဟုတ် Docker container ကို Restart/Deploy လုပ်တဲ့အခါ Server process ဆီ `SIGTERM` signal ဝင်လာပါတယ်။ လက်ရှိ ဝင်နေဆဲ Request တွေ ပြီးအောင် စောင့်ပြီးမှ HTTP Server နဲ့ DB Pool ကို သေချာ ပိတ်ပေးရပါတယ်:
 
 ```javascript
 const server = app.listen(3000, () => {
@@ -95,7 +95,7 @@ process.on("SIGINT", () => shutdown("SIGINT"));
   title="Production Node.js Architecture Quiz"
   questions={[
     {
-      question: "Express Middleware function တွင် Parameter ၄ ခု `(err, req, res, next)` ပါဝင်နေပါက Express က မည်သို့ သတ်မှတ်သနည်း?",
+      question: "Express Middleware function မှာ Parameter ၄ ခု `(err, req, res, next)` ပါဝင်နေရင် Express က ဘယ်လို သတ်မှတ်သလဲ?",
       options: [
         "Authentication Middleware",
         "Global Error Handling Middleware",
@@ -103,29 +103,29 @@ process.on("SIGINT", () => shutdown("SIGINT"));
         "Database Pool Middleware"
       ],
       correctIndex: 1,
-      explanation: "Express သည် argument 4 ခု (err ရှေ့ဆုံးပါဝင်) ရှိသော Middleware function ကိုသာ Error Handler အဖြစ် အသိအမှတ်ပြုပြီး Routes အောက်ဆုံးတွင် ထားရှိရပါတယ်။"
+      explanation: "Express က argument 4 ခု (err ရှေ့ဆုံးပါဝင်) ရှိတဲ့ Middleware function ကိုပဲ Error Handler အဖြစ် သတ်မှတ်ပြီး Routes အောက်ဆုံးမှာ ထားပေးရပါတယ်။"
     },
     {
-      question: "SQL Query ရေးသားရာတွင် `'SELECT * FROM users WHERE email = ' + email` အစား Parameterized Query (`$1`, `[email]`) ကို ဘာကြောင့် သုံးသင့်သနည်း?",
+      question: "SQL Query ရေးတဲ့အခါ `'SELECT * FROM users WHERE email = ' + email` အစား Parameterized Query (`$1`, `[email]`) ကို ဘာကြောင့် သုံးသင့်တာလဲ?",
       options: [
-        "Code ပိုရှည်စေရန်",
-        "SQL Injection တိုက်ခိုက်မှုများကို အလိုအလျောက် ကာကွယ်ပေးနိုင်ရန်",
-        "JSON format ပြောင်းပေးရန်",
-        "CORS errors ရှင်းရန်"
+        "Code ပိုရှည်အောင်",
+        "SQL Injection တိုက်ခိုက်မှုတွေကို အလိုအလျောက် ကာကွယ်ပေးနိုင်အောင်",
+        "JSON format ပြောင်းပေးဖို့",
+        "CORS errors ရှင်းဖို့"
       ],
       correctIndex: 1,
-      explanation: "Parameterized queries များသည် user input ကို SQL command အဖြစ် interpret မလုပ်ဘဲ Data တန်ဖိုးသီးသန့်အဖြစ်သာ သတ်မှတ်ပေးသဖြင့် SQL Injection ကို ကာကွယ်ပေးပါတယ်။"
+      explanation: "Parameterized queries တွေက user input ကို SQL command အဖြစ် interpret မလုပ်ဘဲ Data တန်ဖိုးသီးသန့်အဖြစ်ပဲ ယူဆလို့ SQL Injection ကို ကာကွယ်ပေးပါတယ်။"
     },
     {
-      question: "Server process ကို Restart/Stop လုပ်ချိန်တွင် `SIGTERM` signal ကို ဖမ်းယူပြီး HTTP Server နှင့် DB Pool ကို ဘာကြောင့် ဖြည်းညင်းစွာ ပိတ်ပေး (Graceful Shutdown) သင့်သနည်း?",
+      question: "Server process ကို Restart/Stop လုပ်ချိန်မှာ `SIGTERM` signal ကို ဖမ်းပြီး HTTP Server နဲ့ DB Pool ကို ဘာကြောင့် ဖြည်းဖြည်းချင်း ပိတ်ပေး (Graceful Shutdown) သင့်တာလဲ?",
       options: [
-        "Request ဝင်နေဆဲ User များ၏ အလုပ် (Payment, DB Write) များ တစ်ဝက်တစ်ပျက် ပြတ်တောက်မသွားစေရန်",
-        "CPU speed ၂ ဆ တက်စေရန်",
-        "Database table များ ဖျက်ပစ်ရန်",
-        "npm install အလိုအလျောက် run ရန်"
+        "Request ဝင်နေဆဲ User တွေရဲ့ အလုပ် (Payment, DB Write) တွေ တစ်ဝက်တစ်ပျက် ပြတ်တောက်မသွားအောင်",
+        "CPU speed ၂ ဆ တက်စေဖို့",
+        "Database table တွေ ဖျက်ပစ်ဖို့",
+        "npm install အလိုအလျောက် run ဖို့"
       ],
       correctIndex: 0,
-      explanation: "Graceful shutdown သည် Connection အသစ်များ လက်မခံတော့ဘဲ လက်ရှိ Processing ဖြစ်နေဆဲ requests များ ပြီးစီးမှ DB connections များကို Safely ပိတ်ပေးပါတယ်။"
+      explanation: "Graceful shutdown က Connection အသစ်တွေ လက်မခံတော့ဘဲ လက်ရှိ Processing ဖြစ်နေဆဲ request တွေ ပြီးစီးမှ DB connections တွေကို စိတ်ချလက်ချ ပိတ်ပေးပါတယ်။"
     }
   ]}
 />

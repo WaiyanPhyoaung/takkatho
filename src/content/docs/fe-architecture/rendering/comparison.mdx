@@ -5,7 +5,7 @@ description: "Rendering Strategies နှိုင်းယှဉ်ချက်
 
 import { Aside } from "@astrojs/starlight/components";
 
-| Method | ဥပမာ (Analogy) | အမြန်နှုန်း (Initial Load) | SEO (Search Engine) | ဒေတာ အသစ်ဖြစ်မှု (Freshness) |
+| Method | ဥပမာ (Analogy) | အမြန်နှုန်း (Initial Load) | SEO (Search Engine) | Data အသစ်ဖြစ်မှု (Freshness) |
 |--------|-----------------|-------------------------|---------------------|---------------------------|
 | **CSR** | Meal Kit (ကိုယ့်ဘာသာချက်စား) | 🐢 အနှေးဆုံး | ❌ အားနည်းတယ် | ✅ အမြဲတမ်း အသစ်ဖြစ်တယ် |
 | **SSR** | Delivery (အသင့်လာပို့) | 🐇 မြန်တယ် | ✅ ကောင်းတယ် | ✅ အမြဲတမ်း အသစ်ဖြစ်တယ် |
@@ -16,13 +16,13 @@ import { Aside } from "@astrojs/starlight/components";
 
 ### ၁။ Admin Dashboard / User Profile
 **CSR** ကို သုံးပါ။
-- SEO လုံးဝ မလိုပါဘူး။ (Admin မျက်နှာပြင်ကို Google Search မှာ ပေါ်စရာ မလိုလို့ပါ)
+- SEO လုံးဝ မလိုပါဘူး (Admin မျက်နှာပြင်ကို Google Search မှာ ပေါ်စရာ မလိုလို့ပါ)။
 - User က Login ဝင်ပြီးမှ သုံးတာဖြစ်လို့ စစချင်း Initial Load နည်းနည်း ကြာရင်လည်း ပြဿနာ မရှိပါဘူး။
-- Data တွေက အမြဲတမ်း တပြေးညီ (Real-time) Update ဖြစ်နေဖို့ လိုအပ်ပါတယ်။
+- Data တွေက အမြဲတမ်း တစ်ပြေးညီ (Real-time) Update ဖြစ်နေဖို့ လိုအပ်ပါတယ်။
 
 ### ၂။ News Portal / Social Media Feed
 **SSR** ကို သုံးပါ။
-- သတင်းတွေက အချိန်နဲ့ တပြေးညီ အမြဲတမ်း တက်နေဖို့ လိုအပ်ပါတယ်။
+- သတင်းတွေက အချိန်နဲ့ တစ်ပြေးညီ အမြဲတမ်း တက်နေဖို့ လိုအပ်ပါတယ်။
 - Google News လို နေရာမျိုးမှာ ပါဖို့အတွက် SEO အထူး ကောင်းမွန်ဖို့ လိုအပ်ပါတယ်။
 
 ### ၃။ Personal Blog / Documentation
@@ -34,10 +34,10 @@ import { Aside } from "@astrojs/starlight/components";
 ### ၄။ E-commerce Product Listing (ကုန်ပစ္စည်းပြသသော စာမျက်နှာ)
 **ISR** ကို သုံးပါ။
 - ပစ္စည်းဈေးနှုန်းတွေက အချိန်မရွေး ပြောင်းလဲနိုင်ပါတယ်။
-- ဒါပေမဲ့ SSR လောက် Server ကို ဝန်မပိစေချင်ပါဘူး။ (ပစ္စည်းတွေ အများကြီး ရှိလို့ပါ)
+- ဒါပေမဲ့ SSR လောက် Server ကို ဝန်မပိစေချင်ပါဘူး (ပစ္စည်းတွေ အများကြီး ရှိလို့ပါ)။
 - ၁ နာရီ ဒါမှမဟုတ် ၁၀ မိနစ်လောက်နေမှ Price Update ပြန်ဖြစ်ရင် လုံလောက်ပါတယ်။
 
-<Aside title="Next.js ၏ အားသာချက်">
+<Aside title="Next.js ရဲ့ အားသာချက်">
 Next.js လိုမျိုး Modern Framework တွေက ဒီ Rendering နည်းလမ်း (၄) မျိုးလုံးကို Project တစ်ခုတည်းမှာ **Hybrid** အနေနဲ့ ရောပြီး သုံးခွင့်ပေးထားပါတယ်။
 - `About Us` Page ကို ပြောင်းလဲမှု မရှိလို့ **SSG** နဲ့ လုပ်မယ်။
 - `Product Detail` Page ကို ဈေးနှုန်းတွေ ပြောင်းနိုင်လို့ **ISR** နဲ့ လုပ်မယ်။

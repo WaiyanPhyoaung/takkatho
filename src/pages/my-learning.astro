@@ -4,13 +4,13 @@ import MyLearning from "@/components/MyLearning";
 import { courses } from "@/lib/course-stats.mjs";
 ---
 
-<StandaloneLayout title="My Learning" description="သင်ယူနေသော သင်တန်းများနှင့် သိမ်းထားသော သင်ခန်းစာများကို ပြန်ကြည့်ပါ။">
+<StandaloneLayout title="My Learning" description="သင်ယူနေတဲ့ Course တွေနဲ့ သိမ်းထားတဲ့ သင်ခန်းစာတွေကို ပြန်ကြည့်ပါ။">
   <div class="neo-page min-h-screen">
     <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
       <h1 class="mb-3 text-3xl font-bold">My Learning</h1>
-      <p class="mb-8 text-sm leading-relaxed text-gray-700 dark:text-gray-300">သင်ယူမှုမှတ်တမ်းနှင့် သိမ်းထားသော သင်ခန်းစာများကို ယခု browser ထဲတွင် သိမ်းထားပါသည်။</p>
+      <p class="mb-8 text-sm leading-relaxed text-gray-700 dark:text-gray-300">သင်ယူမှုမှတ်တမ်းနဲ့ သိမ်းထားတဲ့ သင်ခန်းစာတွေကို အခု Browser ထဲမှာပဲ သိမ်းထားပါတယ်။</p>
       <MyLearning courses={courses} client:load />
-      <noscript><p>သင်ယူမှုမှတ်တမ်း ကြည့်ရန် JavaScript ကို ဖွင့်ပါ။ <a href="/courses">သင်တန်းများသို့</a></p></noscript>
+      <noscript><p>သင်ယူမှုမှတ်တမ်း ကြည့်ဖို့ JavaScript ကို ဖွင့်ပါ။ <a href="/courses">Course တွေဆီ</a></p></noscript>
     </div>
   </div>
 </StandaloneLayout>

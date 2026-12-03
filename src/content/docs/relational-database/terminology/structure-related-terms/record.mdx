@@ -1,20 +1,20 @@
 ---
 title: "Record (Row / အတန်း)"
-description: "Record (သို့မဟုတ် Row) အကြောင်း ရှင်းလင်းချက်"
+description: "Record (ဒါမှမဟုတ် Row) အကြောင်း ရှင်းလင်းချက်"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 ## Record (Row) ဆိုတာ ဘာလဲ?
 
-**Record** ဆိုတာ Table တစ်ခုရဲ့ အေနာက်ဘက် ဒေါင်လိုက် Fields တွေနဲ့ ဖွဲ့စည်းထားတဲ့ အလျားလိုက် အတန်း (Row) တစ်ခုကို ခေါ်တာ ဖြစ်ပါတယ်။
+**Record** ဆိုတာ Table တစ်ခုထဲက Fields (Columns) တွေ စုစည်းပါဝင်နေတဲ့ အလျားလိုက် အတန်း (Row) တစ်ခုကို ခေါ်တာပါ။
 
-Table တစ်ခုဟာ သီးသန့် Entity တစ်ခုအကြောင်း (ဥပမာ - User) ကို သိမ်းဆည်းထားတာဖြစ်ပြီး၊ အဲ့ဒီ Table ထဲက **Record** တစ်ခုချင်းစီဟာ Entity ရဲ့ သီးခြား Real-world Data Instance တစ်ခုစီ (ဥပမာ - သီးသန့် User တစ်ယောက်၏ အချက်အလက်များ) ကို ကိုယ်စားပြုပါတယ်။
+Table တစ်ခုက သီးသန့် Entity တစ်ခုအကြောင်း (ဥပမာ - User) ကို သိမ်းထားတာဖြစ်ပြီး၊ အဲဒီ Table ထဲက **Record** တစ်ခုချင်းစီကတော့ အဲဒီ Entity ရဲ့ တကယ့် Data တစ်စုံစီ (ဥပမာ - User တစ်ယောက်ချင်းစီရဲ့ အချက်အလက်တွေ) ကို ကိုယ်စားပြုပါတယ်။
 
-### အခေါ်အဝေါ် ကွဲပြားမှုများ:
-- **Row:** Database Systems များတွင် အသုံးအများဆုံး အခေါ်အဝေါ် ဖြစ်ပါတယ်။
-- **Record:** Data Processing & Software Development တွင် အသုံးအများဆုံး အခေါ်အဝေါ် ဖြစ်ပါတယ်။
-- **Tuple:** Relational Database Theory သီအိုရီ စာအုပ်များတွင် ခေါ်ဆိုလေ့ရှိသော အခေါ်အဝေါ် ဖြစ်ပါတယ်။
+### အခေါ်အဝေါ် ကွဲပြားမှုများ
+- **Row:** Database System တွေမှာ အသုံးအများဆုံး အခေါ်အဝေါ် ဖြစ်ပါတယ်။
+- **Record:** Data Processing နဲ့ Software Development မှာ အသုံးအများဆုံး အခေါ်အဝေါ် ဖြစ်ပါတယ်။
+- **Tuple:** Relational Database Theory စာအုပ်တွေမှာ ခေါ်လေ့ရှိတဲ့ အခေါ်အဝေါ် ဖြစ်ပါတယ်။
 
 ## လက်တွေ့ ဥပမာ - `employees` Table
 
@@ -23,4 +23,4 @@ Table တစ်ခုဟာ သီးသန့် Entity တစ်ခုအက�
 | 1 | Alice | Director |
 | 2 | Bob | Manager |
 
-ဒီ `employees` Table မှာ ID `1`, Name `Alice`, Position `Director` ဆိုတဲ့ အလျားလိုက် အတန်းတစ်တန်းလုံးကို **Record (Row)** လို့ ခေါ်ဆိုပါတယ်။
+ဒီ `employees` Table မှာ ID `1`, Name `Alice`, Position `Director` ဆိုတဲ့ အလျားလိုက် အတန်းတစ်တန်းလုံးကို **Record (Row)** လို့ ခေါ်ပါတယ်။

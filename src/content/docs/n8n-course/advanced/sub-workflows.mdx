@@ -1,23 +1,23 @@
 ---
-title: "Sub-Workflows နှင့် Reusability (ထပ်မံ သုံးစွဲနိုင်သော Workflow များနှင့် ရေးသားနည်း)"
-description: "အကြိမ်ကြိမ် ထပ်မံ ရေးသားစရာ မလိုဘဲ Workflow များကို Function ကဲ့သို့ ပြန်လည် ထုပ်ပိုး သုံးစွဲနိုင်သည့် Sub-Workflows အယူအဆ"
+title: "Sub-Workflows နဲ့ Reusability (ပြန်သုံးလို့ရတဲ့ Workflow တွေ ရေးနည်း)"
+description: "အကြိမ်ကြိမ် ထပ်ရေးနေစရာ မလိုဘဲ Workflow တွေကို Function လို ထုပ်ပိုးပြီး ပြန်သုံးနိုင်တဲ့ Sub-Workflows အယူအဆ"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  **DRY (Don't Repeat Yourself)** အယူအဆအတိုင်း ထပ်ခါထပ်ခါ သုံးနေရသော Logic များ (ဥပမာ - မြန်မာ ဖုန်းနံပါတ် Format ပြုလုပ်ခြင်း) ကို သီးသန့် Sub-Workflow အဖြစ် ထုပ်ပိုး၍ အခြား Workflow များမှ လှမ်းခေါ် သုံးစွဲနည်းကို သင်ယူရန် ဖြစ်ပါတယ်။
+  **DRY (Don't Repeat Yourself)** မူအတိုင်း ထပ်ခါတလဲလဲ သုံးနေရတဲ့ Logic တွေ (ဥပမာ - မြန်မာ ဖုန်းနံပါတ် Format ညှိတာ) ကို သီးသန့် Sub-Workflow အဖြစ် ခွဲထုတ်ထားပြီး တခြား Workflow တွေကနေ လှမ်းခေါ်သုံးတတ်စေဖို့ ဖြစ်ပါတယ်။
 </Aside>
 
 ## Sub-Workflow ဆိုတာ ဘာလဲ?
 
-Sub-Workflow ဆိုသည်မှာ Programming ရှိ **Function** တစ်ခုကဲ့သို့ ဖြစ်ပါတယ်။
+Sub-Workflow ဆိုတာ Programming ထဲက **Function** တစ်ခုနဲ့ တူပါတယ်။
 
-မိမိ၏ Workflow များစွာတွင် ထပ်ခါထပ်ခါ သုံးနေရသော Logic များကို သီးသန့် Workflow အဖြစ် ဖန်တီးထားပြီး၊ အဓိက Parent Workflow မှ **Execute Workflow** Node ကို သုံး၍ Parameter များ ပို့ဆောင်ကာ ရလဒ် ပြန်လည် တောင်းယူခြင်း ဖြစ်ပါတယ်။
+ခင်ဗျားရဲ့ Workflow အများကြီးထဲမှာ ထပ်ခါတလဲလဲ သုံးနေရတဲ့ Logic တွေကို သီးသန့် Workflow တစ်ခုအနေနဲ့ ဆောက်ထားပြီး၊ အဓိက Parent Workflow ကနေ **Execute Workflow** Node နဲ့ Parameter တွေ ပို့ပြီး ရလဒ် ပြန်တောင်းသုံးတာ ဖြစ်ပါတယ်။
 
 ---
 
-## 1. Sub-Workflow ဖန်တီးနည်း (ဥပမာ - Format MM Phone Number)
+## 1. Sub-Workflow ဆောက်နည်း (ဥပမာ - Format MM Phone Number)
 
 ```mermaid
 graph LR
@@ -27,9 +27,9 @@ graph LR
     D -->|4. Return '+95979123456'| E[Parent Workflow receives clean data]
 ```
 
-### Step 1: Sub-Workflow အသစ် ဖန်တီးခြင်း
-1. Workflow အသစ်တစ်လုံး ဖွင့်၍ Trigger အဖြစ် **Execute Workflow Trigger** ကို ထည့်ပါ။
-2. **Code Node** ထည့်၍ ဝင်ရောက်လာသော ဖုန်းနံပါတ် မည်သည့် ပုံစံမဆို (`09...`, `959...`, `+959...`) ကို စံနှုန်းမီ `+959...` Format သို့ ပြောင်းလဲပါ:
+### Step 1: Sub-Workflow အသစ် ဆောက်ခြင်း
+1. Workflow အသစ်တစ်ခု ဖွင့်ပြီး Trigger အဖြစ် **Execute Workflow Trigger** ကို ထည့်ပါ။
+2. **Code Node** ထည့်ပြီး ဝင်လာတဲ့ ဖုန်းနံပါတ် ဘယ်ပုံစံမဆို (`09...`, `959...`, `+959...`) ကို စံနှုန်းတူ `+959...` Format ဖြစ်အောင် ပြောင်းပေးပါ:
 
 ```javascript
 let phone = $input.item.json.phone || "";
@@ -42,15 +42,15 @@ if (phone.startsWith("09")) {
 return { json: { formattedPhone: phone } };
 ```
 
-### Step 2: Parent Workflow မှ လှမ်းခေါ် သုံးစွဲခြင်း
-1. အဓိက Workflow ထဲတွင် **Execute Workflow** Node ကို ထည့်ပါ။
-2. Source တွင် **Database / Saved Workflow** ကို ရွေး၍ ခုနက ဖန်တီးခဲ့သော "Core: Format MM Phone" ကို ရွေးပါ။
-3. Input Field တွင် `phone` တန်ဖိုးကို ပို့ပေးလိုက်ပါက သန့်စင်ပြီးသော ဖုန်းနံပါတ် ရလဒ် ပြန်လည် ရရှိမည် ဖြစ်ပါတယ်။
+### Step 2: Parent Workflow ကနေ လှမ်းခေါ်သုံးခြင်း
+1. အဓိက Workflow ထဲမှာ **Execute Workflow** Node ကို ထည့်ပါ။
+2. Source မှာ **Database / Saved Workflow** ကို ရွေးပြီး ခုနက ဆောက်ထားတဲ့ "Core: Format MM Phone" ကို ရွေးပါ။
+3. Input Field မှာ `phone` တန်ဖိုး ပို့ပေးလိုက်တာနဲ့ သန့်စင်ပြီးသား ဖုန်းနံပါတ် ရလဒ် ပြန်ရလာပါလိမ့်မယ်။
 
 ---
 
-## Sub-Workflow အသုံးပြုခြင်း၏ အဓိက အားသာချက်များ
+## Sub-Workflow သုံးခြင်းရဲ့ အဓိက အားသာချက်တွေ
 
-1. **Maintainability (ပြင်ဆင်ရ လွယ်ကူခြင်း):** Logic ပြောင်းလဲပါက Sub-Workflow တစ်ခုတည်းတွင် ပြင်ရုံဖြင့် သုံးထားသော Workflow များစွာတွင် အလိုအလျောက် ပြောင်းလဲသွားခြင်း။
-2. **Clean Canvas (သပ်ရပ်သော Workflow):** Parent Workflow တွင် Node ပေါင်းများစွာ ရှုပ်ထွေးမနေတော့ဘဲ စနစ်တကျ ဖြစ်သွားခြင်း။
-3. **Shared Utilities:** Team တစ်ခုလုံး ပူးတွဲ သုံးနိုင်သော Common Tools (ဥပမာ - Phone Formatter, Currency Converter, Custom Email Sender) များ ဖန်တီးနိုင်ခြင်း။
+1. **Maintainability (ပြင်ဆင်ရ လွယ်ခြင်း):** Logic ပြောင်းဖို့ လိုလာရင် Sub-Workflow တစ်ခုတည်းမှာ ပြင်လိုက်ရုံနဲ့ ချိတ်သုံးထားတဲ့ Workflow အားလုံးမှာ အလိုအလျောက် ပြောင်းသွားပါတယ်။
+2. **Clean Canvas (သပ်ရပ်တဲ့ Workflow):** Parent Workflow ထဲမှာ Node တွေ အများကြီး ပွမနေဘဲ ရှင်းရှင်းလင်းလင်း ဖြစ်သွားပါတယ်။
+3. **Shared Utilities:** Team တစ်ခုလုံး အတူသုံးနိုင်တဲ့ Common Tools (ဥပမာ - Phone Formatter, Currency Converter, Custom Email Sender) တွေ ဖန်တီးထားနိုင်ပါတယ်။

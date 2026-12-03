@@ -42,7 +42,7 @@ fruits.insert(1, "Grape")      # Index 1 မှာ ထည့်
 
 # ဖျက်ခြင်း
 fruits.remove("Banana")        # တန်ဖိုးနဲ့ ရှာဖျက်
-popped = fruits.pop()          # နောက်ဆုံးကောင် ဖြုတ်ထုတ်
+popped = fruits.pop()          # နောက်ဆုံး Item ကို ဖြုတ်ထုတ်
 fruits.pop(0)                  # Index နဲ့ ဖျက်
 
 # စစ်ဆေးခြင်း
@@ -86,7 +86,7 @@ print(all(s >= 60 for s in scores))   # True  (အကုန် 60+ လား?)
 
 ## ၂. Dictionaries (အဘိဓာန်များ)
 
-Dictionary က Data တွေကို **Key-Value (ကုဒ်-တန်ဖိုး)** အတွဲနဲ့ `{}` ထဲ သိမ်းပါတယ်။ Key ကို သုံးပြီး Value ကို ချက်ချင်း ရနိုင်ပါတယ်:
+Dictionary က Data တွေကို **Key-Value** အတွဲနဲ့ `{}` ထဲ သိမ်းပါတယ်။ Key ကို သုံးပြီး Value ကို ချက်ချင်း ရှာယူနိုင်ပါတယ်:
 
 ```python
 student = {
@@ -100,7 +100,7 @@ student = {
 print(student["name"])    # Aung Aung
 
 # ✅ Safe Access — Key မရှိရင် Default ပြန်ပေး (.get() ကိုသုံးပါ)
-print(student.get("phone", "မသိ"))  # မသိ  (phone key မရှိသောကြောင့်)
+print(student.get("phone", "မသိ"))  # မသိ  (phone key မရှိတဲ့အတွက်)
 print(student.get("name", ""))       # Aung Aung
 
 # Update / Add
@@ -201,7 +201,7 @@ print(numbers)   # {1, 2, 3, 4, 5}  (Duplicate တွေကို အလို�
 numbers.add(6)
 numbers.remove(3)
 
-# Set Operations (သင်္ချာ Set ကဲ့သို့)
+# Set Operations (သင်္ချာ Set တွေလိုပဲ)
 a = {1, 2, 3, 4}
 b = {3, 4, 5, 6}
 print(a & b)    # {3, 4}       (နှစ်ဘက်လုံးမှာပါတာ — Intersection)
@@ -228,19 +228,19 @@ if role in valid_users:
 - **List** — ဆိုင်မှာ မှာထားတဲ့ ဟင်းစာရင်းများ (အစဉ်လိုက်၊ ထပ်ဝယ်လည်း ရတယ်)
 - **Dict** — Customer Profile (ဖုန်းနံပါတ်နဲ့ နာမည် တွဲထားတာ)
 - **Tuple** — GPS Location (ရန်ကုန်ရဲ့ Latitude/Longitude — ပြောင်းလို့မရ)
-- **Set** — တက်ထားတဲ့ကျောင်းသားများ (ထပ်တူ မဖြစ်နိုင်ပါ)
+- **Set** — သင်တန်းတက်နေတဲ့ ကျောင်းသားစာရင်း (တစ်ယောက်တည်းကို ၂ ခါ ထပ်မထည့်ပါ)
 </Aside>
 
 ---
 
 ## ဘယ် Data Structure ကို ဘယ်အချိန် ရွေးမလဲ?
 
-| Data Structure | ရွေးချယ်သင့်သောအချိန် | ဥပမာ |
+| Data Structure | ရွေးချယ်သင့်တဲ့အချိန် | ဥပမာ |
 |---|---|---|
-| **List** | အစဉ်လိုက် ဖြစ်ရမယ်၊ ပြင်ရမယ်၊ ထပ်တဲ့တန်ဖိုး ပါနိုင်တယ် | မှာထားသော Items, ကျောင်းသားစာရင်း |
+| **List** | အစဉ်လိုက် ဖြစ်ရမယ်၊ ပြင်ရမယ်၊ ထပ်တဲ့တန်ဖိုး ပါနိုင်တယ် | မှာထားတဲ့ Items, ကျောင်းသားစာရင်း |
 | **Dict** | Key-Value တွဲနဲ့ ရှာနိုင်ရမယ် | User Profile, Settings Config |
 | **Tuple** | ပြောင်းလဲမှာ မဟုတ်တဲ့တန်ဖိုး | GPS Coordinates, RGB |
-| **Set** | Unique တန်ဖိုးသာ၊ Duplicate မလိုဘူး | Login Sessions, Tag List |
+| **Set** | Unique တန်ဖိုးသာ၊ Duplicate မလိုဘူး | Unique Tags, တက်ရောက်သူစာရင်း |
 
 ---
 
@@ -264,5 +264,5 @@ empty_set  = set() # ← Set  (မှန်ပါတယ်) — {} မသုံ�
 ```
 
 <Aside title="နောက်တစ်ဆင့်">
-Data Structures ကို ကောင်းကောင်းသိပြီဆိုရင်တော့ **Module 4.5 — Comprehensions** မှာ ဒီ Data Structures တွေကို Python Style နဲ့ ပိုမြန်ပိုတိုစွာ ကိုင်တွယ်နည်း ဆက်လက် သင်ကြားပေးသွားပါမယ်!
+Data Structures ကို ကောင်းကောင်းသိပြီဆိုရင်တော့ **Module 4.5 — Comprehensions** မှာ ဒီ Data Structures တွေကို Python Style နဲ့ ပိုမြန်ပိုတိုစွာ ကိုင်တွယ်နည်း ဆက်လေ့လာသွားပါမယ်!
 </Aside>

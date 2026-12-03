@@ -1,38 +1,38 @@
 ---
 title: "Fourth Normal Form (4NF)"
-description: "Normalization ၏ စတုတ္ထအဆင့် (4NF) နှင့် Multi-valued Dependency"
+description: "Normalization ရဲ့ စတုတ္ထအဆင့် (4NF) နဲ့ Multi-valued Dependency"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  Database တွင် အတွေ့ရ အနည်းသော်လည်း စနစ်ကျသော Architecture အတွက် အရေးပါသည့် **Fourth Normal Form (4NF)** နှင့် **Multi-valued Dependency (MVD)** ဖယ်ရှားနည်းကို လေ့လာသွားကြပါမယ်။
+  Database မှာ ကြုံရတာ နည်းပေမဲ့ သပ်ရပ်တဲ့ Architecture အတွက် အရေးပါတဲ့ **Fourth Normal Form (4NF)** နဲ့ **Multi-valued Dependency (MVD)** ဖယ်ရှားနည်းကို လေ့လာသွားပါမယ်။
 </Aside>
 
-## 4NF ၏ မဖြစ်မနေ စည်းမျဉ်း ၂ ခု
+## 4NF ရဲ့ မဖြစ်မနေ စည်းမျဉ်း ၂ ခု
 
-Table တစ်ခုသည် Fourth Normal Form (4NF) အဆင့်သို့ ရောက်ရှိရန် အောက်ပါ စည်းမျဉ်း ၂ ခုနှင့် ကိုက်ညီရပါမည်:
+Table တစ်ခု 4NF အဆင့် ရောက်ဖို့ အောက်က စည်းမျဉ်း ၂ ခုနဲ့ ကိုက်ညီရပါမယ်:
 
-1. **BCNF အဆင့် ပြီးမြောက်ပြီးသား ဖြစ်ရမည်။**
+1. **BCNF အဆင့် ပြီးမြောက်ပြီးသား ဖြစ်ရမယ်။**
 2. **No Multi-valued Dependency (MVD):**
-   Table ထဲတွင် အပြန်အလှန် မသက်ဆိုင်သော Multi-valued Dependencies (မတူညီသော Independent Multi-valued Attributes) များ ကိန်းဝပ် မနေရပါ။
+   Table တစ်ခုတည်းထဲမှာ အချင်းချင်း မသက်ဆိုင်တဲ့ Multi-valued Data အတွဲတွေ (တစ်ခုချင်းစီမှာ တန်ဖိုး အများကြီး ရှိနေပြီး တစ်ခုနဲ့တစ်ခု ဆက်စပ်မှု မရှိတဲ့ Column တွေ) ရောထည့်မထားရပါဘူး။
 
 ## Multi-valued Dependency ဆိုတာ ဘာလဲ?
 
-**Multi-valued Dependency (MVD)** ဆိုသည်မှာ Primary Key တစ်ခုနှင့် ဆက်စပ်နေသော Independent Multi-valued Attributes အစုအဝေး ၂ ခု သို့မဟုတ် ၂ ခုထက်ပို၍ ပါဝင်နေသော်လည်း၊ အဆိုပါ Attributes ဦးစီး အစုအဝေးများ အချင်းချင်းမူ ဘာမျှ တိုက်ရိုက် မသက်ဆိုင်ဘဲ ကင်းလွတ်နေသည့် အခြေအနေမျိုး ဖြစ်ပါတယ်။
+**Multi-valued Dependency (MVD)** ဆိုတာ Primary Key တစ်ခုတည်းနဲ့ ဆိုင်နေတဲ့ တန်ဖိုးများစွာပါတဲ့ Column ၂ ခု (ဒါမှမဟုတ် ၂ ခုထက်ပို) ရှိနေပြီး၊ အဲဒီ Column တွေ အချင်းချင်းကျတော့ ဘာမှ တိုက်ရိုက် မဆိုင်ဘဲ သီးခြားစီ ဖြစ်နေတဲ့ အခြေအနေပါ။
 
-MVD ကို သင်္ကေတအားဖြင့် `A ->> B` ဟု ရေးသားကြပါတယ်။
+MVD ကို သင်္ကေတအနေနဲ့ `A ->> B` လို့ ရေးပါတယ်။
 
 ---
 
 ## 4NF လိုအပ်လာပုံ (လက်တွေ့ ဥပမာ)
 
-ဝန်ထမ်းများ၏ ကျွမ်းကျင်မှု (Skills) နှင့် ပြောဆိုနိုင်သော ဘာသာစကား (Languages) များကို သိမ်းဆည်းထားသည့် Table ကို ကြည့်ပါမည်:
+ဝန်ထမ်းတွေရဲ့ ကျွမ်းကျင်မှု (Skills) နဲ့ ပြောတတ်တဲ့ ဘာသာစကား (Languages) တွေကို သိမ်းထားတဲ့ Table တစ်ခုကို ကြည့်ရအောင်:
 
 **Business Rules:**
-- ဝန်ထမ်းတစ်ဦးတွင် Skill များစွာ ရှိနိုင်သည်။
-- ဝန်ထမ်းတစ်ဦးတွင် ပြောဆိုနိုင်သော Language များစွာ ရှိနိုင်သည်။
-- သို့သော် Skill နှင့် Language အချင်းချင်းသည် သီးခြား ကင်းလွတ်နေသည် (ဥပမာ - Python တတ်မြောက်ခြင်းနှင့် French စကားပြောတတ်ခြင်းသည် သီးခြားကင်းလွတ်ပါသည်)။
+- ဝန်ထမ်းတစ်ယောက်မှာ Skill အများကြီး ရှိနိုင်တယ်။
+- ဝန်ထမ်းတစ်ယောက်မှာ ပြောတတ်တဲ့ Language အများကြီး ရှိနိုင်တယ်။
+- ဒါပေမဲ့ Skill နဲ့ Language အချင်းချင်းက ဘာမှ မဆိုင်ပါဘူး (ဥပမာ - Python တတ်တာနဲ့ French ပြောတတ်တာက သီးခြားစီပါ)။
 
 | employee_id | skill | language |
 |:---:|:---:|:---:|
@@ -41,18 +41,18 @@ MVD ကို သင်္ကေတအားဖြင့် `A ->> B` ဟု ရ
 | 101 | Design | English |
 | 101 | Design | French |
 
-**ဒီ Table တွင်:**
-- Primary Key သည် **`(employee_id, skill, language)`** ၃ ခုစလုံး ပေါင်းစပ်ထားသော Composite Primary Key ဖြစ်ပါတယ်။
-- Non-Key Column မပါဝင်သဖြင့် BCNF အဆင့် ရောက်ရှိနေပါတယ်။
+**ဒီ Table မှာ:**
+- Primary Key က **`(employee_id, skill, language)`** ၃ ခုလုံး ပေါင်းထားတဲ့ Composite Primary Key ဖြစ်ပါတယ်။
+- Non-Key Column မပါလို့ BCNF အဆင့် ရောက်နေပါပြီ။
 
-**ဖြစ်ပေါ်နေသော Redundancy ပြဿနာ:**
-Employee `101` သည် Skill အသစ် `Marketing` ထပ်မံ ရရှိလာပါက၊ သူပြောဆိုနိုင်သည့် Language ၂ မျိုး ရှိနေသဖြင့် Row ၂ ခု (`Marketing-English`, `Marketing-French`) ထပ်မံ ရေးသွင်းရပါတော့မည်။ ဒါဟာ **Multi-valued Dependency** ကြောင့် Data Redundancy ဖြစ်ပေါ်ရခြင်း ဖြစ်ပါတယ်။
+**ဖြစ်လာတဲ့ Redundancy ပြဿနာ:**
+Employee `101` က Skill အသစ် `Marketing` ထပ်တတ်လာရင် သူပြောတတ်တဲ့ Language ၂ မျိုး ရှိနေတဲ့အတွက် Row ၂ ကြောင်း (`Marketing-English`, `Marketing-French`) ထပ်ထည့်နေရပါတော့မယ်။ ဒါက **Multi-valued Dependency** ကြောင့် Data တွေ မလိုအပ်ဘဲ ထပ်ပွနေရတာပါ။
 
 ---
 
-## BCNF မှ 4NF သို့ ပြောင်းလဲခြင်း
+## BCNF ကနေ 4NF ဆီ ပြောင်းလဲခြင်း
 
-ဒီ ပြဿနာကို ဖြေရှင်းရန် အချင်းချင်း မသက်ဆိုင်သော Multi-valued Attributes များကို သီးသန့် Table နှင့် ခွဲထုတ်လိုက်ပါမည်။
+ဒီပြဿနာကို ဖြေရှင်းဖို့ အချင်းချင်း မဆိုင်တဲ့ Multi-valued Column တွေကို သီးသန့် Table တွေ ခွဲထုတ်လိုက်ပါမယ်:
 
 **Table 1: `employee_skills`**
 | employee_id | skill |
@@ -66,6 +66,6 @@ Employee `101` သည် Skill အသစ် `Marketing` ထပ်မံ ရရ�
 | 101 | English |
 | 101 | French |
 
-ယခုအခါ Skill အသစ် ထပ်မံ ရရှိပါက `employee_skills` Table တွင် Row တစ်ကြောင်းတည်းသာ ထည့်သွင်းရတော့မည် ဖြစ်ပါတယ်။
+အခုဆိုရင် Skill အသစ် တစ်ခု ထပ်ရလာရင် `employee_skills` Table မှာ Row တစ်ကြောင်းတည်း ထည့်ရုံနဲ့ ပြီးသွားပါပြီ။
 
-ဒီလို ခွဲထုတ်လိုက်သည့်အတွက် Data Redundancy ပြဿနာကို ဖြေရှင်းနိုင်သွားပြီး **Fourth Normal Form (4NF)** အဆင့်သို့ အောင်မြင်စွာ ရောက်ရှိသွားပြီ ဖြစ်ပါတယ်။
+ဒီလို ခွဲထုတ်လိုက်တဲ့အတွက် Data ထပ်နေတဲ့ ပြဿနာ ရှင်းသွားပြီး **Fourth Normal Form (4NF)** အဆင့်ကို အောင်မြင်စွာ ရောက်သွားပြီ ဖြစ်ပါတယ်။

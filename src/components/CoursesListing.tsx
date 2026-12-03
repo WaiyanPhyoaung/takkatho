@@ -66,7 +66,7 @@ export const coursesData: Course[] = [
     id: "html",
     title: "HTML",
     description:
-      "Web development အတွက် မရှိမဖြစ် အခြေခံ HTML ကို လွယ်လွယ်နဲ့ လေ့လာခြင်း",
+      "Web development အတွက် မရှိမဖြစ် အခြေခံ HTML ကို လွယ်လွယ်ကူကူ စတင်လေ့လာမယ်။",
     difficulty: "beginner",
     category: "Web Development",
     icon: "globe",
@@ -78,7 +78,7 @@ export const coursesData: Course[] = [
     id: "css",
     title: "CSS",
     description:
-      "Webpage များကို လှပအောင် ဒီဇိုင်းဆွဲခြင်း၊ Layout ချခြင်းနှင့် Responsive ဖြစ်အောင် ဖန်တီးခြင်း",
+      "Webpage တွေကို သပ်ရပ်လှပအောင် ဒီဇိုင်းဆွဲနည်း၊ Layout ချနည်းနဲ့ Responsive ဖြစ်အောင် ဖန်တီးနည်းတွေကို လေ့လာမယ်။",
     difficulty: "beginner",
     category: "Web Development",
     icon: "palette",
@@ -90,7 +90,7 @@ export const coursesData: Course[] = [
     id: "javascript",
     title: "Interactive JavaScript",
     description:
-      "Website များကို အသက်ဝင်လှုပ်ရှားစေရန် JavaScript ကို အခြေခံမှစ၍ လက်တွေ့ Project များဖြင့် လေ့လာခြင်း",
+      "Website တွေကို အသက်ဝင်လှုပ်ရှားစေဖို့ JavaScript ကို အခြေခံကနေ လက်တွေ့ Project တွေနဲ့ လေ့လာမယ်။",
     difficulty: "beginner",
     category: "Web Development",
     icon: "code",
@@ -102,7 +102,7 @@ export const coursesData: Course[] = [
     id: "dsa",
     title: "Data Structures & Algorithms",
     description:
-      "Brute force ကနေ Optimized thinking ကို ကူးပြောင်းကြမယ်။ Patterns တွေနဲ့ Visuals တွေကို သုံးပြီး လေ့လာကြမယ်။",
+      "Brute force ကနေ Optimized thinking ဆီ ကူးပြောင်းမယ်။ Patterns တွေနဲ့ Visuals တွေ သုံးပြီး လေ့လာကြမယ်။",
     difficulty: "intermediate",
     category: "Computer Science",
     icon: "trending",
@@ -114,7 +114,7 @@ export const coursesData: Course[] = [
     id: "python",
     title: "Python Programming",
     description:
-      "Python ကို အခြေခံမှစ၍ လွယ်ကူရှင်းလင်းစွာ လေ့လာခြင်း။ Variables, Loops, Functions မှစ၍ OOP အထိ ပါဝင်သည်။",
+      "Python ကို အခြေခံကနေ စပြီး လွယ်ကူရှင်းလင်းစွာ လေ့လာမယ်။ Variables, Loops, Functions ကနေ OOP အထိ ပါဝင်ပါတယ်။",
     difficulty: "beginner",
     category: "Programming",
     icon: "code",
@@ -126,7 +126,7 @@ export const coursesData: Course[] = [
     id: "java",
     title: "Java Programming",
     description:
-      "Java ကို အခြေခံမှစ၍ လွယ်ကူရှင်းလင်းစွာ လေ့လာခြင်း။ Syntax, OOP, Collections နှင့် Exception Handling များ ပါဝင်သည်။",
+      "Java ကို အခြေခံကနေ စပြီး လွယ်ကူရှင်းလင်းစွာ လေ့လာမယ်။ Syntax, OOP, Collections နဲ့ Exception Handling တွေ ပါဝင်ပါတယ်။",
     difficulty: "beginner",
     category: "Programming",
     icon: "code",
@@ -138,7 +138,7 @@ export const coursesData: Course[] = [
     id: "nodejs",
     title: "Node.js & Express",
     description:
-      "JavaScript ကို အသုံးပြု၍ Backend Server များ တည်ဆောက်ခြင်း။ File System, API နှင့် Express.js အကြောင်းများ ပါဝင်သည်။",
+      "JavaScript ကို သုံးပြီး Backend Server တွေ တည်ဆောက်မယ်။ File System, REST API နဲ့ Express.js အကြောင်းတွေ ပါဝင်ပါတယ်။",
     difficulty: "intermediate",
     category: "Web Development",
     icon: "database",
@@ -150,7 +150,7 @@ export const coursesData: Course[] = [
     id: "typescript",
     title: "TypeScript Programming",
     description:
-      "JavaScript ကို Type System ဖြင့် ပိုမိုခိုင်မာအောင် တည်ဆောက်ခြင်း။ Interfaces, Generics နှင့် Advanced Types များ ပါဝင်သည်။",
+      "JavaScript ကို Type System နဲ့ ပိုမိုခိုင်မာအောင် တည်ဆောက်မယ်။ Interfaces, Generics နဲ့ Advanced Types တွေ ပါဝင်ပါတယ်။",
     difficulty: "intermediate",
     category: "Programming",
     icon: "code",
@@ -162,7 +162,7 @@ export const coursesData: Course[] = [
     id: "golang",
     title: "Golang Programming",
     description:
-      "Google မှ ဖန်တီးထားသော Go Language ကို အခြေခံမှစ၍ Concurrency နှင့် REST API တည်ဆောက်ခြင်းအထိ လေ့လာခြင်း။",
+      "Google က ဖန်တီးထားတဲ့ Go Language ကို အခြေခံကနေ Concurrency နဲ့ REST API တည်ဆောက်နည်းအထိ လေ့လာမယ်။",
     difficulty: "intermediate",
     category: "Programming",
     icon: "code",
@@ -174,7 +174,7 @@ export const coursesData: Course[] = [
     id: "advanced-css",
     title: "Advanced CSS",
     description:
-      "Modern CSS Features, Logic, Layouts နှင့် Architecture များကို နက်နက်နဲနဲ လေ့လာခြင်း",
+      "Modern CSS Features, Logic, Layouts နဲ့ Architecture တွေကို နက်နက်နဲနဲ လေ့လာမယ်။",
     difficulty: "advanced",
     category: "Web Development",
     icon: "palette",
@@ -186,7 +186,7 @@ export const coursesData: Course[] = [
     id: "sql-course",
     title: "SQL အခြေခံ (SQL Masterclass)",
     description:
-      "Database များနှင့် စကားပြောဆိုရန်၊ ဒေတာများ ထိန်းချုပ်ရန်နှင့် တည်ဆောက်ရန် မရှိမဖြစ်လိုအပ်သော SQL ကို အလွယ်ကူဆုံး လေ့လာခြင်း",
+      "Database တွေနဲ့ ချိတ်ဆက်မေးမြန်းဖို့၊ Data တွေ စီမံခန့်ခွဲဖို့ မရှိမဖြစ် လိုအပ်တဲ့ SQL ကို အလွယ်ကူဆုံး လေ့လာမယ်။",
     difficulty: "beginner",
     category: "Database",
     icon: "database",
@@ -198,7 +198,7 @@ export const coursesData: Course[] = [
     id: "websocket",
     title: "WebSocket နည်းပညာ",
     description:
-      "Real-time communication အတွက် WebSocket နည်းပညာကို အခြေခံမှ အဆင့်မြင့်သဘောတရားများအထိ လေ့လာခြင်း",
+      "Real-time communication အတွက် WebSocket နည်းပညာကို အခြေခံကနေ အဆင့်မြင့်သဘောတရားတွေအထိ လေ့လာမယ်။",
     difficulty: "intermediate",
     category: "Web Development",
     icon: "rocket",
@@ -209,7 +209,7 @@ export const coursesData: Course[] = [
   {
     id: "advanced-typescript",
     title: "Advanced TypeScript",
-    description: "TypeScript ၏ အဆင့်မြင့်သဘောတရားများကို နက်နက်နဲနဲ လေ့လာခြင်း",
+    description: "TypeScript ရဲ့ အဆင့်မြင့်သဘောတရားတွေကို နက်နက်နဲနဲ လေ့လာမယ်။",
     difficulty: "advanced",
     category: "Programming",
     icon: "code",
@@ -221,7 +221,7 @@ export const coursesData: Course[] = [
     id: "git-course",
     title: "Git Version Control",
     description:
-      "Codes အပြောင်းအလဲများကို စနစ်တကျ စီမံခန့်ခွဲခြင်းနှင့် Teamwork အတွက် မရှိမဖြစ်လိုအပ်သော Git ကို လေ့လာခြင်း",
+      "Code အပြောင်းအလဲတွေကို စနစ်တကျ မှတ်တမ်းတင်ထိန်းချုပ်နည်းနဲ့ Teamwork အတွက် မရှိမဖြစ် Git ကို လေ့လာမယ်။",
     difficulty: "beginner",
     category: "Development Tools",
     icon: "git",
@@ -233,7 +233,7 @@ export const coursesData: Course[] = [
     id: "web-performance",
     title: "Web Performance",
     description:
-      "Website တစ်ခု၏ စွမ်းဆောင်ရည်မြှင့်တင်ခြင်းနှင့် အမြန်နှုန်းတိုးမြှင့်ခြင်းဆိုင်ရာ နည်းပညာများကို လေ့လာခြင်း",
+      "Website တစ်ခုရဲ့ စွမ်းဆောင်ရည် မြှင့်တင်နည်းနဲ့ မြန်နှုန်းတိုးမြှင့်ခြင်းဆိုင်ရာ နည်းပညာတွေကို လေ့လာမယ်။",
     difficulty: "intermediate",
     category: "Web Development",
     icon: "zap",
@@ -245,7 +245,7 @@ export const coursesData: Course[] = [
     id: "software-architecture",
     title: "Software Architecture",
     description:
-      "Software system တစ်ခုကို ခွဲခြားတည်ဆောက်နည်း၊ maintainable, scalable, reliable ဖြစ်အောင် တည်ဆောက်မှုကို လေ့လာခြင်း",
+      "Software system တစ်ခုကို စနစ်တကျ ခွဲခြားတည်ဆောက်နည်း၊ maintainable, scalable, reliable ဖြစ်အောင် ဒီဇိုင်းဆွဲနည်းကို လေ့လာမယ်။",
     difficulty: "advanced",
     category: "System Design",
     icon: "users",
@@ -257,7 +257,7 @@ export const coursesData: Course[] = [
     id: "relational-database",
     title: "Relational Database",
     description:
-      "Database design principles မှ SQL queries များအထိ၊ data ကို စနစ်တကျ သိမ်းဆည်းခြင်းနှင့် စီမံခန့်ခွဲခြင်းဆိုင်ရာ နည်းပညာများကို လေ့လာခြင်း",
+      "Database design principles ကနေ SQL queries တွေအထိ၊ Data ကို စနစ်တကျ သိမ်းဆည်းစီမံနည်းတွေကို လေ့လာမယ်။",
     difficulty: "intermediate",
     category: "Database",
     icon: "database",
@@ -269,7 +269,7 @@ export const coursesData: Course[] = [
     id: "frontend-architecture",
     title: "Frontend Architecture Patterns",
     description:
-      "Frontend application များကို စနစ်တကျ ဒီဇိုင်းဆွဲခြင်း၊ scalable နှင့် maintainable ဖြစ်အောင် တည်ဆောက်ခြင်းဆိုင်ရာ နည်းပညာများကို လေ့လာခြင်း",
+      "Frontend application တွေကို စနစ်တကျ ဒီဇိုင်းဆွဲပြီး scalable နဲ့ maintainable ဖြစ်အောင် တည်ဆောက်နည်းတွေကို လေ့လာမယ်။",
     difficulty: "intermediate",
     category: "Web Development",
     icon: "code",
@@ -281,7 +281,7 @@ export const coursesData: Course[] = [
     id: "ai-proficiency",
     title: "AI Proficiency for Developers",
     description:
-      "Developer များအတွက် AI နည်းပညာများကို အခြေခံမှစ၍ လက်တွေ့လုပ်ငန်းခွင်အသုံးချနိုင်သည်အထိ လေ့လာခြင်း",
+      "Developer တွေအတွက် AI နည်းပညာတွေကို အခြေခံကနေ လက်တွေ့လုပ်ငန်းခွင်မှာ ထိထိရောက်ရောက် အသုံးချနိုင်တဲ့အထိ လေ့လာမယ်။",
     difficulty: "intermediate",
     category: "Artificial Intelligence",
     icon: "sparkles",
@@ -293,7 +293,7 @@ export const coursesData: Course[] = [
     id: "n8n-course",
     title: "n8n Workflow Automation",
     description:
-      "Code မရေးဘဲ Apps, APIs, Services တွေကို ချိတ်ဆက်ပြီး Task တွေကို အလိုအလျောက် လုပ်ဆောင်ပေးနိုင်သော n8n Automation Tool ကို အခြေခံမှ လေ့လာခြင်း",
+      "Code အများကြီး မရေးဘဲ Apps, APIs, Services တွေကို ချိတ်ဆက်ပြီး အလုပ်တွေကို အလိုအလျောက် လုပ်ပေးနိုင်တဲ့ n8n Automation Tool ကို အခြေခံကနေ လေ့လာမယ်။",
     difficulty: "beginner",
     category: "Automation",
     icon: "zap",
@@ -305,7 +305,7 @@ export const coursesData: Course[] = [
     id: "docker",
     title: "Docker & Containerization",
     description:
-      "Containers vs VMs၊ Dockerfile ရေးဆွဲခြင်း၊ Docker Compose ဖြင့် Multi-container စနစ်များနှင့် Production Best Practices များ",
+      "Containers vs VMs၊ Dockerfile ရေးနည်း၊ Docker Compose နဲ့ Multi-container စနစ်တွေနဲ့ Production Best Practices တွေကို လေ့လာမယ်။",
     difficulty: "intermediate",
     category: "DevOps",
     icon: "rocket",
@@ -316,7 +316,7 @@ export const coursesData: Course[] = [
   {
     id: "react-typescript",
     title: "React + TypeScript Foundations",
-    description: "React components, state, forms နှင့် API data ကို TypeScript ဖြင့် သုံးပြီး အသုံးစရိတ်မှတ်တမ်း app တည်ဆောက်ပါ။",
+    description: "React components, state, forms နဲ့ API data တွေကို TypeScript နဲ့ တွဲသုံးပြီး အသုံးစရိတ်မှတ်တမ်း web app တစ်ခု တည်ဆောက်မယ်။",
     difficulty: "intermediate",
     category: "Web Development",
     icon: "code",
@@ -328,7 +328,7 @@ export const coursesData: Course[] = [
     id: "nextjs",
     title: "Next.js Full-Stack App Router",
     description:
-      "React Server Components (RSC)၊ Server Actions၊ App Router File-system Routing နှင့် Vercel Deployment အပြည့်အစုံ",
+      "React Server Components (RSC)၊ Server Actions၊ App Router File-system Routing နဲ့ Vercel Deployment အပြည့်အစုံကို လေ့လာမယ်။",
     difficulty: "intermediate",
     category: "Web Development",
     icon: "code",
@@ -340,7 +340,7 @@ export const coursesData: Course[] = [
     id: "mongodb-course",
     title: "MongoDB NoSQL အခြေခံ",
     description:
-      "Document-based NoSQL database တစ်ခုဖြစ်သည့် MongoDB ၏ အခြေခံသဘောတရားများ၊ CRUD လုပ်ဆောင်ချက်များနှင့် Atlas Cloud ချိတ်ဆက်ခြင်း",
+      "Document-based NoSQL database တစ်ခုဖြစ်တဲ့ MongoDB ရဲ့ အခြေခံသဘောတရားတွေ၊ CRUD လုပ်ဆောင်ချက်တွေနဲ့ Atlas Cloud ချိတ်ဆက်နည်းကို လေ့လာမယ်။",
     difficulty: "beginner",
     category: "Database",
     icon: "database",
@@ -352,7 +352,7 @@ export const coursesData: Course[] = [
     id: "linux-devops",
     title: "Linux, Cloud VPS & DevOps",
     description:
-      "Ubuntu Server စီမံခန့်ခွဲခြင်း၊ SSH Security၊ Systemd Services၊ Nginx Reverse Proxy၊ SSL နှင့် GitHub Actions CI/CD Auto-deployment",
+      "Ubuntu Server စီမံနည်း၊ SSH Security၊ Systemd Services၊ Nginx Reverse Proxy၊ SSL နဲ့ GitHub Actions CI/CD Auto-deployment တွေကို လေ့လာမယ်။",
     difficulty: "intermediate",
     category: "DevOps",
     icon: "zap",
@@ -364,7 +364,7 @@ export const coursesData: Course[] = [
     id: "python-datascience",
     title: "Python Data Science & Web Scraping",
     description:
-      "NumPy, Pandas Data Cleaning, Matplotlib Visualization, BeautifulSoup, Playwright Browser Automation နှင့် Telegram Price Tracker Bot တည်ဆောက်ခြင်း",
+      "NumPy, Pandas Data Cleaning, Matplotlib Visualization, BeautifulSoup, Playwright Browser Automation နဲ့ Telegram Price Tracker Bot တည်ဆောက်နည်း။",
     difficulty: "intermediate",
     category: "Data Science & Automation",
     icon: "trending",
@@ -376,7 +376,7 @@ export const coursesData: Course[] = [
     id: "ai-agents",
     title: "Modern AI Agents & LLM Engineering",
     description:
-      "LLM APIs, Structured Outputs, Function Calling, Embeddings, ChromaDB Vector Search, RAG Memory နှင့် Multi-Agent Production Systems တည်ဆောက်ခြင်း",
+      "LLM APIs, Structured Outputs, Function Calling, Embeddings, ChromaDB Vector Search, RAG Memory နဲ့ Multi-Agent Production Systems တည်ဆောက်နည်း။",
     difficulty: "intermediate",
     category: "Artificial Intelligence",
     icon: "sparkles",
@@ -747,7 +747,7 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
                   No courses found
                 </CardTitle>
                 <CardDescription className="text-lg max-w-lg mx-auto leading-relaxed">
-                  ရှာဖွေမှုနှင့် ကိုက်ညီသော သင်တန်း မတွေ့ပါ။ Python၊ React၊ Git သို့မဟုတ် SQL ကဲ့သို့ နည်းပညာအမည်ကို စမ်းရှာပါ။ စစ်ထုတ်မှုများကို ရှင်းပြီး သင်တန်း {coursesData.length} ခုလုံးကိုလည်း ကြည့်နိုင်ပါသည်။
+                  ရှာဖွေမှုနဲ့ ကိုက်ညီတဲ့ Course မတွေ့ပါဘူး။ Python၊ React၊ Git ဒါမှမဟုတ် SQL လို နည်းပညာနာမည်တွေနဲ့ စမ်းရှာကြည့်ပါ။ Filter တွေကို ရှင်းပြီး Course {coursesData.length} ခုလုံးကိုလည်း ပြန်ကြည့်နိုင်ပါတယ်။
                 </CardDescription>
               </div>
 

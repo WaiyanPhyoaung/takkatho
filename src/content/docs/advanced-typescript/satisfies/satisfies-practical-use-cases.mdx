@@ -64,7 +64,7 @@ const guestPermissions = {
 export const array = `
 type Color = "red" | "green" | "blue" | {custom: string};
 
-// Array အတွက် satisfies အသုံးပြုခြင်း
+// Array အတွက် satisfies သုံးခြင်း
 const primaryPalette = [
   "red",
   "green",
@@ -104,13 +104,13 @@ userJourney.forEach(step => {
 
 ## Configuration Objects
 
-Configuration ဆိုတာ Application တစ်ခုလုံးရဲ့ Settings တွေကို စုစည်းထားတဲ့ Object တွေပါ။ ဥပမာ - Website ရဲ့ Theme (အရောင်) တွေ၊ Fonts တွေ၊ အကွာအဝေး (Padding) တွေ စသဖြင့်ပေါ့။ ဒီလို ရှုပ်ထွေးတဲ့ Settings တွေကို စီမံခန့်ခွဲတဲ့အခါ `satisfies` က အရမ်း အသုံးဝင်ပါတယ်။ သူက Object ရဲ့ ပုံစံ မှန်ကန်အောင် ထိန်းချုပ်ပေးရုံသာမကဘဲ၊ Setting တစ်ခုချင်းစီရဲ့ အသေးစိတ် အချက်အလက် (Specificity) တွေကိုပါ မပျောက်ပျက်စေဘဲ လုံလုံခြုံခြုံ ပြန်လည် ထုတ်ယူ သုံးစွဲလို့ရအောင် ကူညီပေးပါတယ်။
+Configuration ဆိုတာ Application တစ်ခုလုံးရဲ့ Settings တွေကို စုစည်းထားတဲ့ Object တွေပါ။ ဥပမာ - Website ရဲ့ Theme (အရောင်) တွေ၊ Fonts တွေ၊ အကွာအဝေး (Padding) တွေ စသဖြင့်ပေါ့။ ဒီလို ရှုပ်ထွေးတဲ့ Settings တွေကို စီမံခန့်ခွဲတဲ့အခါ `satisfies` က အရမ်း အသုံးဝင်ပါတယ်။ သူက Object ရဲ့ ပုံစံ မှန်ကန်အောင် ထိန်းချုပ်ပေးရုံတင်မကဘဲ Setting တစ်ခုချင်းစီရဲ့ အသေးစိတ် အချက်အလက် (Specificity) တွေကိုပါ မပျောက်ပျက်စေဘဲ လုံလုံခြုံခြုံ ပြန်ထုတ်သုံးလို့ရအောင် ကူညီပေးပါတယ်။
 
 <Code lang="typescript" code={configuration} title="config.ts" />
 
 ### `satisfies` ရဲ့ အကျိုးကျေးဇူးများ
 
-၁။ စစ်ဆေးပေးခြင်း (Validation): `myAppTheme` Object ဟာ `AppTheme` ဆိုတဲ့ ကြိုတင် သတ်မှတ်ထားတဲ့ ပုံစံ (Interface) နဲ့ ကိုက်ညီရဲ့လား ဆိုတာကို `satisfies` က အသေအချာ စစ်ဆေးပေးပါတယ်။
+၁။ စစ်ဆေးပေးခြင်း (Validation): `myAppTheme` Object ဟာ `AppTheme` ဆိုတဲ့ ကြိုသတ်မှတ်ထားတဲ့ ပုံစံ (Interface) နဲ့ ကိုက်ညီရဲ့လား ဆိုတာကို `satisfies` က အသေအချာ စစ်ဆေးပေးပါတယ်။
 
 - `activeTheme` နေရာမှာ `"blue"` လို့ ထည့်မိရင် Error တက်ပါမယ်။
 - `button.padding` နေရာမှာ Number မဟုတ်ဘဲ String (`"10px"`) သွားထည့်မိရင်လည်း Error တက်ပါမယ်။
@@ -120,14 +120,14 @@ Configuration ဆိုတာ Application တစ်ခုလုံးရဲ့ S
 
 <Code lang="typescript" code={benefits} title="config.ts" />
 
-## Keys တွေ အတိအကျ သိထားတဲ့ Objects တွေ (ဒါမှမဟုတ် Dictionaries တွေ) ကို အသုံးပြုခြင်း
+## Keys တွေ အတိအကျ သိထားတဲ့ Objects တွေ (ဒါမှမဟုတ် Dictionaries တွေ) ကို သုံးခြင်း
 
-Objects တွေကို Key-Value Pairs တွေ စုစည်းထားတဲ့ Dictionary လိုမျိုး အသုံးပြုရတဲ့ အခါမျိုးမှာလည်း `satisfies` က အရမ်း အသုံးဝင်ပါတယ်။ သတ်မှတ်ထားတဲ့ Keys တွေ အကုန်လုံး ပါဝင်ရဲ့လား၊ Values တွေရဲ့ Type ကကော မှန်ကန်ရဲ့လား ဆိုတာ သေချာအောင် လုပ်ပေးနိုင်ပါတယ်။ ဒီလို သုံးတဲ့အတွက် Object တစ်ခုလုံးကို ပြည့်စုံစွာ စစ်ဆေးနိုင်သလို၊ လိုအပ်တဲ့ Property တွေကိုလည်း အတိအကျ ခေါ်သုံးလို့ ရသွားပါတယ်။
+Objects တွေကို Key-Value Pairs တွေ စုစည်းထားတဲ့ Dictionary လိုမျိုး သုံးရတဲ့ အခါမျိုးမှာလည်း `satisfies` က အရမ်း အသုံးဝင်ပါတယ်။ သတ်မှတ်ထားတဲ့ Keys တွေ အကုန် ပါဝင်ရဲ့လား၊ Values တွေရဲ့ Type ကကော မှန်ရဲ့လား ဆိုတာ သေချာအောင် လုပ်ပေးနိုင်ပါတယ်။ ဒီလို သုံးတဲ့အတွက် Object တစ်ခုလုံးကို ပြည့်စုံစွာ စစ်ဆေးနိုင်သလို လိုအပ်တဲ့ Property တွေကိုလည်း အတိအကျ ခေါ်သုံးလို့ ရသွားပါတယ်။
 
 <Code lang="typescript" code={dictionary} title="permission.ts" />
 
-## Array / Tuple တစ်ခုမှာ ခွင့်ပြုထားတဲ့ Types တွေပဲ ပါဝင်ကြောင်း သေချာစေခြင်း
+## Array / Tuple တစ်ခုမှာ ခွင့်ပြုထားတဲ့ Types တွေပဲ ပါကြောင်း သေချာစေခြင်း
 
-အရောင်တွေကို အစဉ်လိုက် စီစဉ်ထားတဲ့ Palettes တွေ၊ သို့မဟုတ် အဆင့်ဆင့် အလုပ်လုပ်ရမယ့် ခိုင်းစေချက် (Commands) စာရင်းတွေ လိုမျိုး Array တွေ တည်ဆောက်တဲ့ နေရာတွေမှာလည်း `satisfies` ကို ထိရောက်စွာ အသုံးပြုနိုင်ပါတယ်။
+အရောင်တွေကို အစဉ်လိုက် စီစဉ်ထားတဲ့ Palettes တွေ၊ ဒါမှမဟုတ် အဆင့်ဆင့် အလုပ်လုပ်ရမယ့် ခိုင်းစေချက် (Commands) စာရင်းတွေ လိုမျိုး Array တွေ တည်ဆောက်တဲ့ နေရာတွေမှာလည်း `satisfies` ကို ထိရောက်စွာ သုံးနိုင်ပါတယ်။
 
 <Code lang="typescript" code={array} title="palette.ts" />

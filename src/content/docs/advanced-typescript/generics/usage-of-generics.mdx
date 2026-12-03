@@ -19,7 +19,7 @@ let stringArray = wrapInArray("World"); // "World" ဆိုတဲ့ string က
 console.log(stringArray); // Output: ["World"]
 
 let userObject = { id: 1, name: "Admin" };
-let userArray = wrapInArray(userObject); // { id: number; name: string; } ဆိုတဲ့ Object ထည့်လိုက်တော့ T က အဲ့ဒီ Object Type ဖြစ်သွားတယ်၊ ပြန်ထွက်တဲ့ Type က အဲ့ဒီ Object Type ရဲ့ array[] ဖြစ်သွားတယ်
+let userArray = wrapInArray(userObject); // { id: number; name: string; } ဆိုတဲ့ Object ထည့်လိုက်တော့ T က အဲဒီ Object Type ဖြစ်သွားတယ်၊ ပြန်ထွက်တဲ့ Type က အဲဒီ Object Type ရဲ့ array[] ဖြစ်သွားတယ်
 console.log(userArray); // Output: [{ id: 1, name: "Admin" }]
 `;
 
@@ -82,7 +82,7 @@ class Stack<ElementType> {
   }
 }
 
-// အခု ဒီ Generic Stack Class ကို အသုံးပြုပြီး Stack Object တွေ ဖန်တီးကြည့်မယ်
+// အခု ဒီ Generic Stack Class ကို သုံးပြီး Stack Object တွေ ဖန်တီးကြည့်မယ်
 
 // number တွေပဲ ထည့်လို့ရမယ့် Stack တစ်ခု ဖန်တီးမယ်
 let numberStack = new Stack<number>(); // Stack<number> လို့ သတ်မှတ်လိုက်တော့ ElementType ဟာ number လုံးလုံး ဖြစ်သွားပြီ
@@ -107,12 +107,12 @@ console.log(lastString); // Output: "second"
 
 ## Generic Functions
 
-Generics တွေက အရှေ့မှာ ပြောခဲ့တဲ့ `identity` Function လိုမျိုး ရိုးရှင်းတာတွေ တင်မကပါဘူး။ တခြား ရှုပ်ထွေးတဲ့ Function အမျိုးမျိုးမှာလည်း သုံးလို့ရပါတယ်။ ဥပမာအနေနဲ့ Data တစ်ခုခုကို လက်ခံပြီး အဲ့ဒီ Data တစ်ခုတည်း ပါဝင်တဲ့ Array အသစ် တစ်ခု ပြန်ထုတ်ပေးမယ့် Function လေးတစ်ခု ရေးကြည့်ရအောင်။
+Generics တွေက အရှေ့မှာ ပြောခဲ့တဲ့ `identity` Function လိုမျိုး ရိုးရှင်းတာတွေ တင်မကပါဘူး။ တခြား ရှုပ်ထွေးတဲ့ Function အမျိုးမျိုးမှာလည်း သုံးလို့ရပါတယ်။ ဥပမာအနေနဲ့ Data တစ်ခုခုကို လက်ခံပြီး အဲဒီ Data တစ်ခုတည်း ပါဝင်တဲ့ Array အသစ် တစ်ခု ပြန်ထုတ်ပေးမယ့် Function လေးတစ်ခု ရေးကြည့်ရအောင်။
 
 <Code code={code} lang="typescript" title="index.ts" />
 
 <Aside title="💡 မှတ်ချက်">
-  ဒီ `wrapInArray` Function မှာဆိုရင်လည်း Generic Type `T` ကို သုံးထားတာ တွေ့ရပါမယ်။ Function ကို ခေါ်လိုက်တဲ့အခါ ကျွန်တော်တို့ ထည့်ပေးလိုက်တဲ့ Input Data ရဲ့ Type ကို ကြည့်ပြီး TypeScript က `T` ဟာ ဘာလဲဆိုတာကို သူ့ဘာသာသူ အလိုအလျောက် မှန်းသိသွားပါတယ်။ Function က ပြန်ထုတ်ပေးမယ့် Type ကိုတော့ `T[]` (အဲ့ဒီ Type `T` ရဲ့ Array) လို့ တိတိကျကျ သတ်မှတ်ပေးထားတယ်။ ဒီလို Generic သုံးထားတော့ Function တစ်ခုတည်းနဲ့တင် မတူညီတဲ့ Data Type တွေရဲ့ Array တွေကို လွယ်လွယ်ကူကူ ဖန်တီးလို့ ရသွားပြီပေါ့။ ပြန်လည် အသုံးပြုလို့ရတဲ့ (Reusable) Code ဖြစ်သွားတာပါပဲ။
+  ဒီ `wrapInArray` Function မှာဆိုရင်လည်း Generic Type `T` ကို သုံးထားတာ တွေ့ရပါမယ်။ Function ကို ခေါ်လိုက်တဲ့အခါ ကျွန်တော်တို့ ထည့်ပေးလိုက်တဲ့ Input Data ရဲ့ Type ကို ကြည့်ပြီး TypeScript က `T` ဟာ ဘာလဲဆိုတာကို သူ့ဘာသာသူ အလိုအလျောက် မှန်းသိသွားပါတယ်။ Function က ပြန်ထုတ်ပေးမယ့် Type ကိုတော့ `T[]` (အဲဒီ Type `T` ရဲ့ Array) လို့ တိတိကျကျ သတ်မှတ်ပေးထားတယ်။ ဒီလို Generic သုံးထားတော့ Function တစ်ခုတည်းနဲ့တင် မတူညီတဲ့ Data Type တွေရဲ့ Array တွေကို လွယ်လွယ်ကူကူ ဖန်တီးလို့ ရသွားပြီပေါ့။ ပြန်သုံးလို့ရတဲ့ (Reusable) Code ဖြစ်သွားတာပါပဲ။
 </Aside>
 
 ## Generic Interfaces
@@ -129,8 +129,7 @@ Interfaces တွေက Object တွေရဲ့ ပုံစံ (Shape) ကိ
 
 ## Generic Classes
 
-Classes တွေမှာလည်း Generics ကို သုံးလို့ ရပါတယ်။ ဥပမာအားဖြင့် Data တွေကို အစီအစဉ်အတိုင်း ထည့်သွင်းပြီး၊ နောက်ဆုံးမှ ထည့်တဲ့ Data ကို အရင်ဆုံး ပြန်ထုတ်ယူရတဲ့ Data Structure တစ်ခုဖြစ်တဲ့ Stack (Last-In, First-Out) ရိုးရှင်းတဲ့ ပုံစံတစ်ခုကို Class နဲ့ တည်ဆောက်ကြည့်ရအောင်。
-Classes တွေမှာလည်း Generics ကို သုံးလို့ ရပါတယ်။ ဥပမာအားဖြင့် Data တွေကို အစီအစဉ်အတိုင်း ထည့်သွင်းပြီး, နောက်ဆုံးမှ ထည့်တဲ့ Data ကို အရင်ဆုံး ပြန်ထုတ်ယူရတဲ့ Data Structure တစ်ခုဖြစ်တဲ့ Stack (Last-In, First-Out) ရိုးရှင်းတဲ့ ပုံစံတစ်ခုကို Class နဲ့ တည်ဆောက်ကြည့်ရအောင်။
+Classes တွေမှာလည်း Generics ကို သုံးလို့ ရပါတယ်။ ဥပမာအားဖြင့် Data တွေကို အစီအစဉ်အတိုင်း ထည့်သွင်းပြီး နောက်ဆုံးမှ ထည့်တဲ့ Data ကို အရင်ဆုံး ပြန်ထုတ်ယူရတဲ့ Data Structure တစ်ခုဖြစ်တဲ့ Stack (Last-In, First-Out) ရိုးရှင်းတဲ့ ပုံစံတစ်ခုကို Class နဲ့ တည်ဆောက်ကြည့်ရအောင်။
 
 <Code code={classGenerics} lang="typescript" title="Stack.ts" />
 
@@ -140,4 +139,4 @@ Classes တွေမှာလည်း Generics ကို သုံးလို�
   `Stack` Class ကို Generic ဖြစ်အောင် ရေးလိုက်တော့ ဒီ Class ဟာ ဘယ် Type ရဲ့ Data တွေကိုမဆို ထိန်းသိမ်းထားနိုင်သွားပါပြီ။ ဘယ်လို Type မျိုးကို ထိန်းသိမ်းမလဲ ဆိုတာကို `number` ဒါမှမဟုတ် `string` Type တွေသတ်မှတ်ပြီး Object အသစ် ဖန်တီးတဲ့အချိန်မှာ တစ်ခါတည်း သတ်မှတ်ပေးလိုက်ရုံပါပဲ။
 </Aside>
 
-> Class ထဲက Method တွေဖြစ်တဲ့ `push`, `pop`, `peek` တွေ အားလုံးကလည်း အဲ့ဒီ သတ်မှတ်လိုက်တဲ့ `ElementType` Type အတိုင်းပဲ အလုပ်လုပ်တော့ Type Safety ကို အပြည့်အဝ သေချာစေပါတယ်။ `numberStack` ထဲကို `string` သွားထည့်လို့ မရဘူး, `stringStack` ထဲကို `number` သွားထည့်လို့ မရဘူးပေါ့။ ဒါကြောင့် Code တွေ ပိုစိတ်ချရပြီး ပြန်သုံးရတာ ပိုအဆင်ပြေလာတာ ဖြစ်ပါတယ်။
+> Class ထဲက Method တွေဖြစ်တဲ့ `push`, `pop`, `peek` တွေ အားလုံးကလည်း အဲဒီ သတ်မှတ်လိုက်တဲ့ `ElementType` Type အတိုင်းပဲ အလုပ်လုပ်တော့ Type Safety ကို အပြည့်အဝ သေချာစေပါတယ်။ `numberStack` ထဲကို `string` သွားထည့်လို့ မရဘူး၊ `stringStack` ထဲကို `number` သွားထည့်လို့ မရဘူးပေါ့။ ဒါကြောင့် Code တွေ ပိုစိတ်ချရပြီး ပြန်သုံးရတာ ပိုအဆင်ပြေလာတာ ဖြစ်ပါတယ်။

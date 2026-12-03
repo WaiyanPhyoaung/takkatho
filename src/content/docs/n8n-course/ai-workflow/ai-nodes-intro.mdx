@@ -1,12 +1,12 @@
 ---
 title: "AI Nodes မိတ်ဆက် (Chat Models, Chains & Memory)"
-description: "n8n တွင် ပါဝင်သော AI Node Family - Chat Models, LLM Chains, Simple Memory နှင့် Tools များ မိတ်ဆက်"
+description: "n8n မှာ ပါဝင်တဲ့ AI Node Family - Chat Models, LLM Chains, Simple Memory နဲ့ Tools တွေ မိတ်ဆက်"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="💡 ရည်ရွယ်ချက်">
-  n8n တွင် ပါဝင်သော AI Node Family များ၏ အမျိုးအစား ၅ ခု (Chat Models, Chains, Memory, Tools နှင့် Vector Stores) ကို နားလည်ပြီး၊ မည်သည့် နေရာတွင် မည်သည့် Node ကို သုံးစွဲရမည်ကို ခွဲခြား သိရှိစေရန် ဖြစ်ပါတယ်။
+  n8n ထဲက AI Node Family အမျိုးအစား ၅ ခု (Chat Models, Chains, Memory, Tools နဲ့ Vector Stores) ကို နားလည်ပြီး ဘယ်နေရာမှာ ဘယ် Node ကို သုံးသင့်လဲဆိုတာ ခွဲခြားသိမြင်စေဖို့ ဖြစ်ပါတယ်။
 </Aside>
 
 ## n8n AI Node Categories ၅ ခု
@@ -22,14 +22,14 @@ graph TD
 
 ---
 
-## 1. Chat Models (AI ၏ ဦးနှောက်)
+## 1. Chat Models (AI ရဲ့ ဦးနှောက်)
 
-Chat Model Node များသည် LLM (Large Language Model) များထံသို့ တိုက်ရိုက် ချိတ်ဆက်ပေးသော Node များ ဖြစ်ပါသည်:
+Chat Model Node တွေက LLM (Large Language Model) တွေဆီ တိုက်ရိုက် ချိတ်ဆက်ပေးတဲ့ Node တွေ ဖြစ်ပါတယ်:
 
 - **OpenAI Chat Model:** `gpt-4o`, `gpt-4o-mini` (High quality & tool calling)
-- **Anthropic Chat Model:** `claude-haiku-4-5-20251001` (Fast & highly cost-effective)
+- **Anthropic Chat Model:** `claude-haiku-4-5-20251001` (Fast & cost-effective)
 - **Google Gemini Chat Model:** `gemini-2.5-flash` (Multi-modal support)
-- **Ollama Chat Model:** Local တွင် Self-host ထားသော Open-source Models (Llama, Mistral) များအား zero API cost ဖြင့် သုံးစွဲခြင်း။
+- **Ollama Chat Model:** ကိုယ့်စက်/Server ပေါ်မှာ Self-host ထားတဲ့ Open-source Model (Llama, Mistral) တွေကို API Cost မကုန်ဘဲ သုံးဖို့။
 
 ---
 
@@ -37,16 +37,16 @@ Chat Model Node များသည် LLM (Large Language Model) များထ
 
 | အင်္ဂါရပ် | LLM Chains (Single Call / Chain) | AI Agents |
 |---|---|---|
-| **အလုပ်လုပ်ပုံ** | လမ်းကြောင်း တိကျစွာ သတ်မှတ်ထားသော Flow | AI အလိုအလျောက် Tool ကို ရွေးချယ် စဉ်းစားသော ReAct Loop |
-| **ခန့်မှန်းရရှိနိုင်မှု** | Deterministic (ကြိုတင် မှန်းဆရ လွယ်ကူ) | Non-deterministic |
-| **သင့်တော်သော အသုံးပြုမှု** | Summarization, Text Translation | Customer Support, Dynamic Multi-step Reasoning |
+| **အလုပ်လုပ်ပုံ** | လမ်းကြောင်း အတိအကျ သတ်မှတ်ထားတဲ့ Flow | AI ကိုယ်တိုင် Tool ကို ရွေးချယ် စဉ်းစားတဲ့ ReAct Loop |
+| **ကြိုမှန်းနိုင်မှု** | Deterministic (ကြိုမှန်းရ လွယ်ကူ) | Non-deterministic |
+| **သင့်တော်တဲ့ အသုံးပြုမှု** | Summarization, Text Translation | Customer Support, Dynamic Multi-step Reasoning |
 
 ---
 
 ## 3. Memory (Conversation Context)
 
-AI Models များသည် Default အားဖြင့် မက်ဆေ့ချ် တစ်ခုနှင့် တစ်ခုအကြား Memory မရှိကြပါ။
+AI Model တွေက Default အားဖြင့် Message တစ်ခုနဲ့ တစ်ခုကြား မှတ်ဉာဏ် မရှိကြပါဘူး (စကားအဆက်အစပ် မေ့သွားတတ်ပါတယ်)။
 
 - **Simple Memory (Window Buffer Memory):**
-  - **Context Window Length:** အရင် ပြောကြားခဲ့သော မက်ဆေ့ချ် Pairs ဘယ်နှစ်ခုကို မှတ်ထားမည်လဲ (ဥပမာ - `10`)။
-  - **Session ID:** Customer ၏ Telegram Chat ID သို့မဟုတ် User ID ကို Session ID အဖြစ် သတ်မှတ်၍ တစ်ဦးချင်းစီ၏ စကားပြောဆိုမှုများကို သီးခြား ခွဲခြား သိုလှောင်ခြင်း။
+  - **Context Window Length:** အရင် ပြောထားခဲ့တဲ့ Message အတွဲ ဘယ်နှခုအထိ မှတ်ထားမလဲ (ဥပမာ - `10`)။
+  - **Session ID:** Customer ရဲ့ Telegram Chat ID ဒါမှမဟုတ် User ID ကို Session ID အဖြစ် ထည့်ပေးထားမှ Customer တစ်ယောက်ချင်းစီရဲ့ စကားဝိုင်းကို သီးခြားစီ မှတ်မိနေမှာပါ။

@@ -1,17 +1,17 @@
 ---
 title: "Multi-Agent Orchestration Patterns (Router & Supervisor)"
-description: "LangGraph / CrewAI စနစ်များ၏ အခြေခံ Router, Supervisor-Worker နှင့် Evaluator-Optimizer Multi-Agent Workflow Architecture များ"
+description: "LangGraph / CrewAI စနစ်တွေရဲ့ အခြေခံ Router, Supervisor-Worker နဲ့ Evaluator-Optimizer Multi-Agent Workflow Architecture များ"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
 <Aside title="🧩 Single Agent မှ Multi-Agent သို့">
-  Agent တစ်ခုတည်းကို Prompt အရှည်ကြီးထဲမှာ Billing, Technical Debugging, Marketing Copy နဲ့ Code Review အကုန်လုံး + Tools ၂၅ ခု ထည့်ပေးလိုက်ရင် **Tool Selection Accuracy ကျဆင်းပြီး Hallucination ပိုများလာတတ်ပါတယ်**။ အဲဒီအစား အလုပ်တစ်ခုစီ ကျွမ်းကျင်တဲ့ Specialist Agents များ ခွဲထုတ်ခြင်းက Production မှာ ပိုစိတ်ချရပါတယ်။
+  Agent တစ်ခုတည်းကို Prompt အရှည်ကြီးထဲမှာ Billing, Technical Debugging, Marketing Copy နဲ့ Code Review အကုန်လုံး + Tools ၂၅ ခု ထည့်ပေးလိုက်ရင် **Tool Selection Accuracy ကျဆင်းပြီး Hallucination ပိုများလာတတ်ပါတယ်**။ အဲဒီအစား အလုပ်တစ်ခုစီ ကျွမ်းကျင်တဲ့ Specialist Agents တွေ ခွဲထုတ်တာက Production မှာ ပိုစိတ်ချရပါတယ်။
 </Aside>
 
 ## 1. Essential Multi-Agent Patterns
 
-Production Systems ၉၅% သည် ရှုပ်ထွေးလှတဲ့ Autonomous Swarm များထက် **Controlled & Observable Patterns ၃ မျိုး** ကိုသာ အခြေခံထားပါတယ် —
+Production Systems ၉၅% ဟာ ရှုပ်ထွေးလှတဲ့ Autonomous Swarm တွေထက် **Controlled & Observable Patterns ၃ မျိုး** ကိုပဲ အခြေခံထားပါတယ် —
 
 ```mermaid
 graph TD
@@ -25,19 +25,19 @@ graph TD
 ```
 
 ### 1.1 Router (Triage) Pattern
-Lightweight, low-latency Model ဖြင့် User Intent ကို Classification (Structured Output) လုပ်ပြီး သက်ဆိုင်ရာ Specialist System Prompt + Narrow Toolset ဆီ လွှဲပေးခြင်း ဖြစ်ပါတယ်။ Latency နဲ့ Cost အသက်သာဆုံး ဖြစ်ပါတယ်။
+Lightweight, low-latency Model နဲ့ User Intent ကို Classification (Structured Output) လုပ်ပြီး သက်ဆိုင်ရာ Specialist System Prompt + Narrow Toolset ဆီ လွှဲပေးတာ ဖြစ်ပါတယ်။ Latency နဲ့ Cost အသက်သာဆုံး ဖြစ်ပါတယ်။
 
 ### 1.2 Supervisor-Worker (Graph State) Pattern
-**LangGraph** ကဲ့သို့ Shared State Object (`TypedDict`) တစ်ခုကို ဗဟိုထားပြီး Supervisor Agent က Task ကို ခွဲဝေပေးကာ Worker Agents များ (ဥပမာ- Researcher Agent -> Code Analyst Agent -> Report Writer Agent) ဆီ State Pass လုပ်သွားသည့် ပုံစံဖြစ်ပါတယ်။
+**LangGraph** လို Shared State Object (`TypedDict`) တစ်ခုကို ဗဟိုထားပြီး Supervisor Agent က Task ကို ခွဲဝေပေးကာ Worker Agents တွေ (ဥပမာ- Researcher Agent -> Code Analyst Agent -> Report Writer Agent) ဆီ State Pass လုပ်သွားတဲ့ ပုံစံဖြစ်ပါတယ်။
 
 ### 1.3 Evaluator-Optimizer (Self-Critique) Pattern
-Generator Agent က SQL query သို့မဟုတ် Marketing draft ထုတ်ပေးပြီးနောက် Evaluator Agent (သို့ Unit Test / SQL `EXPLAIN` Sandbox) ဖြင့် စစ်ဆေးကာ မမှန်ကန်လျှင် Feedback ပေးပြီး ပြန်ပြင်ခိုင်းသည့် Loop ဖြစ်ပါတယ်။
+Generator Agent က SQL query ဒါမှမဟုတ် Marketing draft ထုတ်ပေးပြီးနောက် Evaluator Agent (ဒါမှမဟုတ် Unit Test / SQL `EXPLAIN` Sandbox) နဲ့ စစ်ဆေးကာ မမှန်ကန်ရင် Feedback ပေးပြီး ပြန်ပြင်ခိုင်းတဲ့ Loop ဖြစ်ပါတယ်။
 
 ---
 
 ## 2. Shared State Handoff Example in Python
 
-Framework ကြီးများ မသုံးမီ Pure Python State Object ဖြင့် **Router + Evaluator Workflow** ဘယ်လို တည်ဆောက်သလဲ ကြည့်ကြပါမယ် —
+Framework ကြီးတွေ မသုံးခင် Pure Python State Object နဲ့ **Router + Evaluator Workflow** ဘယ်လို တည်ဆောက်သလဲ ကြည့်ကြပါမယ် —
 
 ```python
 # multi_agent_workflow.py
@@ -126,7 +126,7 @@ def run_supervisor_pipeline(user_message: str) -> TicketState:
 ```
 
 <Aside type="note" title="🛠️ ဘယ်အချိန်မှာ LangGraph / CrewAI သုံးသင့်သလဲ">
-  Workflow မှာ Parallel branches, Pause-for-Human-Approval Checkpoints (`PostgresSaver`), Streaming per node နဲ့ Retry state persistence တွေ လိုအပ်လာတဲ့အခါ **LangGraph** ကို ရွေးချယ်ပါ။ Simple 2–3 step flows များအတွက်တော့ အပေါ်ကလို Plain Python functions + Pydantic State က Debug လုပ်ရ ပိုမြန်ပြီး Dependency နည်းပါတယ်။
+  Workflow မှာ Parallel branches, Pause-for-Human-Approval Checkpoints (`PostgresSaver`), Streaming per node နဲ့ Retry state persistence တွေ လိုအပ်လာတဲ့အခါ **LangGraph** ကို ရွေးချယ်ပါ။ Simple 2–3 step flows တွေအတွက်တော့ အပေါ်ကလို Plain Python functions + Pydantic State က Debug လုပ်ရ ပိုမြန်ပြီး Dependency နည်းပါတယ်။
 </Aside>
 
-👉 **နောက်ဆင့် (Final Lesson)**: AI Agent ကို Internet ပေါ် Live တင်တော့မယ့်အခါ **Prompt Injection, PII Leakage, Cost Runaway နဲ့ Automated Accuracy Evaluation (`Evals`)** တွေကို ဘယ်လို တပ်ဆင်မလဲ ဆိုတာကို **[Module 5.2: Guardrails, Evals & Capstone Agent](/ai-agents/05-multi-agent-production/02-guardrails-evals-and-capstone)** မှာ လေ့လာပါမယ်။
+👉 **နောက်တစ်ဆင့် (Final Lesson)**: AI Agent ကို Internet ပေါ် Live တင်တော့မယ့်အခါ **Prompt Injection, PII Leakage, Cost Runaway နဲ့ Automated Accuracy Evaluation (`Evals`)** တွေကို ဘယ်လို ထည့်သွင်းကာကွယ်မလဲ ဆိုတာကို **[Module 5.2: Guardrails, Evals & Capstone Agent](/ai-agents/05-multi-agent-production/02-guardrails-evals-and-capstone)** မှာ လေ့လာပါမယ်။

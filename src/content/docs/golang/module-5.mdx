@@ -16,11 +16,11 @@ Pointer ဆိုတာ Variable တစ်ခုရဲ့ **Memory Address** က
 func main() {
     i := 42
 
-    p := &i         // p သည် i ၏ memory address ကို သိမ်းထားသည်
-    fmt.Println(*p) // p ညွှန်ပြနေသော တန်ဖိုး (42) ကို ဖတ်မည်
+    p := &i         // p က i ရဲ့ memory address ကို သိမ်းထားတယ်
+    fmt.Println(*p) // p ညွှန်ပြနေတဲ့ တန်ဖိုး (42) ကို ဖတ်မယ်
 
-    *p = 21         // p ညွှန်ပြနေသော နေရာမှ တန်ဖိုးကို 21 သို့ ပြောင်းမည်
-    fmt.Println(i)  // i ၏ တန်ဖိုး 21 ဖြစ်သွားမည်
+    *p = 21         // p ညွှန်ပြနေတဲ့ နေရာက တန်ဖိုးကို 21 အဖြစ် ပြောင်းမယ်
+    fmt.Println(i)  // i ရဲ့ တန်ဖိုး 21 ဖြစ်သွားမယ်
 }
 ```
 
@@ -33,7 +33,7 @@ Function တွေဆီကို Data အကြီးကြီးတွေ ပ�
 Go မှာ Class တွေ မရှိပါဘူး။ အဲဒီအစား `struct` ကို သုံးပြီး ကိုယ်ပိုင် Data Type တွေ တည်ဆောက်နိုင်ပါတယ်။ Struct ဆိုတာ မတူညီတဲ့ Data Type တွေကို တစ်စုတစ်စည်းတည်း သိမ်းဆည်းပေးတဲ့ အရာပါ။
 
 ```go
-// User ဆိုသော struct ကို တည်ဆောက်ခြင်း
+// User ဆိုတဲ့ struct ကို တည်ဆောက်ခြင်း
 type User struct {
     Name  string
     Age   int
@@ -48,7 +48,7 @@ func main() {
         Email: "mgmg@example.com",
     }
 
-    // Data များကို ခေါ်ယူခြင်း
+    // Data တွေကို ခေါ်ယူခြင်း
     fmt.Println(user1.Name) // Mg Mg
     
     // Data ပြင်ဆင်ခြင်း
@@ -56,9 +56,9 @@ func main() {
 }
 ```
 
-## Methods (Struct ၏ လုပ်ဆောင်ချက်များ)
+## Methods (Struct ရဲ့ လုပ်ဆောင်ချက်တွေ)
 
-Go မှာ Class မရှိပေမယ့် Struct တွေအတွက် Method တွေ ရေးလို့ရပါတယ်။ Method ဆိုတာ သီးသန့် Struct တစ်ခုအတွက်ပဲ အလုပ်လုပ်တဲ့ Function ပါ။
+Go မှာ Class မရှိပေမဲ့ Struct တွေအတွက် Method တွေ ရေးလို့ရပါတယ်။ Method ဆိုတာ သီးသန့် Struct တစ်ခုအတွက်ပဲ အလုပ်လုပ်တဲ့ Function ပါ။
 
 ```go
 type Rectangle struct {
@@ -66,8 +66,8 @@ type Rectangle struct {
     Height float64
 }
 
-// Rectangle အတွက် Area တွက်ပေးမည့် Method
-// (r Rectangle) ကို Receiver ဟု ခေါ်သည်
+// Rectangle အတွက် Area တွက်ပေးမယ့် Method
+// (r Rectangle) ကို Receiver လို့ ခေါ်တယ်
 func (r Rectangle) Area() float64 {
     return r.Width * r.Height
 }
@@ -91,7 +91,7 @@ func (r *Rectangle) Scale(factor float64) {
 
 func main() {
     rect := Rectangle{Width: 10, Height: 5}
-    rect.Scale(2) // Width 20, Height 10 ဖြစ်သွားမည်
+    rect.Scale(2) // Width 20, Height 10 ဖြစ်သွားမယ်
 }
 ```
 
