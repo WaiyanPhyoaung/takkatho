@@ -83,6 +83,7 @@ const communityLinks = [
   { href: SOCIAL.github, label: "GitHub" },
 ];
 
+const footerLinkClass = "inline-flex min-h-11 items-center rounded-sm text-sm font-medium text-stone-700 no-underline hover:text-[#843811] hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#843811] lg:min-h-9 dark:text-[#e2cdb9] dark:hover:text-[#ffcd91] dark:focus-visible:outline-[#ffcd91]";
 const year = new Date().getFullYear();
 ---
 
@@ -369,7 +370,7 @@ const year = new Date().getFullYear();
             <svg class="w-4 h-4 flex-shrink-0 hidden sm:block" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
             </svg>
-            <span class="font-medium">တက္ကသိုလ်ကို ပံ့ပိုးပါ</span>
+            <span class="font-medium">ဒီ Platform လေး ဆက်ပြီးရပ်တည်နိုင်ဖို့ ကူညီပေးပါဦးနော် 🙏</span>
             <a
               href="/about#donation"
               class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-stone-900 hover:bg-stone-800 font-semibold transition-colors whitespace-nowrap text-white"
@@ -393,54 +394,43 @@ const year = new Date().getFullYear();
       <slot />
     </main>
 
-    <!-- Footer -->
     <footer
-      class="bg-gray-50 dark:bg-gray-950 relative z-10 border-t border-gray-200/70 dark:border-stone-900"
+      class="relative z-10 border-t border-[#dfc9ae] bg-[#f8f0e4] bg-[radial-gradient(ellipse_at_16%_0%,#f4dfbf_0%,transparent_55%)] text-[#2f1f16] dark:border-[#4b382b] dark:bg-[#1a130f] dark:bg-[radial-gradient(ellipse_at_16%_0%,#302015_0%,transparent_57%)] dark:text-[#fff5e6]"
     >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid gap-10 md:grid-cols-[1.6fr_1fr_1fr]">
-        <div>
-          <a href="/" class="inline-flex items-center gap-2.5" aria-label={`${SITE_NAME_MY} ${SITE_NAME}, home`}>
-            <img src="/favicon.svg" alt="" width="40" height="40" class="w-10 h-10" loading="lazy" />
-            <span class="text-lg font-bold text-gray-900 dark:text-white">{SITE_NAME_MY}</span>
+      <div class="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-5 px-4 py-7 sm:gap-x-8 sm:px-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,.7fr)] md:py-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1.15fr)_minmax(0,.65fr)] lg:px-8">
+        <div class="col-span-2 border-b border-[#dfc9ae] pb-5 md:col-span-1 md:border-b-0 md:pb-0 dark:border-[#4b382b]">
+          <a href="/" class="inline-flex min-h-11 items-center gap-2 rounded-md no-underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#843811] dark:focus-visible:outline-[#ffcd91]" aria-label={`${SITE_NAME_MY} ${SITE_NAME}, home`}>
+            <img src="/favicon.svg" alt="" width="56" height="56" class="h-14 w-14 shrink-0 sm:h-16 sm:w-16" loading="lazy" />
+            <span class="text-2xl font-bold leading-snug text-[#2f1f16] dark:text-[#fff5e6]">{SITE_NAME_MY}</span>
           </a>
-          <p class="mt-3 max-w-xs text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-            မြန်မာဘာသာဖြင့် အခမဲ့ Programming သင်ခန်းစာများ။
+          <p class="m-0 mt-1.5 max-w-xs text-sm leading-7 text-stone-700 dark:text-[#e2cdb9]">
+            Programming ကို မြန်မာလို အခမဲ့ လေ့လာနိုင်ပါတယ်။
           </p>
         </div>
 
-        <nav aria-labelledby="footer-learn">
-          <h2 id="footer-learn" class="m-0 text-xs font-semibold uppercase tracking-wider text-gray-900 dark:text-gray-200">
+        <nav class="min-w-0" aria-labelledby="footer-learn">
+          <h2 id="footer-learn" class="m-0 text-base font-bold leading-6">
             Learn
           </h2>
-          <ul class="mt-3 mb-0 list-none p-0 space-y-2 text-sm" role="list">
+          <ul class="m-0 mt-1 grid list-none gap-x-3 p-0 lg:grid-cols-2" role="list">
             {
               navLinks.map((link) => (
                 <li>
-                  <a
-                    href={link.href}
-                    class="text-gray-600 hover:text-orange-700 dark:text-gray-400 dark:hover:text-orange-400 transition-colors"
-                  >
-                    {link.label}
-                  </a>
+                  <a href={link.href} class={footerLinkClass}>{link.label}</a>
                 </li>
               ))
             }
             <li>
-              <a
-                href={REQUEST_COURSE.href}
-                class="text-gray-600 hover:text-orange-700 dark:text-gray-400 dark:hover:text-orange-400 transition-colors"
-              >
-                {REQUEST_COURSE.label}
-              </a>
+              <a href={REQUEST_COURSE.href} class={footerLinkClass}>{REQUEST_COURSE.label}</a>
             </li>
           </ul>
         </nav>
 
-        <div>
-          <h2 id="footer-community" class="m-0 text-xs font-semibold uppercase tracking-wider text-gray-900 dark:text-gray-200">
+        <nav class="min-w-0" aria-labelledby="footer-community">
+          <h2 id="footer-community" class="m-0 text-base font-bold leading-6">
             Community
           </h2>
-          <ul class="mt-3 mb-0 list-none p-0 space-y-2 text-sm" role="list" aria-labelledby="footer-community">
+          <ul class="m-0 mt-1 list-none p-0" role="list">
             {
               communityLinks.map((link) => (
                 <li>
@@ -448,7 +438,7 @@ const year = new Date().getFullYear();
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-gray-600 hover:text-orange-700 dark:text-gray-400 dark:hover:text-orange-400 transition-colors"
+                    class={footerLinkClass}
                   >
                     {link.label}
                   </a>
@@ -458,21 +448,20 @@ const year = new Date().getFullYear();
             <li>
               <a
                 href="/about#donation"
-                class="text-gray-600 hover:text-orange-700 dark:text-gray-400 dark:hover:text-orange-400 transition-colors"
+                class="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-md border border-[#cba681] px-2.5 text-sm font-semibold text-[#843811] no-underline hover:border-[#843811] hover:bg-[#f6e3ca] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#843811] lg:min-h-9 dark:border-[#835e44] dark:text-[#ffcd91] dark:hover:border-[#ffcd91] dark:hover:bg-[#38251a] dark:focus-visible:outline-[#ffcd91]"
               >
                 Donate
+                <span aria-hidden="true">♡</span>
               </a>
             </li>
           </ul>
-        </div>
+        </nav>
       </div>
 
-      <div class="border-t border-gray-200/70 dark:border-stone-900">
-        <div
-          class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-2 md:flex-row md:justify-between text-sm text-gray-600 dark:text-gray-400"
-        >
-          <p>© {year} {SITE_NAME}. All rights reserved.</p>
-          <p>Made with ❤️ for Myanmar Developers</p>
+      <div class="border-t border-[#dfc9ae] dark:border-[#4b382b]">
+        <div class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 text-xs leading-5 text-stone-700 sm:flex-row sm:justify-between sm:gap-4 sm:px-6 lg:px-8 dark:text-[#e2cdb9]">
+          <p class="m-0">© {year} {SITE_NAME}. All rights reserved.</p>
+          <p class="m-0">Made for Myanmar developers</p>
         </div>
       </div>
     </footer>

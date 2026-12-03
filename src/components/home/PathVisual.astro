@@ -1,0 +1,64 @@
+---
+/**
+ * Decorative miniature of what each homepage learning path ends in:
+ * a web page in a browser frame, a request-to-alert workflow, an API server
+ * stack. Plain markup and a few SVG strokes; screen readers skip it.
+ */
+interface Props {
+  kind: "web" | "flow" | "server";
+}
+const { kind } = Astro.props;
+---
+
+<div
+  class="flex h-12 w-16 items-center justify-center rounded-md border border-orange-800/25 bg-orange-50 p-1 text-orange-800 dark:border-orange-300/25 dark:bg-stone-800 dark:text-orange-300 sm:h-28 sm:w-full sm:p-2"
+  aria-hidden="true"
+>
+  {
+    kind === "web" && (
+      <div class="flex h-full w-full max-w-[9rem] flex-col overflow-hidden rounded border border-current bg-white dark:bg-stone-950">
+        <div class="flex items-center gap-0.5 border-b border-current px-1 py-0.5 sm:gap-1 sm:px-1.5 sm:py-1">
+          <span class="h-1 w-1 rounded-full bg-current sm:h-1.5 sm:w-1.5" />
+          <span class="h-1 w-1 rounded-full bg-current opacity-60 sm:h-1.5 sm:w-1.5" />
+          <span class="h-1 w-1 rounded-full bg-current opacity-30 sm:h-1.5 sm:w-1.5" />
+          <span class="ml-0.5 h-1 flex-1 rounded-full bg-stone-300 dark:bg-stone-600 sm:ml-1 sm:h-1.5" />
+        </div>
+        <div class="grid flex-1 content-start gap-0.5 p-1 sm:gap-1 sm:p-1.5">
+          <span class="h-1 w-2/3 rounded-sm bg-current sm:h-2" />
+          <span class="grid grid-cols-3 gap-0.5 sm:gap-1">
+            <span class="h-2 rounded-sm bg-stone-200 dark:bg-stone-700 sm:h-5" />
+            <span class="h-2 rounded-sm bg-stone-200 dark:bg-stone-700 sm:h-5" />
+            <span class="h-2 rounded-sm bg-stone-200 dark:bg-stone-700 sm:h-5" />
+          </span>
+        </div>
+      </div>
+    )
+  }
+  {
+    kind === "flow" && (
+      <svg viewBox="0 0 128 48" class="h-full w-full max-w-[9rem]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="24" r="8" />
+        <path d="M22 24h18m-5-4 5 4-5 4" />
+        <rect x="46" y="10" width="28" height="28" rx="4" />
+        <path d="M52 19h16M52 25h16M52 31h9" opacity="0.6" />
+        <path d="M80 24h18m-5-4 5 4-5 4" />
+        <circle cx="114" cy="24" r="8" fill="currentColor" />
+        <path d="M122 10c3 3 4 7 4 11" opacity="0.5" />
+      </svg>
+    )
+  }
+  {
+    kind === "server" && (
+      <svg viewBox="0 0 128 48" class="h-full w-full max-w-[9rem]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <rect x="8" y="3" width="112" height="12" rx="3" />
+        <rect x="8" y="18" width="112" height="12" rx="3" />
+        <rect x="8" y="33" width="112" height="12" rx="3" />
+        <circle cx="18" cy="9" r="2" fill="currentColor" />
+        <circle cx="18" cy="24" r="2" fill="currentColor" />
+        <circle cx="18" cy="39" r="2" fill="currentColor" />
+        <path d="M30 9h44M30 24h30M30 39h52" opacity="0.6" />
+        <path d="m104 39 3 3 6-7" />
+      </svg>
+    )
+  }
+</div>

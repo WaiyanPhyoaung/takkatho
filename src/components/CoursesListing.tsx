@@ -558,9 +558,9 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
 
   return (
     <div className="w-full not-content">
-      <div className="max-w-7xl mx-auto px-4 md:py-8 ">
+      <div className="max-w-7xl mx-auto px-0 md:px-4 md:py-8 ">
         {/* Search and Filters */}
-        <div className="flex flex-col lg:flex-row lg:flex-wrap gap-4 items-start lg:items-center">
+        <div className="flex flex-col lg:flex-row lg:flex-wrap gap-3 md:gap-4 items-start lg:items-center">
           {/* Search Bar */}
           <div className="courses-search relative flex-1 min-w-0 w-full lg:w-auto text-sm">
             <Search
@@ -575,7 +575,7 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
               placeholder="Search courses, topics, or technologies..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 py-2 text-base md:text-sm"
+              className="w-full pl-10 py-2 text-base md:text-sm min-h-11 md:min-h-8"
             />
           </div>
 
@@ -587,7 +587,7 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
               onValueChange={setSelectedDifficulty}
             >
               <SelectTrigger
-                className="w-full sm:min-w-[150px]"
+                className="w-full sm:min-w-[150px] data-[size=default]:h-11 md:data-[size=default]:h-9"
                 aria-label="Filter by level"
               >
                 <SelectValue placeholder="All Levels" />
@@ -606,7 +606,7 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
               onValueChange={setSelectedCategory}
             >
               <SelectTrigger
-                className="w-full sm:min-w-[200px]"
+                className="w-full sm:min-w-[200px] data-[size=default]:h-11 md:data-[size=default]:h-9"
                 aria-label="Filter by category"
               >
                 <SelectValue placeholder="All Categories" />
@@ -624,7 +624,7 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
         </div>
 
         {/* Results Summary & Active Filters */}
-        <div className="flex mt-4 md:mt-6 flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex mt-3 md:mt-6 flex-col sm:flex-row items-start sm:items-center justify-between gap-1 sm:gap-4">
           <div className="flex items-center gap-2 text-sm" aria-live="polite">
             <Filter className="w-4 h-4" aria-hidden="true" />
             <span>
@@ -644,7 +644,7 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
               variant="ghost"
               size="sm"
               onClick={clearFilters}
-              className=" flex justify-center items-center"
+              className="flex justify-center items-center h-11 md:h-8"
             >
               <X className="w-4 h-4 mr-2" aria-hidden="true" />
               <span className="pt-1">Clear all filters</span>
@@ -653,7 +653,7 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
         </div>
 
         {filteredCourses.length > 0 ? (
-          <div className="courses-grid grid grid-cols-1 md:mt-2 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          <div className="courses-grid grid grid-cols-1 md:mt-2 md:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-6">
             {filteredCourses.map((course) => {
               const fact = facts[course.dir];
               return (
@@ -662,8 +662,8 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
                   className="group transition-all duration-300 h-full flex flex-col overflow-hidden pt-2"
                 >
                   <CardHeader className="pb-2">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center justify-center w-14 h-14 rounded-xl group-hover:scale-105 transition-transform duration-300">
+                    <div className="flex items-center justify-between mb-1 md:mb-3">
+                      <div className="flex items-center justify-center w-10 h-10 md:w-14 md:h-14 rounded-xl group-hover:scale-105 transition-transform duration-300">
                         <CourseIcon
                           icon={course.icon}
                           className="w-7 block h-7 text-accent"
@@ -693,7 +693,7 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
                       estimatedTime={course.estimatedTime}
                     />
 
-                    <div className="mt-4 flex flex-wrap gap-2">
+                    <div className="mt-3 md:mt-4 flex flex-wrap gap-2">
                       {course.tags.slice(0, 3).map((tag) => (
                         <Badge
                           key={tag}
@@ -714,12 +714,12 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
                     </div>
                   </CardContent>
 
-                  <CardFooter className="pt-4">
+                  <CardFooter className="pt-3 md:pt-4">
                     {/* One link styled as a button: a <button> nested in an
                         <a> is invalid HTML and is announced twice. */}
                     <Button
                       asChild
-                      className="w-full cursor-pointer group/btn border-1 shadow-md transition-all duration-300"
+                      className="w-full h-11 md:h-9 cursor-pointer group/btn border-1 shadow-md transition-all duration-300"
                     >
                       <a href={fact?.href ?? `/${course.dir}`}>
                         Start Learning

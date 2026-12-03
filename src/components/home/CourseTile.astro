@@ -1,0 +1,107 @@
+---
+/**
+ * One course link on the homepage, in two deliberately different shapes:
+ *   "card" (Popular)  a specimen of the course's own notation on top, then
+ *                     title, level + duration, summary, lesson count.
+ *   "row"  (Latest)   a ledger line: NEW/Updated status, title and summary,
+ *                     lesson count and duration for quick scanning.
+ * Each is a single link, so there is one anchor per course.
+ */
+import CourseCue from "./CourseCue.astro";
+
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  glyph?: string;
+  lessons: number;
+  time?: string;
+  level?: "Beginner" | "Intermediate" | "Advanced";
+  note?: string;
+  variant?: "card" | "row";
+}
+
+const { href, title, description, glyph = "", lessons, time, level, note, variant = "card" } = Astro.props;
+const levelSteps = level === "Beginner" ? 1 : level === "Intermediate" ? 2 : 3;
+const cueKinds: Record<string, string> = { git: "git", TS: "ts", AI: "ai", "</>": "html", JS: "js", "{ }": "arch" };
+const isNew = note === "NEW";
+---
+
+{
+  variant === "card" ? (
+    <a href={href} class="course-tile group flex h-full flex-col overflow-hidden rounded-xl border border-stone-300 bg-white text-gray-900 no-underline hover:border-orange-800 dark:border-stone-700 dark:bg-stone-900 dark:text-white dark:hover:border-orange-400">
+      <CourseCue kind={cueKinds[glyph] ?? "arch"} />
+      <div class="flex flex-1 flex-col p-5">
+        <h3 class="m-0 break-words text-xl font-bold leading-snug">{title}</h3>
+        <p class="m-0 mt-2 flex items-center gap-3 text-xs font-semibold text-gray-800 dark:text-gray-200">
+          {level && (
+            <span class="flex items-center gap-2">
+              <span class="flex items-end gap-0.5" aria-hidden="true">
+                {[1, 2, 3].map((n) => (
+                  <span class={`w-1.5 rounded-sm ${n === 1 ? "h-2" : n === 2 ? "h-3" : "h-4"} ${n <= levelSteps ? "bg-orange-800 dark:bg-orange-400" : "bg-stone-300 dark:bg-stone-600"}`} />
+                ))}
+              </span>
+              {level}
+            </span>
+          )}
+          {time && <span class="font-normal text-gray-700 dark:text-gray-300">{time}</span>}
+        </p>
+        <p class="m-0 mt-3 flex-1 break-words text-sm leading-7 text-gray-700 dark:text-gray-300">{description}</p>
+        <span class="mt-4 flex items-center justify-between gap-3 border-t border-dashed border-stone-300 pt-3 text-xs text-gray-700 dark:border-stone-700 dark:text-gray-300">
+          <span>{lessons} lessons</span>
+          <span class="course-arrow text-base text-orange-800 dark:text-orange-300" aria-hidden="true">→</span>
+        </span>
+      </div>
+    </a>
+  ) : (
+    <a href={href} class="course-tile course-row group grid grid-cols-1 gap-x-6 gap-y-2 px-3 py-4 text-gray-900 no-underline hover:bg-orange-50 dark:text-white dark:hover:bg-stone-800 sm:grid-cols-[6.5rem_1fr_auto] sm:items-baseline sm:px-4">
+      <span class="flex items-center gap-2 text-xs font-bold text-orange-800 dark:text-orange-300">
+        <span class={`h-2.5 w-2.5 rounded-full border-2 border-orange-800 dark:border-orange-300 ${isNew ? "bg-orange-800 dark:bg-orange-300" : ""}`} aria-hidden="true" />
+        {note}
+      </span>
+      <div class="min-w-0">
+        <h3 class="m-0 break-words text-lg font-bold leading-snug group-hover:underline group-hover:underline-offset-4">{title}</h3>
+        <p class="m-0 mt-1 break-words text-sm leading-7 text-gray-700 dark:text-gray-300">{description}</p>
+      </div>
+      <span class="flex items-baseline gap-3 text-xs text-gray-700 dark:text-gray-300 sm:flex-col sm:items-end sm:gap-0">
+        <span><strong class="text-lg tabular-nums text-gray-900 dark:text-white">{lessons}</strong> lessons</span>
+        {time && <span>{time}</span>}
+      </span>
+    </a>
+  )
+}
+
+<style is:global>
+  .course-tile:focus-visible {
+    outline: 3px solid #c2410c;
+    outline-offset: 2px;
+  }
+  .dark .course-tile:focus-visible {
+    outline-color: #fdba74;
+  }
+  /* Rows can touch the list edge, so their ring sits inside the link. */
+  .course-row:focus-visible {
+    outline-offset: -3px;
+  }
+  .course-cue {
+    background-image: radial-gradient(rgb(154 52 18 / 0.14) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+  .dark .course-cue {
+    background-image: radial-gradient(rgb(253 186 116 / 0.14) 1px, transparent 1px);
+  }
+  .course-arrow {
+    transition: transform 0.15s;
+  }
+  .course-tile:hover .course-arrow {
+    transform: translateX(3px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .course-arrow {
+      transition: none;
+    }
+    .course-tile:hover .course-arrow {
+      transform: none;
+    }
+  }
+</style>

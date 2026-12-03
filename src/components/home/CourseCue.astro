@@ -1,0 +1,79 @@
+---
+/**
+ * Decorative specimen at the top of each Popular card: a sample of the
+ * notation the course is about (a branch graph, a type signature, tags ...).
+ * One shared panel style, a different composition per course.
+ */
+interface Props {
+  kind: string;
+}
+const { kind } = Astro.props;
+const mono = "font-mono text-[13px] leading-5 text-stone-800 dark:text-stone-100";
+const hi = "font-bold text-orange-800 dark:text-orange-300";
+---
+
+<div
+  class="course-cue flex h-24 items-center justify-center overflow-hidden border-b border-stone-300 bg-orange-50 px-4 text-orange-800 dark:border-stone-700 dark:bg-stone-800 dark:text-orange-300"
+  aria-hidden="true"
+>
+  {
+    kind === "git" && (
+      <svg viewBox="0 0 160 64" class="h-full w-full max-w-[11rem]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M12 46h136" />
+        <path d="M52 46c14 0 14-24 28-24h16c14 0 14 24 28 24" />
+        <circle cx="12" cy="46" r="4" fill="currentColor" />
+        <circle cx="52" cy="46" r="4" fill="currentColor" />
+        <circle cx="80" cy="22" r="4" fill="currentColor" />
+        <circle cx="96" cy="22" r="4" fill="currentColor" />
+        <circle cx="124" cy="46" r="4" fill="currentColor" />
+        <circle cx="148" cy="46" r="4" fill="currentColor" />
+      </svg>
+    )
+  }
+  {
+    kind === "arch" && (
+      <svg viewBox="0 0 160 64" class="h-full w-full max-w-[11rem]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="44" y="6" width="72" height="16" rx="3" />
+        <rect x="12" y="42" width="56" height="16" rx="3" />
+        <rect x="92" y="42" width="56" height="16" rx="3" />
+        <path d="M80 22v8M40 42v-12h80v12" />
+      </svg>
+    )
+  }
+  {
+    kind === "ai" && (
+      <svg viewBox="0 0 160 64" class="h-full w-full max-w-[11rem]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="10" y="6" width="92" height="22" rx="8" />
+        <path d="M22 17h44" opacity="0.6" />
+        <rect x="58" y="36" width="92" height="22" rx="8" fill="currentColor" fill-opacity="0.15" />
+        <path d="M70 47h52" opacity="0.6" />
+        <path d="M134 47v0" stroke-width="4" />
+      </svg>
+    )
+  }
+  {
+    kind === "ts" && (
+      <div class={mono}>
+        <div><span class={hi}>type</span> Pick&lt;T, K&gt;</div>
+        <div class="pl-3"><span class={hi}>extends</span> keyof T</div>
+      </div>
+    )
+  }
+  {
+    kind === "html" && (
+      <div class={mono}>
+        <div><span class={hi}>&lt;main&gt;</span></div>
+        <div class="pl-3"><span class={hi}>&lt;h1&gt;</span>Hi<span class={hi}>&lt;/h1&gt;</span></div>
+        <div><span class={hi}>&lt;/main&gt;</span></div>
+      </div>
+    )
+  }
+  {
+    kind === "js" && (
+      <div class={mono}>
+        <div><span class={hi}>const</span> add = (a, b) <span class={hi}>=&gt;</span></div>
+        <div class="pl-3">a + b;</div>
+      </div>
+    )
+  }
+</div>
