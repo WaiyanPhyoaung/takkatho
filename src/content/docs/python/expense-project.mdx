@@ -1,0 +1,43 @@
+---
+title: "လက်တွေ့ Project · အသုံးစရိတ်မှတ်တမ်း"
+description: "Python variables၊ loops နှင့် functions သုံးပြီး အသုံးစရိတ်များကို အမျိုးအစားအလိုက် စုပေါင်းပါ။"
+---
+
+နမူနာအသုံးစရိတ်များကို စစ်ဆေး၊ တွက်ချက်ပြီး အမျိုးအစားအလိုက် စုစုပေါင်း ထုတ်ပြပါမယ်။ ခန့်မှန်းချိန် ၃၀–၄၅ မိနစ်ပါ။
+
+[Starter Python ဖိုင်ကို ရယူပါ](/downloads/python-expense-starter.py)။ [Variables](/python/module-1/#first-python-task)၊ [Loops](/python/module-2) နှင့် [Functions](/python/module-3) ကို ကိုးကားနိုင်ပါတယ်။ Package ထည့်ရန် မလိုပါ။
+
+## လုပ်ရမယ့် အဆင့်များ
+
+1. Starter ထဲတွင် ပေးထားသော `summary(rows)` function ကို ဖြည့်ပါ။ တန်ဖိုး ၀ နှင့် အနုတ်တန်ဖိုးကို ကျော်ပါ။
+2. တန်ဖိုးများကို အသုံးစရိတ်အမျိုးအစားအလိုက် ပေါင်းပြီး dictionary ဖြင့် ပြန်ပေးပါ။
+3. `python python-expense-starter.py` ဖြင့် run ပါ။ Windows တွင် `py`၊ macOS/Linux တွင် `python3` ကိုလည်း သုံးနိုင်ပါတယ်။
+4. ကိုယ်ပိုင်နမူနာစာရင်းတစ်ခု ထည့်ပြီး အဖြေကို ကိုယ်တိုင်တွက်စစ်ပါ။
+
+<details>
+<summary>အရိပ်အမြွက်</summary>
+
+`totals.get(category, 0)` က မသိမ်းရသေးသော အမျိုးအစားကို ၀ အဖြစ် သုံးပေးပါတယ်။
+
+</details>
+
+<details>
+<summary>နမူနာအဖြေ</summary>
+
+~~~python
+def summary(rows):
+    totals = {}
+    for category, amount in rows:
+        if amount > 0:
+            totals[category] = totals.get(category, 0) + amount
+    return totals
+~~~
+
+</details>
+
+## ပြီးမြောက်မှု စစ်ဆေးရန်
+
+- တူညီသော အမျိုးအစား နှစ်ကြောင်းကို တစ်ခုတည်းအဖြစ် ပေါင်းနိုင်သည်။
+- ၀၊ အနုတ်နှင့် အလွတ်စာရင်းကို ကိုင်တွယ်နိုင်သည်။
+- Starter ထဲက စစ်ဆေးချက်များ အောင်မြင်သည်။
+- အပိုလေ့ကျင့်ခန်းအဖြစ် [ဖိုင်ဖတ်နည်း](/python/module-6) ကို လေ့လာပြီး CSV မှ ဖတ်ပါ။

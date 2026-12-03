@@ -4,6 +4,7 @@ description: "Python တွင် အခြေအနေစစ်ဆေးခြ�
 ---
 
 import { Aside } from "@astrojs/starlight/components";
+import Quiz from "@/components/mdx/Quiz";
 import ContentImage from "@/components/Content-image.astro";
 import controlFlowImg from "@/assets/python/control-flow.svg";
 
@@ -278,3 +279,44 @@ if True:
 <Aside title="နောက်တစ်ဆင့်">
 Control Flow ကို ကောင်းကောင်းနားလည်ပြီဆိုရင်တော့ **Module 3 — Functions** မှာ Code တွေကို ပြန်သုံးလို့ရအောင် ဘယ်လို စီစဉ်မလဲဆိုတာ ဆက်လက်လေ့လာသွားပါမယ်!
 </Aside>
+
+## လက်တွေ့လေ့ကျင့်ခန်း · အသုံးစရိတ် စစ်မယ်
+
+အောက်ပါ code ကို မစမ်းခင် ဘာထွက်မလဲ ခန့်မှန်းပါ။
+
+~~~python
+total = 0
+for amount in [1200, 0, 1800]:
+    if amount <= 0:
+        continue
+    total += amount
+print(total)
+~~~
+
+<Quiz client:visible title="Loop ရလဒ်ကို ခန့်မှန်းပါ" questions={[
+  { question: "နောက်ဆုံး print က ဘာကို ပြမလဲ။", options: ["1200", "1800", "3000"], correctIndex: 2, explanation: "continue ကြောင့် 0 ပါသောအကြိမ်ကို ကျော်ပြီး 1200 နှင့် 1800 ကို ပေါင်းပါတယ်။" }
+]} />
+
+**ကိုယ်တိုင်လုပ်ကြည့်ပါ။** [500, -100, 1200, 0] ထဲက အပေါင်းကိန်းတန်ဖိုးများ၏ စုစုပေါင်းနှင့် အရေအတွက်ကို ထုတ်ပြပါ။ အဖြေမှာ 1700 နှင့် 2 ဖြစ်ရပါမယ်။
+
+<details>
+<summary>အရိပ်အမြွက်</summary>
+
+စုစုပေါင်းနှင့် အရေအတွက်ကို ၀ မှ စပါ။ တန်ဖိုးတစ်ခုကို လက်ခံမှ နှစ်ခုလုံး ပြောင်းပါ။
+
+</details>
+
+<details>
+<summary>နမူနာအဖြေ</summary>
+
+~~~python
+total = 0
+count = 0
+for amount in [500, -100, 1200, 0]:
+    if amount > 0:
+        total += amount
+        count += 1
+print(total, count)
+~~~
+
+</details>

@@ -1,0 +1,49 @@
+---
+title: "State နှင့် Events"
+description: "React useState နှင့် immutable list updates သုံးပြီး အသုံးစရိတ် ထည့်၊ ဖျက်၊ စုပေါင်းပါ။"
+---
+
+State သည် component က ပြန်ဆွဲသည့်အခါ မှတ်ထားရမည့် ဒေတာဖြစ်ပါတယ်။ အရင်သင်ခန်းစာက `Expense` type ကို ဆက်သုံးပြီး `App` component ကို အောက်ပါအတိုင်း ပြောင်းပါ။
+
+~~~tsx
+import { useState } from "react";
+
+// Keep the Expense type from the previous lesson.
+export default function App() {
+  const [expenses, setExpenses] = useState<Expense[]>([]);
+  const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+
+  function addSample() {
+    const expense = { id: crypto.randomUUID(), label: "မုန့်", amount: 1500 };
+    setExpenses((previous) => [...previous, expense]);
+  }
+
+  function removeExpense(id: string) {
+    setExpenses((previous) => previous.filter((expense) => expense.id !== id));
+  }
+
+  return (
+    <main>
+      <h1>အသုံးစရိတ်မှတ်တမ်း</h1>
+      <button type="button" onClick={addSample}>နမူနာတစ်ခုထည့်ပါ</button>
+      <p>စုစုပေါင်း {total} ကျပ်</p>
+      <ul>
+        {expenses.map((expense) => (
+          <li key={expense.id}>
+            {expense.label} · {expense.amount} ကျပ်
+            <button type="button" onClick={() => removeExpense(expense.id)}>ဖျက်မယ်</button>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+~~~
+
+`setExpenses` က ပြောင်းလဲမှုကို React ထံ အကြောင်းကြားပါတယ်။ Array အသစ်တစ်ခု ဖန်တီးပြီး အပ်ဒိတ်လုပ်ပါ။ စုစုပေါင်းကို စာရင်းမှ တွက်လို့ရသဖြင့် သီးခြား state မလိုပါ။
+
+## ကိုယ်တိုင်လုပ်ကြည့်ပါ
+
+နမူနာ အသုံးစရိတ်နှစ်ခုထည့်ပါ။ စုစုပေါင်း ၃၀၀၀ ကျပ် ဖြစ်ရမယ်။ တစ်ခုကို ဖျက်ပြီး ၁၅၀၀ ကျပ် ဖြစ်ကြောင်း စစ်ပါ။ စာရင်းအလွတ်တွင် လမ်းညွှန်စာ တစ်ကြောင်း ပြပါ။
+
+[Forms နှင့် validation သို့](/react-typescript/forms)

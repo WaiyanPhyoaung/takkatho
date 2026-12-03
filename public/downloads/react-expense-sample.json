@@ -1,0 +1,12 @@
+[
+  {
+    "id": "sample-snack",
+    "label": "မုန့်",
+    "amount": 1500
+  },
+  {
+    "id": "sample-ride",
+    "label": "ကားခ",
+    "amount": 800
+  }
+]

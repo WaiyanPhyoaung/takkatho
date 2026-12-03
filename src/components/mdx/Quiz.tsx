@@ -103,6 +103,7 @@ export const Quiz: React.FC<QuizProps> = ({ title = "သင်ခန်းစာ
                       key={oIdx}
                       onClick={() => handleSelect(qIdx, oIdx)}
                       disabled={submitted}
+                      aria-pressed={isSelected}
                       className={`w-full text-left p-3.5 rounded-xl border text-sm leading-relaxed transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer disabled:cursor-default ${optionStyle}`}
                     >
                       <span>{opt}</span>
@@ -133,7 +134,7 @@ export const Quiz: React.FC<QuizProps> = ({ title = "သင်ခန်းစာ
       <div className="mt-8 pt-6 border-t border-gray-200 dark:border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-4">
         {submitted ? (
           <div className="flex items-center gap-4 w-full justify-between">
-            <div className="text-lg font-bold text-gray-900 dark:text-white">
+            <div role="status" className="text-lg font-bold text-gray-900 dark:text-white">
               ရမှတ်:{" "}
               <span className="text-orange-700 dark:text-orange-400">{calculateScore()}</span> / {questions.length}
             </div>

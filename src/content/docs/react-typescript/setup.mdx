@@ -1,0 +1,40 @@
+---
+title: "Vite နှင့် React စတင်ခြင်း"
+description: "React + TypeScript project အသစ်ဖန်တီးပြီး TSX ကို ပထမဆုံး စမ်းသပ်ပါ။"
+---
+
+React မှာ app တစ်ခုကို UI အစိတ်အပိုင်းများအဖြစ် ခွဲရေးပါတယ်။ ဒီသင်ခန်းစာမှာ Vite ဖြင့် project တစ်ခုဖန်တီးပြီး component တစ်ခုကို ပြင်ပါမယ်။
+
+## စတင်ရန်
+
+Terminal ထဲမှာ Node.js နှင့် npm version ကို စစ်ပါ။ လက်ရှိ Node.js လိုအပ်ချက်ကို [Vite Guide](https://vite.dev/guide/) တွင် ကြည့်ပါ။
+
+~~~sh
+node --version
+npm --version
+npm create vite@latest expense-tracker -- --template react-ts
+cd expense-tracker
+npm install
+npm run dev
+~~~
+
+Terminal မှ ဖော်ပြသော local URL ကို ဖွင့်ပါ။ `src/App.tsx` ရှိ အကြောင်းအရာကို အောက်ပါ code ဖြင့် အစားထိုးပါ။
+
+~~~tsx
+export default function App() {
+  return (
+    <main>
+      <h1>အသုံးစရိတ်မှတ်တမ်း</h1>
+      <p>ဒီနေ့ အသုံးစရိတ်ကို မှတ်ထားမယ်။</p>
+    </main>
+  );
+}
+~~~
+
+JSX တွင် HTML နှင့်ဆင်တူသည့် markup ကို JavaScript ထဲ၌ ရေးပါတယ်။ TypeScript နှင့် တွဲသုံးသည့်ဖိုင်ကို `.tsx` ဟု အမည်ပေးပါ။ Component အမည်ကို `App` ကဲ့သို့ စာလုံးအကြီးဖြင့် စပါ။
+
+## ကိုယ်တိုင်လုပ်ကြည့်ပါ
+
+ခေါင်းစဉ်အောက်တွင် ကိုယ်ပိုင်ရည်ရွယ်ချက် တစ်ကြောင်းထည့်ပါ။ ဖိုင်သိမ်းပြီး browser တွင် ပြောင်းလဲသွားသည်ကို စစ်ပါ။ Terminal အသစ်တစ်ခုထဲ၌ `npm run build` လုပ်၍ production build အောင်မြင်ကြောင်း စစ်ပါ။
+
+[Components နှင့် props သို့](/react-typescript/components)

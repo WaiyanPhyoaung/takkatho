@@ -13,19 +13,19 @@ import { join } from "node:path";
 
 import { sidebar } from "../config/sidebar.mjs";
 
-const collectSlugs = (items = []) =>
+const collectLessons = (items = []) =>
   items.flatMap((item) => {
-    if (item.items) return collectSlugs(item.items);
-    return item.slug ? [item.slug] : [];
+    if (item.items) return collectLessons(item.items);
+    return item.slug ? [{ path: `/${item.slug}`, title: item.label }] : [];
   });
 
 /**
  * One entry per course, in sidebar order.
- * @type {{ label: string, dir: string, href: string, lessonCount: number }[]}
+ * @type {{ label: string, dir: string, href: string, lessonCount: number, lessons: { path: string, title: string }[] }[]}
  */
 export const courses = sidebar.map((group) => {
-  const slugs = collectSlugs(group.items);
-  const dirs = new Set(slugs.map((slug) => slug.split("/")[0]));
+  const entries = collectLessons(group.items);
+  const dirs = new Set(entries.map(({ path }) => path.split("/")[1]));
   if (dirs.size !== 1) {
     throw new Error(
       `Sidebar group "${group.label}" mixes course folders (${[...dirs].join(", ")}). ` +
@@ -33,14 +33,16 @@ export const courses = sidebar.map((group) => {
     );
   }
   const [dir] = dirs;
+  const lessons = entries.filter(({ path }) => path !== `/${dir}`);
   return {
     label: group.label,
     dir,
     // Where a course card should send a learner: the first page in the sidebar.
-    href: `/${slugs[0]}`,
+    href: entries[0].path,
     // A course's own overview page (slug equal to the folder name) introduces
     // the course; it is not a lesson.
-    lessonCount: slugs.filter((slug) => slug !== dir).length,
+    lessonCount: lessons.length,
+    lessons,
   };
 });
 

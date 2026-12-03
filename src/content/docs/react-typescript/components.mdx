@@ -1,0 +1,40 @@
+---
+title: "Components၊ Props နှင့် Lists"
+description: "Typed props၊ JSX lists နှင့် stable keys သုံးပြီး အသုံးစရိတ်စာရင်း ပြပါ။"
+---
+
+ဒေတာတူညီသော ပုံစံဖြင့် ပြသရသော item များကို component တစ်ခုဖြင့် ရေးပြီး ပြန်သုံးနိုင်ပါတယ်။ Component ထဲသို့ ပေးလိုက်သော input ကို props လို့ ခေါ်ပါတယ်။
+
+~~~tsx
+type Expense = { id: string; label: string; amount: number };
+
+const sample: Expense[] = [
+  { id: "food-1", label: "မုန့်", amount: 1500 },
+  { id: "ride-1", label: "ကားခ", amount: 800 },
+];
+
+function ExpenseRow({ expense }: { expense: Expense }) {
+  return <li>{expense.label} · {expense.amount} ကျပ်</li>;
+}
+
+export default function App() {
+  return (
+    <main>
+      <h1>အသုံးစရိတ်မှတ်တမ်း</h1>
+      <ul>
+        {sample.map((expense) => (
+          <ExpenseRow key={expense.id} expense={expense} />
+        ))}
+      </ul>
+    </main>
+  );
+}
+~~~
+
+`amount` ကို စာသားဖြင့် မပေးနိုင်တာကို TypeScript က ပြပေးပါမယ်။ `key` က စာရင်းပြောင်းသော်လည်း row တစ်ခုချင်းစီကို React ခွဲခြားပေးပါတယ်။ Array index အစား ဒေတာထဲရှိ တည်ငြိမ်သော ဂဏန်း သို့မဟုတ် ID ကို သုံးပါ။
+
+## ကိုယ်တိုင်လုပ်ကြည့်ပါ
+
+နမူနာစာရင်းထဲကို ၅၀၀ ကျပ် တန်ဖိုးရှိ item တစ်ခု သီးခြား ID ဖြင့် ထည့်ပါ။ စာရင်းထဲတွင် item သုံးခု မြင်ရပါမယ်။ `amount` ကို စာသားတစ်ခု ပေးကြည့်ပြီး editor ပြသသော type error ကို ဖတ်ပါ။ ပြီးလျှင် ကိန်းဂဏန်းအဖြစ် ပြန်ထားပါ။
+
+[State နှင့် events သို့](/react-typescript/state)

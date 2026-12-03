@@ -1,7 +1,7 @@
 ---
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
-import Search from "@astrojs/starlight/components/Search.astro";
+import Search from "@/components/starlight/CourseSearch.astro";
 import "../styles/global.css";
 import {
   DEFAULT_DESCRIPTION,
@@ -68,6 +68,7 @@ const schemas = [...siteSchemas, ...jsonLd];
 const navLinks = [
   { href: "/courses", label: "Courses" },
   { href: "/roadmaps", label: "Roadmaps" },
+  { href: "/my-learning", label: "My Learning" },
   { href: "/cheatsheets", label: "Cheat Sheets" },
   { href: "/about", label: "About" },
 ];
@@ -368,7 +369,7 @@ const year = new Date().getFullYear();
             <svg class="w-4 h-4 flex-shrink-0 hidden sm:block" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
             </svg>
-            <span class="font-medium">ဒီ Platform လေး ဆက်ပြီးရပ်တည်နိုင်ဖို့ ကူညီပေးပါဦးနော် 🙏</span>
+            <span class="font-medium">တက္ကသိုလ်ကို ပံ့ပိုးပါ</span>
             <a
               href="/about#donation"
               class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-stone-900 hover:bg-stone-800 font-semibold transition-colors whitespace-nowrap text-white"

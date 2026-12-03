@@ -1,17 +1,11 @@
 import React, { useState, useEffect } from "react";
+import { BOOKMARKS_KEY, bookmarkedLessonPaths, COMPLETED_PREFIX, COURSE_PATHS_KEY, readStored, type CompletedCourseMap } from "@/lib/learning-progress";
 
 interface LessonCompletionProps {
   lessonId?: string;
   lessonTitle?: string;
   legacyId?: string;
 }
-
-type CompletedCourseMap = Record<
-  string,
-  { path: string; courseDir: string; title: string; completedAt: number }
->;
-
-const COURSE_PATHS_KEY = "takkatho_course_paths";
 
 export const LessonCompletion: React.FC<LessonCompletionProps> = ({
   lessonId,
@@ -21,17 +15,19 @@ export const LessonCompletion: React.FC<LessonCompletionProps> = ({
   const [completed, setCompleted] = useState<boolean>(false);
   const [key, setKey] = useState<string>("");
   const [normalizedPath, setNormalizedPath] = useState<string>("");
+  const [bookmarked, setBookmarked] = useState(false);
 
   useEffect(() => {
     const pathId = window.location.pathname.replace(/\/$/, "");
     const resolvedId = (lessonId || pathId).replace(/\/$/, "");
     setNormalizedPath(pathId || resolvedId);
-    const storageKey = `takkatho_completed_${resolvedId}`;
+    const storageKey = `${COMPLETED_PREFIX}${resolvedId}`;
     setKey(storageKey);
 
     try {
+      setBookmarked(bookmarkedLessonPaths(localStorage).has(pathId));
       const isDone = localStorage.getItem(storageKey) === "true";
-      const legacyKey = legacyId ? `takkatho_completed_${legacyId}` : "";
+      const legacyKey = legacyId ? `${COMPLETED_PREFIX}${legacyId}` : "";
       const isLegacyDone = legacyKey ? localStorage.getItem(legacyKey) === "true" : false;
 
       if (isDone || isLegacyDone) {
@@ -42,8 +38,7 @@ export const LessonCompletion: React.FC<LessonCompletionProps> = ({
         }
         const canonicalPath = pathId || resolvedId;
         if (canonicalPath.startsWith("/")) {
-          const rawPaths = localStorage.getItem(COURSE_PATHS_KEY);
-          const parsed: CompletedCourseMap = rawPaths ? JSON.parse(rawPaths) : {};
+          const parsed = readStored<CompletedCourseMap>(localStorage, COURSE_PATHS_KEY) ?? {};
           if (!parsed[canonicalPath]) {
             const courseDir = canonicalPath.split("/").filter(Boolean)[0] ?? "";
             parsed[canonicalPath] = {
@@ -69,8 +64,7 @@ export const LessonCompletion: React.FC<LessonCompletionProps> = ({
     const nextState = !completed;
     setCompleted(nextState);
     try {
-      const rawPaths = localStorage.getItem(COURSE_PATHS_KEY);
-      const parsed: CompletedCourseMap = rawPaths ? JSON.parse(rawPaths) : {};
+      const parsed = readStored<CompletedCourseMap>(localStorage, COURSE_PATHS_KEY) ?? {};
       if (nextState) {
         localStorage.setItem(key, "true");
         if (normalizedPath) {
@@ -89,7 +83,7 @@ export const LessonCompletion: React.FC<LessonCompletionProps> = ({
       } else {
         localStorage.removeItem(key);
         if (legacyId) {
-          localStorage.removeItem(`takkatho_completed_${legacyId}`);
+          localStorage.removeItem(`${COMPLETED_PREFIX}${legacyId}`);
         }
         if (normalizedPath && parsed[normalizedPath]) {
           delete parsed[normalizedPath];
@@ -98,6 +92,20 @@ export const LessonCompletion: React.FC<LessonCompletionProps> = ({
       }
     } catch {
       // Ignore storage quota / access errors so toggle state still works in-memory.
+    }
+  };
+
+  const toggleBookmark = () => {
+    if (!normalizedPath) return;
+    try {
+      const bookmarks = bookmarkedLessonPaths(localStorage);
+      const nextState = !bookmarks.has(normalizedPath);
+      if (nextState) bookmarks.add(normalizedPath);
+      else bookmarks.delete(normalizedPath);
+      localStorage.setItem(BOOKMARKS_KEY, JSON.stringify([...bookmarks]));
+      setBookmarked(nextState);
+    } catch {
+      // Learning remains available if the browser blocks storage.
     }
   };
 
@@ -119,6 +127,7 @@ export const LessonCompletion: React.FC<LessonCompletionProps> = ({
         </div>
       </div>
 
+      <div className="flex flex-wrap items-center gap-2">
       <button
         type="button"
         onClick={toggleCompletion}
@@ -137,6 +146,15 @@ export const LessonCompletion: React.FC<LessonCompletionProps> = ({
           <span>Mark as Completed ✓</span>
         )}
       </button>
+      <button
+        type="button"
+        onClick={toggleBookmark}
+        aria-pressed={bookmarked}
+        className="rounded-xl border border-orange-600/35 px-4 py-2.5 text-sm font-semibold text-orange-800 dark:text-orange-300"
+      >
+        {bookmarked ? "သိမ်းထားပြီး" : "နောက်မှ ဖတ်ရန် သိမ်းမယ်"}
+      </button>
+      </div>
     </div>
   );
 };

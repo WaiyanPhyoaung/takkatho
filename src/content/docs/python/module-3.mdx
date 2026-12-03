@@ -4,6 +4,7 @@ description: "Python တွင် Functions များ တည်ဆောက�
 ---
 
 import { Aside } from "@astrojs/starlight/components";
+import Quiz from "@/components/mdx/Quiz";
 import ContentImage from "@/components/Content-image.astro";
 import functionsImg from "@/assets/python/functions.svg";
 import scopeImg from "@/assets/python/scope.svg";
@@ -260,3 +261,46 @@ def add(a, b):
 <Aside title="နောက်တစ်ဆင့်">
 Functions ကို ကောင်းကောင်း သိပြီဆိုရင်တော့ **Module 4 — Data Structures** မှာ Data အများကြီးကို ဘယ်လို စီမံမလဲဆိုတာ ဆက်လက် သင်ကြားပေးသွားပါမယ်!
 </Aside>
+
+## လက်တွေ့လေ့ကျင့်ခန်း · ပြန်သုံးနိုင်သော Function
+
+~~~python
+def with_delivery(amount, delivery=500):
+    return amount + delivery
+
+print(with_delivery(1200, 0))
+~~~
+
+<Quiz client:visible title="Function ရလဒ်ကို ခန့်မှန်းပါ" questions={[
+  { question: "delivery အဖြစ် 0 ထည့်ပေးရင် ဘယ်တန်ဖိုးကို ပြန်ပေးမလဲ။", options: ["1200", "1700", "0"], correctIndex: 0, explanation: "Argument အဖြစ် 0 ပေးထားသောကြောင့် default value 500 ကို မသုံးပါ။" }
+]} />
+
+**ကိုယ်တိုင်လုပ်ကြည့်ပါ။** sum_expenses function ကို ရေးပါ။ အပေါင်းကိန်းများကို စုပေါင်းပြီး ပြန်ပေးပါ။
+
+~~~python
+assert sum_expenses([500, -100, 1200, 0]) == 1700
+assert sum_expenses([]) == 0
+~~~
+
+<details>
+<summary>အရိပ်အမြွက်</summary>
+
+အရင်လေ့ကျင့်ခန်းက loop ကို function ထဲ ထည့်ပါ။ စုပေါင်းတန်ဖိုးကို loop အပြင်တွင် ပြန်ပေးပါ။
+
+</details>
+
+<details>
+<summary>နမူနာအဖြေ</summary>
+
+~~~python
+def sum_expenses(amounts):
+    total = 0
+    for amount in amounts:
+        if amount > 0:
+            total += amount
+    return total
+~~~
+
+</details>
+
+[အသုံးစရိတ်မှတ်တမ်း project ကို ဆက်လုပ်ပါ](/python/expense-project)။

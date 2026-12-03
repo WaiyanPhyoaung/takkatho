@@ -3,6 +3,7 @@ import StandaloneLayout from "../layouts/StandaloneLayout.astro";
 import { coursesData } from "@/components/CoursesListing";
 import { courseDirOf, lessonCountFor, totalLessons } from "../lib/course-stats.mjs";
 import { CHEATSHEET_DATA, TOTAL_COMMANDS } from "../data/cheatsheets";
+import { roadmaps } from "@/data/roadmaps";
 import { SHOW_PROGRAMMING_WITH_AI_HOMEPAGE_BANNER } from "../config/site.mjs";
 
 // Lesson counts on the hand-built cards below come from the sidebar, so they
@@ -26,6 +27,15 @@ const cheatsheetCards = CHEATSHEET_DATA.map((section) => ({
 // Latest & recently expanded flagship courses rendered on the homepage, backed
 // by coursesData and sidebar lesson counts so titles/descriptions/counts never drift.
 const LATEST_FEATURED_SPECS = [
+  {
+    id: "react-typescript",
+    badge: "NEW",
+    badgeClass: "bg-cyan-100 dark:bg-cyan-900/50 text-cyan-800 dark:text-cyan-300",
+    iconGradient: "from-cyan-700 to-blue-600 shadow-cyan-500/25",
+    cardHover: "hover:shadow-cyan-500/10",
+    titleHover: "group-hover:text-cyan-700 dark:group-hover:text-cyan-300",
+    iconPath: "M8 6l-6 6 6 6m8-12l6 6-6 6m-3-14l-2 16",
+  },
   {
     id: "ai-agents",
     badge: "NEW",
@@ -106,66 +116,7 @@ const latestFeaturedCourses = LATEST_FEATURED_SPECS.map((spec) => {
   };
 });
 
-// Overview learning-path diagram rendered in the "Where to Start" section.
-const OVERVIEW_FOUNDATIONS = [
-  { label: "HTML & CSS", href: "/html", tag: "Web UI" },
-  { label: "JavaScript", href: "/javascript", tag: "Web Logic" },
-  { label: "Python", href: "/python", tag: "Core Coding" },
-  { label: "Git & GitHub", href: "/git-course", tag: "Workflow" },
-];
 
-const OVERVIEW_TRACKS = [
-  {
-    id: "Track A",
-    title: "Full-Stack Web",
-    subtitle: "Frontend + APIs + SSR",
-    borderClass: "border-amber-500/35",
-    badgeClass:
-      "bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300",
-    stepHover: "hover:border-amber-500/60 hover:text-amber-700 dark:hover:text-amber-300",
-    steps: [
-      { label: "CSS & Layout", href: "/css" },
-      { label: "TypeScript", href: "/typescript" },
-      { label: "Node.js & Express", href: "/nodejs" },
-      { label: "Next.js App Router", href: "/nextjs" },
-    ],
-  },
-  {
-    id: "Track B",
-    title: "AI & Automation",
-    subtitle: "Agents + Data + Scraping",
-    borderClass: "border-purple-500/35",
-    badgeClass:
-      "bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-300",
-    stepHover: "hover:border-purple-500/60 hover:text-purple-700 dark:hover:text-purple-300",
-    steps: [
-      { label: "AI Proficiency", href: "/ai-proficiency" },
-      { label: "n8n Workflows", href: "/n8n-course" },
-      { label: "Python Data & Scraping", href: "/python-datascience" },
-      { label: "AI Agents & RAG", href: "/ai-agents" },
-    ],
-  },
-  {
-    id: "Track C",
-    title: "Backend & DevOps",
-    subtitle: "Databases + Cloud + Scale",
-    borderClass: "border-cyan-500/35",
-    badgeClass: "bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-300",
-    stepHover: "hover:border-sky-500/60 hover:text-sky-700 dark:hover:text-sky-300",
-    steps: [
-      { label: "SQL & Relational DB", href: "/sql-course" },
-      { label: "MongoDB NoSQL", href: "/mongodb-course" },
-      { label: "Docker & Linux VPS", href: "/linux-devops" },
-      { label: "Software Architecture", href: "/software-architecture" },
-    ],
-  },
-];
-
-const OVERVIEW_LEVEL_UP = [
-  { label: "Data Structures & Algorithms", href: "/dsa" },
-  { label: "Web Performance", href: "/web-performance" },
-  { label: "Cheat Sheets Hub", href: "/cheatsheets" },
-];
 ---
 
 <StandaloneLayout
@@ -173,205 +124,53 @@ const OVERVIEW_LEVEL_UP = [
   description="မြန်မာဘာသာဖြင့် programming သင်ခန်းစာများကို လေ့လာပါ။ AI Agents, Python Data Science, Linux DevOps, Docker, Next.js, TypeScript နှင့် အခြား နည်းပညာများ"
 >
   <div class="neo-page neo-home">
-    <!-- Hero Section -->
     <section class="neo-hero relative overflow-hidden">
-      <!-- Animated Background -->
-      <div
-        class="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-orange-950/40 dark:via-gray-950/80 dark:to-gray-900/80"
-      >
-      </div>
-      <canvas
-        id="matrix-canvas"
-        class="absolute inset-0 w-full h-full pointer-events-none opacity-60 dark:opacity-80 mix-blend-multiply dark:mix-blend-screen"
-      ></canvas>
-
-      <!-- Gradient Orbs -->
-      <div
-        class="absolute top-20 left-10 w-72 h-72 bg-amber-400/20 dark:bg-amber-500/10 rounded-full blur-3xl animate-pulse"
-      >
-      </div>
-      <div
-        class="absolute bottom-20 right-10 w-96 h-96 bg-orange-400/20 dark:bg-orange-500/10 rounded-full blur-3xl animate-pulse"
-        style="animation-delay: 1s;"
-      >
-      </div>
-      <div
-        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-yellow-400/10 dark:bg-yellow-500/5 rounded-full blur-3xl"
-      >
-      </div>
-
-      <div
-        class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32"
-      >
-        <div class="text-center">
-          <!-- Main Heading -->
-          <h1
-            class="text-4xl sm:text-5xl lg:text-7xl font-bold mb-6 leading-tight relative"
+      <div class="home-hero-pattern absolute inset-0 dot-pattern" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-4xl px-4 py-9 text-center sm:px-6 sm:py-14 lg:py-17">
+        <h1 class="mb-3 text-4xl font-bold leading-tight text-orange-800 dark:text-orange-400 sm:text-6xl">တက္ကသိုလ်</h1>
+        <p class="mx-auto mb-5 max-w-xl text-base font-medium leading-relaxed text-gray-800 dark:text-gray-200 sm:text-lg">
+          မြန်မာဘာသာဖြင့် ပရိုဂရမ်ရေးနည်း သင်ယူပြီး ကိုယ်ပိုင် project တစ်ခု တည်ဆောက်ပါ။
+        </p>
+        <a href="/python/module-1/#first-python-task" class="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-800 px-6 py-3 font-semibold text-white hover:bg-orange-900">
+          စတင်လေ့လာမယ် <span aria-hidden="true">→</span>
+        </a>
+        <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">Python ဖြင့် ပထမဆုံး လက်တွေ့လေ့ကျင့်ခန်း</p>
+        <div id="continue-learning" class="mt-4" hidden>
+          <a
+            id="continue-learning-link"
+            href="/courses"
+            class="group inline-flex max-w-full items-center gap-3 rounded-2xl border border-orange-500/25 bg-white/80 dark:bg-stone-900/70 px-4 py-3 text-left shadow-sm backdrop-blur-md transition-colors hover:border-orange-500/60"
           >
-            <span
-              class="text-orange-600 dark:text-orange-500 drop-shadow-[0_0_25px_rgba(234,88,12,0.4)]"
-              >တက္ကသိုလ်</span
-            >
-            <br />
-          </h1>
-
-          <!-- Subtitle -->
-          <p
-            class="text-lg sm:text-xl text-gray-700 dark:text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed font-medium"
-          >
-            <span
-              class="inline-block py-2 bg-gradient-to-r from-amber-600 via-orange-600 to-red-600 dark:from-amber-400 dark:via-orange-400 dark:to-red-400 bg-clip-text text-transparent"
-            >
-              မိမိဘာသာစကားဖြင့် နက်နက်ရှိုင်းရှိုင်းနားလည်အောင် လေ့လာပါ။
+            <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-orange-700 text-white" aria-hidden="true">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
             </span>
-          </p>
+            <span class="min-w-0">
+              <span class="block text-xs font-semibold text-orange-700 dark:text-orange-400">ဆက်လေ့လာရန်</span>
+              <span id="continue-learning-title" class="block truncate text-sm font-semibold text-gray-900 dark:text-white"></span>
+              <span id="continue-learning-course" class="block truncate text-xs text-gray-600 dark:text-gray-400"></span>
+            </span>
+          </a>
+        </div>
+        <script is:inline>
+          (() => {
+            try {
+              const data = JSON.parse(localStorage.getItem("takkatho-last-lesson") || "null");
+              // Same-site paths only ("/x", never "//host"), and nothing stale.
+              const fresh = data && Date.now() - Number(data.at) < 180 * 86_400_000;
+              if (!fresh || typeof data.path !== "string" || !/^\/(?:[a-zA-Z0-9_-]+\/)+[a-zA-Z0-9_-]+\/?$/.test(data.path)) return;
+              document.getElementById("continue-learning-link").href = data.path;
+              document.getElementById("continue-learning-title").textContent = String(data.title || "");
+              document.getElementById("continue-learning-course").textContent = String(data.course || "");
+              document.getElementById("continue-learning").hidden = false;
+            } catch {
+              // Blocked storage or a malformed entry: show nothing.
+            }
+          })();
+        </script>
 
-          <!-- CTA Buttons -->
-          <div
-            class="hero-cta flex flex-wrap items-center justify-center gap-3 mb-16 relative z-10"
-          >
-            <a
-              href="/courses"
-              class="neo-btn group flex items-center py-3.5 px-6 gap-2.5 bg-orange-700 hover:bg-orange-800 text-white font-semibold text-base hover:-translate-y-0.5 transition-all duration-300 shadow-lg shadow-orange-500/25 rounded-2xl"
-            >
-              <span>သင်ခန်းစာများ</span>
-              <svg
-                class="w-4 h-4 group-hover:translate-x-1 transition-transform"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-              </svg>
-            </a>
-            <a
-              href="/roadmaps"
-              class="neo-btn group flex items-center py-3.5 px-6 gap-2.5 bg-white/80 backdrop-blur-md dark:bg-stone-900/80 border border-gray-200 dark:border-stone-800 text-gray-800 dark:text-gray-200 font-semibold text-base hover:-translate-y-0.5 transition-all duration-300 rounded-2xl hover:border-orange-500/50"
-            >
-              <span>Career Roadmaps</span>
-              <svg
-                class="w-4 h-4 group-hover:translate-x-1 transition-transform text-orange-600 dark:text-orange-400"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
-              </svg>
-            </a>
-            <a
-              href="/about"
-              class="neo-btn group flex items-center py-3.5 px-6 gap-2.5 bg-white/80 backdrop-blur-md dark:bg-stone-900/80 border border-gray-200 dark:border-stone-800 text-gray-800 dark:text-gray-200 font-semibold text-base hover:-translate-y-0.5 transition-all duration-300 rounded-2xl hover:border-orange-500/50"
-            >
-              <span>ကျွန်ုပ်တို့အကြောင်း</span>
-              <svg
-                class="w-4 h-4 group-hover:translate-x-1 transition-transform text-orange-500"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-              </svg>
-            </a>
-          </div>
-
-          {/*
-            Continue learning. Lesson pages record the last lesson opened
-            (see RECORD_LAST_LESSON in astro.config.mjs). This stays hidden for
-            new visitors; for returning ones the inline script fills it in while
-            the page is still parsing, so it appears without shifting the layout.
-          */}
-          <div id="continue-learning" class="relative z-10 -mt-8 mb-12" hidden>
-            <a
-              id="continue-learning-link"
-              href="/courses"
-              class="group inline-flex max-w-full items-center gap-3 rounded-2xl border border-orange-500/25 bg-white/80 dark:bg-stone-900/70 px-4 py-3 text-left shadow-sm backdrop-blur-md transition-colors hover:border-orange-500/60"
-            >
-              <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-orange-700 text-white" aria-hidden="true">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
-              </span>
-              <span class="min-w-0">
-                <span class="block text-xs font-semibold text-orange-700 dark:text-orange-400">ဆက်လေ့လာရန်</span>
-                <span id="continue-learning-title" class="block truncate text-sm font-semibold text-gray-900 dark:text-white"></span>
-                <span id="continue-learning-course" class="block truncate text-xs text-gray-600 dark:text-gray-400"></span>
-              </span>
-            </a>
-          </div>
-          <script is:inline>
-            (() => {
-              try {
-                const data = JSON.parse(localStorage.getItem("takkatho-last-lesson") || "null");
-                // Same-site paths only ("/x", never "//host"), and nothing stale.
-                const fresh = data && Date.now() - Number(data.at) < 180 * 86_400_000;
-                if (!fresh || typeof data.path !== "string" || !/^\/(?!\/)/.test(data.path)) return;
-                document.getElementById("continue-learning-link").href = data.path;
-                document.getElementById("continue-learning-title").textContent = String(data.title || "");
-                document.getElementById("continue-learning-course").textContent = String(data.course || "");
-                document.getElementById("continue-learning").hidden = false;
-              } catch {
-                // Blocked storage or a malformed entry: show nothing.
-              }
-            })();
-          </script>
-
-          <!-- Stats -->
-          <div
-            class="neo-stats inline-flex flex-wrap items-center justify-center gap-8 md:gap-12 px-8 py-6 relative z-10"
-          >
-            <div class="text-center">
-              <div
-                class="text-3xl md:text-4xl font-bold text-orange-600 dark:text-orange-400"
-              >
-                {coursesData.length}
-              </div>
-              <div
-                class="text-sm text-orange-800/70 dark:text-orange-300/70 mt-1"
-              >
-                Courses
-              </div>
-            </div>
-            <div class="w-px h-12 bg-orange-200/60 dark:bg-orange-900/50"></div>
-            <div class="text-center">
-              <div
-                class="text-3xl md:text-4xl font-bold text-orange-600 dark:text-orange-400"
-              >
-                {totalLessons}
-              </div>
-              <div
-                class="text-sm text-orange-800/70 dark:text-orange-300/70 mt-1"
-              >
-                Lessons
-              </div>
-            </div>
-            <div
-              class="w-px h-12 bg-orange-200/60 dark:bg-orange-900/50 hidden sm:block"
-            >
-            </div>
-            <div class="text-center hidden sm:block">
-              <div
-                class="text-3xl md:text-4xl font-bold text-orange-600 dark:text-orange-400"
-              >
-                100%
-              </div>
-              <div
-                class="text-sm text-orange-800/70 dark:text-orange-300/70 mt-1"
-              >
-                Free
-              </div>
-            </div>
-          </div>
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-gray-700 dark:text-gray-300">
+          <span><strong>{coursesData.length}</strong> သင်တန်း · <strong>{totalLessons}</strong> သင်ခန်းစာ</span>
+          <a class="font-semibold text-orange-800 underline underline-offset-2 dark:text-orange-300" href="/courses">သင်တန်းအားလုံး</a>
         </div>
       </div>
     </section>
@@ -413,185 +212,22 @@ const OVERVIEW_LEVEL_UP = [
     </section>
     )}
 
-    <!-- Where to Start Diagram Overview Section -->
-    <section class="py-16 dark:bg-[#0c0a09] neo-alt relative">
-      <div
-        class="absolute inset-0 bg-[linear-gradient(to_right,#f9731610_1px,transparent_1px),linear-gradient(to_bottom,#f9731610_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]"
-      >
-      </div>
-      <div
-        class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10"
-      >
-        <h2
-          class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4"
-        >
-          ဘယ်ကနေ စတင်လေ့လာရမလဲ?
-        </h2>
-        <p class="text-base sm:text-lg text-gray-700 dark:text-gray-300 max-w-3xl mx-auto mb-10 font-medium">
-          Programming အခြေခံမှစပြီး ခင်ဗျား ရွေးချယ်လိုသည့် Career လမ်းကြောင်းအထိ
-          အဆင့်ဆင့် တက်လှမ်းနိုင်မည့် Learning Overview Diagram (Course တစ်ခုချင်းစီကို နှိပ်၍ တိုက်ရိုက် ဝင်ဖတ်နိုင်ပါတယ်)
-        </p>
-
-        <!-- Diagram Canvas -->
-        <div
-          class="rounded-3xl p-5 sm:p-8 bg-white/85 dark:bg-stone-950/75 border border-orange-500/20 backdrop-blur-xl shadow-2xl shadow-orange-500/10 dark:shadow-orange-500/5"
-        >
-          <!-- Stage 1: Foundations Root Node -->
-          <div
-            class="max-w-3xl mx-auto rounded-2xl border-2 border-orange-500/35 bg-gradient-to-br from-orange-500/10 via-amber-500/5 to-transparent p-4 sm:p-5"
-          >
-            <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
-              <span
-                class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-700 text-white"
-              >
-                Step 1 · Start Here
-              </span>
-              <span class="text-sm font-bold text-gray-900 dark:text-white">
-                Core Foundations (အခြေခံ အုတ်မြစ်)
-              </span>
-            </div>
-            <div class="flex flex-wrap items-center justify-center gap-2.5">
-              {
-                OVERVIEW_FOUNDATIONS.map((item, idx) => (
-                  <>
-                    <a
-                      href={item.href}
-                      class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-stone-900 border border-orange-500/25 hover:border-orange-500 text-sm font-semibold text-gray-900 dark:text-white shadow-sm hover:-translate-y-0.5 transition-all"
-                    >
-                      <span>{item.label}</span>
-                      <span class="text-[11px] font-medium px-1.5 py-0.5 rounded bg-orange-100 dark:bg-orange-900/50 text-orange-800 dark:text-orange-300">
-                        {item.tag}
-                      </span>
-                    </a>
-                    {idx < OVERVIEW_FOUNDATIONS.length - 1 && (
-                      <span
-                        class="text-orange-600 dark:text-orange-400 font-bold select-none"
-                        aria-hidden="true"
-                      >
-                        +
-                      </span>
-                    )}
-                  </>
-                ))
-              }
-            </div>
-          </div>
-
-          <!-- Branching SVG Connectors -->
-          <div class="hidden md:block w-full max-w-4xl mx-auto h-12" aria-hidden="true">
-            <svg
-              viewBox="0 0 900 48"
-              fill="none"
-              class="w-full h-full text-orange-500/60 dark:text-orange-400/50"
-              preserveAspectRatio="none"
-            >
-              <path
-                d="M450 0 V20 M150 20 H750 M150 20 V44 M450 20 V44 M750 20 V44"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-              />
-              <path d="M144 38 L150 46 L156 38" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M444 38 L450 46 L456 38" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M744 38 L750 46 L756 38" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </div>
-          <div class="flex md:hidden justify-center py-2.5 text-orange-600 dark:text-orange-400" aria-hidden="true">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m0 0l-5-5m5 5l5-5" />
-            </svg>
-          </div>
-
-          <!-- Stage 2: 3 Specialization Tracks -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 text-left">
-            {
-              OVERVIEW_TRACKS.map((track) => (
-                <div
-                  class={`rounded-2xl p-4 sm:p-5 bg-gray-50/90 dark:bg-stone-900/70 border ${track.borderClass} flex flex-col`}
-                >
-                  <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class={`px-2.5 py-0.5 rounded-full text-xs font-bold ${track.badgeClass}`}>
-                      {track.id}
-                    </span>
-                    <span class="text-xs font-medium text-gray-600 dark:text-gray-400">
-                      {track.subtitle}
-                    </span>
-                  </div>
-                  <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3">
-                    {track.title}
-                  </h3>
-                  <div class="space-y-2 mt-auto">
-                    {track.steps.map((step, i) => (
-                      <a
-                        href={step.href}
-                        class={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-stone-950/70 border border-gray-200/80 dark:border-stone-800 text-xs sm:text-sm font-medium text-gray-800 dark:text-gray-200 ${track.stepHover} transition-colors`}
-                      >
-                        <span class="flex items-center gap-2 min-w-0">
-                          <span class="font-mono text-[11px] font-bold text-gray-500 dark:text-gray-400">
-                            0{i + 1}
-                          </span>
-                          <span class="truncate">{step.label}</span>
-                        </span>
-                        <span class="text-gray-400 shrink-0" aria-hidden="true">→</span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              ))
-            }
-          </div>
-
-          <!-- Converging Connector to Stage 3 -->
-          <div class="hidden md:block w-full max-w-4xl mx-auto h-10" aria-hidden="true">
-            <svg
-              viewBox="0 0 900 40"
-              fill="none"
-              class="w-full h-full text-orange-500/50 dark:text-orange-400/40"
-              preserveAspectRatio="none"
-            >
-              <path
-                d="M150 0 V18 M450 0 V36 M750 0 V18 M150 18 H750"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-              />
-              <path d="M444 30 L450 38 L456 30" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </div>
-          <div class="flex md:hidden justify-center py-2.5 text-orange-600 dark:text-orange-400" aria-hidden="true">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m0 0l-5-5m5 5l5-5" />
-            </svg>
-          </div>
-
-          <!-- Stage 3: Senior Engineering & Quick Actions -->
-          <div
-            class="rounded-2xl border border-gray-200/80 dark:border-stone-800 bg-gray-50/90 dark:bg-stone-900/60 p-4 sm:p-5 flex flex-col lg:flex-row items-center justify-between gap-4"
-          >
-            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-orange-700 dark:text-orange-400 mr-1">
-                Step 3 · Mastery
-              </span>
-              {
-                OVERVIEW_LEVEL_UP.map((item) => (
-                  <a
-                    href={item.href}
-                    class="px-3 py-1.5 rounded-xl bg-white dark:bg-stone-950/80 border border-gray-200/80 dark:border-stone-800 hover:border-orange-500/60 text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200 transition-colors"
-                  >
-                    {item.label}
-                  </a>
-                ))
-              }
-            </div>
-            <a
-              href="/roadmaps"
-              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-orange-700 hover:bg-orange-800 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors shrink-0"
-            >
-              <span>Career Roadmaps အသေးစိတ် ကြည့်မည်</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
+    <section class="neo-alt py-7 sm:py-12" aria-labelledby="home-paths-title" id="start-learning">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <h2 id="home-paths-title" class="mb-4 text-center text-xl font-bold sm:text-3xl">ဘာကို တည်ဆောက်ချင်လဲ?</h2>
+        <ul class="m-0 grid list-none gap-2.5 p-0 sm:grid-cols-3">
+          {roadmaps.map((roadmap) => (
+            <li class="min-w-0">
+              <a href={`/roadmaps#${roadmap.id}`} class="flex h-full items-center justify-between gap-3 rounded-2xl border border-orange-700/20 bg-white p-3.5 text-sm text-gray-900 no-underline hover:border-orange-700 dark:bg-stone-900 dark:text-white sm:p-5">
+                <span class="min-w-0">
+                  <strong class="block text-base">{roadmap.shortTitle}</strong>
+                  <span class="mt-1 block text-gray-700 dark:text-gray-300">{roadmap.project}</span>
+                </span>
+                <span class="shrink-0 text-orange-700 dark:text-orange-400" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
 
@@ -1500,115 +1136,11 @@ const OVERVIEW_LEVEL_UP = [
     </section>
   </div>
 
-  <script>
-    const canvas = document.getElementById(
-      "matrix-canvas",
-    ) as HTMLCanvasElement;
-    if (canvas) {
-      const ctx = canvas.getContext("2d");
-
-      let width = 0;
-      let height = 0;
-      let columns = 0;
-      const fontSize = 16;
-      let drops: {
-        y: number;
-        speed: number;
-        length: number;
-        chars: string[];
-      }[] = [];
-
-      const init = () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = canvas.parentElement?.offsetHeight || 800;
-        columns = Math.floor(width / fontSize);
-
-        drops = [];
-        for (let i = 0; i < columns; i++) {
-          resetDrop(i, true);
-        }
-      };
-
-      const resetDrop = (i: number, initial = false) => {
-        drops[i] = {
-          y: initial
-            ? Math.random() * height * -1.5
-            : Math.random() * -100 - 50,
-          speed: 0.7 + Math.random() * 1.5,
-          length: 15 + Math.floor(Math.random() * 30),
-          chars: [],
-        };
-
-        for (let j = 0; j < drops[i].length; j++) {
-          drops[i].chars.push(Math.random() > 0.5 ? "0" : "1");
-        }
-      };
-
-      init();
-
-      const draw = () => {
-        if (!ctx) return;
-        ctx.clearRect(0, 0, width, height);
-
-        const isDark = document.documentElement.classList.contains("dark");
-
-        const headColor = isDark ? "#ffffff" : "#ea580c";
-        const glowColor = isDark ? "#f97316" : "transparent";
-        const tailRGB = isDark ? "249, 115, 22" : "234, 88, 12";
-
-        ctx.font = `bold ${fontSize}px "Courier New", monospace`;
-        ctx.textAlign = "center";
-
-        for (let i = 0; i < drops.length; i++) {
-          const drop = drops[i];
-          if (!drop) continue;
-
-          for (let j = 0; j < drop.length; j++) {
-            const charY = drop.y - j * fontSize;
-
-            if (charY < -fontSize || charY > height + fontSize) continue;
-
-            if (Math.random() < 0.02) {
-              drop.chars[j] = Math.random() > 0.5 ? "0" : "1";
-            }
-
-            if (j === 0) {
-              ctx.fillStyle = headColor;
-              if (isDark) {
-                ctx.shadowBlur = 15;
-                ctx.shadowColor = glowColor;
-              } else {
-                ctx.shadowBlur = 0;
-              }
-            } else {
-              ctx.shadowBlur = 0;
-              const alpha = 1 - j / drop.length;
-              const fade = Math.pow(alpha, 1.5);
-              ctx.fillStyle = `rgba(${tailRGB}, ${fade})`;
-            }
-
-            ctx.fillText(drop.chars[j], i * fontSize + fontSize / 2, charY);
-          }
-
-          drop.y += drop.speed;
-
-          if (
-            drop.y - drop.length * fontSize > height &&
-            Math.random() > 0.98
-          ) {
-            resetDrop(i);
-          }
-        }
-
-        requestAnimationFrame(draw);
-      };
-
-      draw();
-
-      window.addEventListener("resize", () => {
-        init();
-      });
-    }
-  </script>
-
 </StandaloneLayout>
+
+<style>
+  .home-hero-pattern {
+    opacity: .55;
+    mask-image: linear-gradient(90deg, black, transparent 44%, transparent 56%, black);
+  }
+</style>

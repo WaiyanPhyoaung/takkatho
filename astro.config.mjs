@@ -30,8 +30,9 @@ process.env.PAGEFIND_FORCE_LANGUAGE ??= "en";
 // the first path segment must be a known course folder.
 const RECORD_LAST_LESSON = `(() => {
   const courses = ${JSON.stringify(Object.fromEntries(courses.map((c) => [c.dir, c.label])))};
-  const dir = location.pathname.split("/").filter(Boolean)[0];
-  if (!dir || !Object.hasOwn(courses, dir)) return;
+  const segments = location.pathname.split("/").filter(Boolean);
+  const [dir] = segments;
+  if (segments.length < 2 || !Object.hasOwn(courses, dir)) return;
   addEventListener("DOMContentLoaded", () => {
     const heading = document.getElementById("_top");
     const title = (heading ? heading.textContent : document.title.split(" | ")[0]).trim();
@@ -141,6 +142,7 @@ export default defineConfig({
           nav: [
             { label: "Courses", href: "/courses" },
             { label: "Roadmaps", href: "/roadmaps" },
+            { label: "My Learning", href: "/my-learning" },
             { label: "Cheat Sheets", href: "/cheatsheets" },
             { label: "About", href: "/about" },
           ],
@@ -150,6 +152,7 @@ export default defineConfig({
       components: {
         MarkdownContent: "./src/components/starlight/MarkdownContent.astro",
         MobileMenuFooter: "./src/components/starlight/MobileMenuFooter.astro",
+        Search: "./src/components/starlight/CourseSearch.astro",
       },
       // Lessons are Burmese. Without this every page declared lang="en", so
       // screen readers read Burmese text with an English voice.

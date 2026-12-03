@@ -270,6 +270,10 @@ export const sidebar = [
             label: "Functions, Lambda & Scope",
             slug: "python/module-3",
           },
+          {
+            label: "Project · အသုံးစရိတ်မှတ်တမ်း",
+            slug: "python/expense-project",
+          },
         ],
       },
       {
@@ -2687,6 +2691,39 @@ export const sidebar = [
             slug: "ai-agents/05-multi-agent-production/02-guardrails-evals-and-capstone",
           },
         ],
+      },
+    ],
+  },
+  {
+    label: "React + TypeScript Foundations",
+    items: [
+      {
+        label: "မိတ်ဆက် (Course Overview)",
+        slug: "react-typescript",
+      },
+      {
+        label: "Vite နှင့် React စတင်ခြင်း",
+        slug: "react-typescript/setup",
+      },
+      {
+        label: "Components၊ Props နှင့် Lists",
+        slug: "react-typescript/components",
+      },
+      {
+        label: "State နှင့် Events",
+        slug: "react-typescript/state",
+      },
+      {
+        label: "Forms၊ Validation နှင့် Accessibility",
+        slug: "react-typescript/forms",
+      },
+      {
+        label: "Data Loading နှင့် Browser Storage",
+        slug: "react-typescript/data",
+      },
+      {
+        label: "Capstone · အသုံးစရိတ်မှတ်တမ်း app",
+        slug: "react-typescript/expense-tracker",
       },
     ],
   },

@@ -1,0 +1,77 @@
+---
+import Search from "@astrojs/starlight/components/Search.astro";
+import { coursesData } from "@/components/CoursesListing";
+import { courseFor } from "@/lib/course-stats.mjs";
+
+const index = coursesData.map(({ dir, title }) => ({
+  dir,
+  title,
+  href: courseFor(dir)?.href ?? `/${dir}/`,
+}));
+---
+
+<course-search data-index={JSON.stringify(index)}>
+  <Search {...Astro.props} />
+  <template>
+    <div class="course-search-match" data-course-search-match hidden aria-live="polite">
+      <p>သင်တန်းရလဒ်</p>
+      <a></a>
+    </div>
+  </template>
+</course-search>
+
+<script>
+  import { normalizeCourseQuery, rankCourse, type CourseSearchEntry } from "@/lib/course-search";
+
+  class CourseSearch extends HTMLElement {
+    connectedCallback() {
+      const template = this.querySelector("template");
+      const search = this.querySelector("site-search");
+      if (!template || !search || !this.dataset.index) return;
+
+      const entries: (CourseSearchEntry & { href: string })[] = JSON.parse(this.dataset.index);
+      const match = template.content.firstElementChild?.cloneNode(true);
+      if (!(match instanceof HTMLElement)) return;
+      const link = match.querySelector("a");
+      if (!link) return;
+
+      search.addEventListener("input", (event) => {
+        const input = event.target;
+        if (!(input instanceof HTMLInputElement) || !input.closest("#starlight__search")) return;
+        if (!match.isConnected) {
+          const form = input.closest("form");
+          form?.insertBefore(match, form.querySelector(":scope > .pagefind-ui__drawer"));
+        }
+
+        const query = normalizeCourseQuery(input.value);
+        const entry = entries.find((course) => rankCourse(course, query) === 4);
+        match.hidden = !entry;
+        if (entry) {
+          link.href = entry.href;
+          link.textContent = entry.title;
+        }
+      });
+
+      search.addEventListener("click", (event) => {
+        if (event.target instanceof Element && event.target.closest(".pagefind-ui__search-clear")) {
+          match.hidden = true;
+        }
+      });
+    }
+  }
+  customElements.define("course-search", CourseSearch);
+</script>
+
+<style>
+  course-search { display: contents; }
+  .course-search-match {
+    margin-block: .65rem;
+    padding: .65rem .85rem;
+    border: 1px solid var(--sl-color-accent);
+    border-radius: .65rem;
+    background: var(--sl-color-black);
+    color: var(--sl-color-white);
+  }
+  .course-search-match p { margin: 0 0 .2rem; font-size: .8rem; }
+  .course-search-match a { font-weight: 700; text-decoration: underline; }
+</style>

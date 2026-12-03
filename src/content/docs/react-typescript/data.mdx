@@ -1,0 +1,30 @@
+---
+title: "Data Loading နှင့် Browser Storage"
+description: "React app တွင် loading၊ error နှင့် empty states ပြပြီး localStorage သို့ သိမ်းပါ။"
+---
+
+ဆာဗာမှ data ဖတ်သည့်အခါ စောင့်နေရသည့် အခြေအနေနှင့် မအောင်မြင်သည့်အခြေအနေကို UI တွင် သီးခြားပြပါ။ TypeScript type သတ်မှတ်ထားတာက အပြင်ကလာသော data ကို အလိုအလျောက် စစ်ပေးတာ မဟုတ်ပါ။ [အပြီးသတ်နမူနာကုဒ်](/downloads/react-expense-app.tsx) ထဲတွင် data စစ်ဆေးခြင်းကို ကြည့်နိုင်ပါတယ်။
+
+## JSON ဖိုင်မှ နမူနာ ရယူပါ
+
+[နမူနာ JSON](/downloads/react-expense-sample.json) ကို download လုပ်ပြီး Vite project ၏ `public/expenses.json` အဖြစ် သိမ်းပါ။ Request ပျက်လျှင် နဂိုရှိပြီးသားစာရင်းကို ထိန်းထားပါ။
+
+~~~tsx
+const response = await fetch(`${import.meta.env.BASE_URL}expenses.json`);
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+const incoming: unknown = await response.json();
+~~~
+
+Data ရောက်လာလျှင် array ဖြစ်ကြောင်းနှင့် item တိုင်းတွင် ID၊ အမည်၊ အပေါင်းကိန်းပမာဏ ပါဝင်ကြောင်း စစ်ပါ။ Loading ပြနေချိန်မှာ import ခလုတ်ကို ထပ်နှိပ်မရအောင် ထားပါ။
+
+## စာရင်းကို သိမ်းမယ်
+
+နမူနာတွင် `useState(readExpenses)` ဖြင့် browser ထဲမှ စာရင်းကို တစ်ကြိမ်ဖတ်ပြီး `useEffect` ဖြင့် ပြောင်းလဲတိုင်း `localStorage` ထဲ သိမ်းပါတယ်။ သုံးစွဲသူက browser data ဖျက်လျှင် သို့မဟုတ် သိမ်းဆည်းခွင့်ပိတ်လျှင် စာရင်း ပြန်မရနိုင်ပါ။
+
+## ကိုယ်တိုင်လုပ်ကြည့်ပါ
+
+1. စာရင်းတစ်ခု ထည့်ပြီး browser reload လုပ်ပါ။
+2. JSON ဖိုင်အမည်ကို ခေတ္တပြောင်းပြီး နမူနာ import လုပ်ကြည့်ပါ။ Error နှင့် retry လုပ်နိုင်သည့် ခလုတ်ရှိရပါမယ်။
+3. ဖိုင်အမည် ပြန်ပြောင်းပြီး import နှစ်ကြိမ်လုပ်ပါ။ ID တူသည့် item ထပ်မပေါ်ရပါ။
+
+[Capstone project သို့](/react-typescript/expense-tracker)

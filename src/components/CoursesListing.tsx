@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState, type JSX } from "react";
+import { normalizeCourseQuery, rankCourse } from "@/lib/course-search";
+import { completedLessonPaths } from "@/lib/learning-progress";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Badge } from "./ui/badge";
@@ -312,6 +314,17 @@ export const coursesData: Course[] = [
     estimatedTime: "3 weeks",
   },
   {
+    id: "react-typescript",
+    title: "React + TypeScript Foundations",
+    description: "React components, state, forms နှင့် API data ကို TypeScript ဖြင့် သုံးပြီး အသုံးစရိတ်မှတ်တမ်း app တည်ဆောက်ပါ။",
+    difficulty: "intermediate",
+    category: "Web Development",
+    icon: "code",
+    dir: "react-typescript",
+    tags: ["React", "TypeScript", "Vite", "Frontend"],
+    estimatedTime: "2–3 weeks",
+  },
+  {
     id: "nextjs",
     title: "Next.js Full-Stack App Router",
     description:
@@ -483,15 +496,6 @@ const CourseStats: React.FC<{
   );
 };
 
-const matchesQuery = (course: Course, query: string): boolean => {
-  if (!query) return true;
-  return (
-    course.title.toLowerCase().includes(query) ||
-    course.description.toLowerCase().includes(query) ||
-    course.tags.some((tag) => tag.toLowerCase().includes(query))
-  );
-};
-
 const categories: string[] = [
   ...new Set(coursesData.map((course) => course.category)),
 ];
@@ -515,32 +519,10 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
     if (q) setSearchTerm(q);
 
     try {
-      const seenPaths = new Set<string>();
       const counts: Record<string, number> = {};
-
-      const addPath = (pathStr: string) => {
-        const clean = pathStr.replace(/\/$/, "");
-        if (!clean || seenPaths.has(clean)) return;
-        const dir = clean.split("/").filter(Boolean)[0];
-        if (!dir) return;
-        seenPaths.add(clean);
+      for (const path of completedLessonPaths(localStorage)) {
+        const dir = path.split("/")[1];
         counts[dir] = (counts[dir] ?? 0) + 1;
-      };
-
-      const rawMap = localStorage.getItem("takkatho_course_paths");
-      if (rawMap) {
-        const parsed = JSON.parse(rawMap) as Record<string, { path?: string }>;
-        for (const [k, v] of Object.entries(parsed)) {
-          addPath(v?.path || k);
-        }
-      }
-
-      const prefix = "takkatho_completed_";
-      for (let i = 0; i < localStorage.length; i++) {
-        const storageKey = localStorage.key(i);
-        if (storageKey?.startsWith(prefix) && localStorage.getItem(storageKey) === "true") {
-          addPath(storageKey.slice(prefix.length));
-        }
       }
 
       setProgressByDir(counts);
@@ -549,17 +531,19 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
     }
   }, []);
 
-  const query = searchTerm.trim().toLowerCase();
+  const query = normalizeCourseQuery(searchTerm);
 
-  const filteredCourses = useMemo<Course[]>(
+  const filteredCourses = useMemo(
     () =>
-      coursesData.filter(
-        (course) =>
-          matchesQuery(course, query) &&
-          (selectedDifficulty === "all" ||
-            course.difficulty === selectedDifficulty) &&
+      coursesData
+        .filter((course) =>
+          (selectedDifficulty === "all" || course.difficulty === selectedDifficulty) &&
           (selectedCategory === "all" || course.category === selectedCategory),
-      ),
+        )
+        .map((course) => ({ course, rank: rankCourse(course, query) }))
+        .filter(({ rank }) => rank > 0)
+        .sort((first, second) => second.rank - first.rank)
+        .map(({ course }) => course),
     [query, selectedDifficulty, selectedCategory],
   );
 
@@ -763,9 +747,7 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
                   No courses found
                 </CardTitle>
                 <CardDescription className="text-lg max-w-lg mx-auto leading-relaxed">
-                  No course matches that search. Try a shorter word such as
-                  "git" or "sql", or clear the filters to see all{" "}
-                  {coursesData.length} courses.
+                  ရှာဖွေမှုနှင့် ကိုက်ညီသော သင်တန်း မတွေ့ပါ။ Python၊ React၊ Git သို့မဟုတ် SQL ကဲ့သို့ နည်းပညာအမည်ကို စမ်းရှာပါ။ စစ်ထုတ်မှုများကို ရှင်းပြီး သင်တန်း {coursesData.length} ခုလုံးကိုလည်း ကြည့်နိုင်ပါသည်။
                 </CardDescription>
               </div>
 

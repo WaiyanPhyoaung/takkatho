@@ -4,9 +4,49 @@ description: "Python တွင် Variables နှင့် Data Types မျာ
 ---
 
 import { Aside } from "@astrojs/starlight/components";
+import Quiz from "@/components/mdx/Quiz";
 import ContentImage from "@/components/Content-image.astro";
 import variablesImg from "@/assets/python/variables.svg";
 import typeConvImg from "@/assets/python/type-conversion.svg";
+
+
+## First Python Task
+
+၅ မိနစ်စာ လက်တွေ့စမ်းသပ်မှု။ Python မတပ်ဆင်ရသေးပါက [တပ်ဆင်နည်း](/python/module-0) ကို ကြည့်ပါ။ ဒီ code ကို ဖတ်ပြီး အဖြေကို ခန့်မှန်းပါ။ ပြီးမှ run ကြည့်ပါ။
+
+~~~python
+price = 1500
+quantity = 2
+total = price * quantity
+print(f"စုစုပေါင်း {total} ကျပ်")
+~~~
+
+<Quiz client:visible title="အဖြေကို ခန့်မှန်းပါ" questions={[
+  { question: "price က 1500၊ quantity က 2 ဆိုရင် ဘယ်လောက် ထွက်မလဲ။", options: ["1502 ကျပ်", "3000 ကျပ်", "15001500 ကျပ်"], correctIndex: 1, explanation: "တန်ဖိုးနှစ်ခုလုံး ကိန်းပြည့်ဖြစ်သောကြောင့် * က မြှောက်ပေးပါတယ်။" }
+]} />
+
+**ကိုယ်တိုင်လုပ်ကြည့်ပါ။** အရေအတွက်ကို ၃ ခု ပြောင်းပါ။ ပို့ခ ၅၀၀ ကျပ် ထပ်ပေါင်းပြီး စုစုပေါင်းကို ဖော်ပြပါ။
+
+<details>
+<summary>အရိပ်အမြွက်</summary>
+
+ပစ္စည်းတန်ဖိုးကို အရင်မြှောက်ပါ။ ပို့ခကို သီးခြား variable တစ်ခုထဲ ထည့်ပါ။
+
+</details>
+
+<details>
+<summary>အဖြေနှင့် စစ်ဆေးချက်</summary>
+
+~~~python
+price = 1500
+quantity = 3
+delivery_fee = 500
+print(price * quantity + delivery_fee)  # 5000
+~~~
+
+ပို့ခကို ပစ္စည်းတန်ဖိုးတွက်ပြီးမှ တစ်ကြိမ်ပေါင်းပါ။
+
+</details>
 
 <Aside title="ဒီ Module ပြီးရင် ခင်ဗျားလုပ်နိုင်မှာများ">
 - Variable ဖန်တီးပြီး Data ထည့်သိမ်းနိုင်မယ်

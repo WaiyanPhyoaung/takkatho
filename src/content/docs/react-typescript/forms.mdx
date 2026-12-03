@@ -1,0 +1,54 @@
+---
+title: "Forms၊ Validation နှင့် Accessibility"
+description: "Controlled inputs၊ typed form events နှင့် ရှင်းလင်းသော error feedback တည်ဆောက်ပါ။"
+---
+
+နမူနာအသုံးစရိတ်ကို ခလုတ်တစ်ချက်ဖြင့် ထည့်စေသည့် နေရာမှာ ကိုယ်တိုင် စာရင်းရေးနိုင်သော form ထည့်ပါ။ `value` နှင့် `onChange` ကို တွဲသုံးရင် input တန်ဖိုးကို React state က ထိန်းပါတယ်။
+
+## Form ကို စစ်ဆေးမယ်
+
+`App.tsx` ၏ import တွင် `type SubmitEvent` ထည့်ပါ။ အောက်ပါ state နှင့် function ကို `App` အတွင်း ထည့်ပါ။
+
+~~~tsx
+const [label, setLabel] = useState("");
+const [amount, setAmount] = useState("");
+const [error, setError] = useState("");
+
+function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  event.preventDefault();
+  const value = Number(amount);
+  const name = label.trim();
+  if (!name || !Number.isSafeInteger(value) || value <= 0) {
+    setError("အမည်နှင့် ၀ ထက် ကြီးသော ကိန်းပြည့်တစ်ခု ထည့်ပါ။");
+    return;
+  }
+
+  const expense = { id: crypto.randomUUID(), label: name, amount: value };
+  setExpenses((previous) => [...previous, expense]);
+  setLabel("");
+  setAmount("");
+  setError("");
+}
+~~~
+
+နမူနာခလုတ်အစား JSX ထဲတွင် form ထည့်ပါ။
+
+~~~tsx
+<form onSubmit={handleSubmit} noValidate>
+  <label htmlFor="expense-label">အမည်</label>
+  <input id="expense-label" value={label} onChange={(event) => setLabel(event.target.value)} />
+  <label htmlFor="expense-amount">ပမာဏ (ကျပ်)</label>
+  <input id="expense-amount" inputMode="numeric" value={amount}
+    onChange={(event) => setAmount(event.target.value)} />
+  <button type="submit">စာရင်းထည့်မယ်</button>
+  <p role="status">{error}</p>
+</form>
+~~~
+
+`htmlFor` နှင့် `id` တူတဲ့အခါ input ကို ဖော်ပြသည့်အမည် keyboard နှင့် screen reader တွင် ရရှိပါတယ်။ Error ဖြစ်လျှင် အသုံးပြုသူရေးထားသည့် တန်ဖိုးကို ထားပေးပါ။
+
+## ကိုယ်တိုင်လုပ်ကြည့်ပါ
+
+Tab၊ Shift+Tab နှင့် Enter သုံး၍ form ကို စမ်းပါ။ အမည်မရှိခြင်း၊ ၀၊ အနုတ်နှင့် ဒဿမတန်ဖိုးများကို မသိမ်းရပါ။ ၅၀၀ ကျပ်ကို ထည့်နိုင်ရပါမယ်။
+
+[Data loading နှင့် storage သို့](/react-typescript/data)
