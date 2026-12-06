@@ -1,34 +1,40 @@
 ---
-title: "Prompt Engineering for Code (Code ရေးဖို့ AI ကို ခိုင်းနည်း)"
-description: "AI ဆီက Code ကောင်းကောင်းရဖို့ ဘယ်လို ခိုင်းမလဲ။"
+title: "Prompt & Context Engineering for Code"
+description: "AI ဆီက ထိရောက်တဲ့ Code ရဖို့ Prompt Formula နဲ့ Context Engineering (Repo Rules, Examples, Verification) သုံးနည်း"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
-<Aside title="Prompt Engineering ဆိုတာ">
-AI ကို စကားပြောတတ်မှ ကိုယ်လိုချင်တဲ့ Code ကို ရမှာပါ။
-"Login page ရေးပေး" လို့ ပြောတာနဲ့ "React, Tailwind, Zod သုံးပြီး Validation ပါတဲ့ Login page ရေးပေး" လို့ ပြောတာ ရလဒ်ချင်း အရမ်းကွာပါတယ်။
+<Aside title="Prompt vs Context Engineering">
+"Login page ရေးပေး" လို့ တိုတိုလေး ပြောတာထက် — ဘယ် Framework သုံးမယ်၊ Project ရဲ့ ရှိပြီးသား Pattern က ဘာလဲ၊ ဘယ် Test နဲ့ စစ်မလဲ ဆိုတဲ့ **Context အပြည့်အစုံ** ပေးလိုက်ရင် ရလဒ်က ၁၀ ဆလောက် ပိုကောင်းလာပါတယ်။
 </Aside>
 
-## Code Prompting Formula
+## 1. Code Prompting Formula
 
-Code ကောင်းကောင်းရဖို့ ဒီ (၄) ချက် ပါအောင် ပြောပါ -
+Code ကောင်းကောင်းရဖို့ ဒီ (၄) ချက် ပါအောင် ပြောပါ —
 
-1. **Role:** "You are a Senior React Developer." (ကျွမ်းကျင်သူ တစ်ယောက်လို ဖြေခိုင်းတာ)
-2. **Context:** "I am building a dashboard for a hospital." (ဘာလုပ်နေလဲ ပြောပြတာ)
-3. **Task:** "Create a patient registration form." (ဘာလုပ်ခိုင်းတာလဲ)
-4. **Constraints:** "Use TypeScript, Shadcn UI, and React Hook Form." (ဘာတွေ သုံးရမယ်၊ ဘာတွေ ရှောင်ရမယ်လို့ စည်းကမ်းသတ်မှတ်တာ)
+1. **Role:** "You are a Senior TypeScript/React Engineer." (ကျွမ်းကျင်သူ တစ်ယောက်လို ဖြေခိုင်းတာ)
+2. **Context:** "I am building an Astro + React learning platform with localStorage progress tracking." (Project environment နဲ့ လက်ရှိ file တွေကို ပြောပြတာ)
+3. **Task:** "Create a validation helper for imported backup JSON." (တိကျတဲ့ အလုပ်တစ်ခု ပေးတာ)
+4. **Constraints & Verification:** "Do not add new dependencies. Follow strict TypeScript and verify with `npm run typecheck`." (စည်းကမ်းနဲ့ စစ်ဆေးနည်း သတ်မှတ်တာ)
+
+## 2. Context Engineering (Prompt တစ်ကြောင်းထက် ပိုအရေးကြီးတဲ့အရာ)
+
+Agentic coding ခေတ်မှာ Prompt စာသားလှအောင် ရေးတာထက် **AI ကို မှန်ကန်တဲ့ Context ပေးနိုင်ခြင်း (Context Engineering)** က ပိုအရေးကြီးပါတယ် —
+
+- **Repository Instructions (`AGENTS.md` / `GEMINI.md`):** Project ရဲ့ Tech stack, naming conventions, build command (`npm run build`) တွေကို repo root မှာ တစ်ခါတည်း မှတ်ထားပါ။
+- **Concrete Examples (Few-shot):** ခင်ဗျား လိုချင်တဲ့ Component pattern သို့မဟုတ် Error format ရှိပြီးသား File တစ်ခုကို ညွှန်ပြပေးပါ ("Follow the pattern in `src/lib/learning-progress.ts`")။
+- **Give the Verification Target:** "Finish by running tests and confirming zero TypeScript errors" လို့ ထည့်ပေးရင် AI ကိုယ်တိုင် ပြန်စစ်ပြီး မှားနေတာကို ပြင်ပေးပါလိမ့်မယ်။
 
 ## Example
 
-❌ **Bad Prompt:**
+❌ **Vague Prompt:**
 "Write a function to sort numbers."
 
-✅ **Good Prompt:**
-"Write a TypeScript function to sort an array of objects by a specific key. The function should be generic. Handle edge cases like empty arrays."
+✅ **Context-Rich Prompt:**
+"Write a generic TypeScript helper `sortByKey<T>(items: T[], key: keyof T)` in `src/lib/sort.ts`. Handle empty arrays safely without mutating the input array, and add 3 Vitest unit tests."
 
 ## Tips for Coding
 
-- **Be Specific:** Library ဘာသုံးမလဲ တိတိကျကျ ပြောပါ။
-- **Provide Examples:** ကိုယ်လိုချင်တဲ့ Code ပုံစံ (One-shot prompting) ကို နမူနာ ပြပါ။
-- **Iterate:** တစ်ခါတည်းနဲ့ အမှန် မရနိုင်ပါဘူး။ "ဒီနေရာလေး ပြင်ပေးပါ" ဆိုပြီး ဆက်ပြောပါ။
+- **Plan First for Big Changes:** File ၅ ခုထက် ပိုပြင်ရမယ့် feature ဆိုရင် Code မရေးခိုင်းခင် "First propose a short plan and list files you will change" လို့ အရင် မေးပါ။
+- **Keep Scope Small:** Task တစ်ခုချင်းစီ ခွဲခိုင်းပြီး Commit သေးသေးလေးတွေနဲ့ စစ်သွားတာက Bug အကြီးကြီးတွေ ဝင်လာတာကို ကာကွယ်ပေးပါတယ်။

@@ -3,6 +3,8 @@ title: "Data Loading နဲ့ Browser Storage"
 description: "React app မှာ loading၊ error နဲ့ empty state တွေ ပြသပြီး localStorage ထဲမှာ စာရင်းသိမ်းမယ်။"
 ---
 
+import Quiz from "@/components/mdx/Quiz";
+
 Server သို့မဟုတ် File တစ်ခုခုကနေ data ဖတ်ယူတဲ့အခါ User ဘက်မှာ ဘာဖြစ်နေလဲ သိအောင် **loading** (စောင့်နေဆဲ)၊ **error** (မအောင်မြင်) နဲ့ **empty** (စာရင်းမရှိသေး) state တွေကို UI မှာ ရှင်းရှင်းလင်းလင်း ပြပေးဖို့ လိုပါတယ်။
 
 တစ်ခု သတိထားရမှာက TypeScript type သတ်မှတ်ထားရုံနဲ့ အပြင်က ဝင်လာတဲ့ JSON data တွေကို runtime မှာ အလိုအလျောက် စစ်ဆေးပေးတာ မဟုတ်ပါဘူး။ ဒါကြောင့် data ဝင်လာတိုင်း ကိုယ်တိုင် type guard function နဲ့ စစ်ပေးရပါတယ်။ အပြည့်အစုံ ရေးထားတဲ့ validation ပုံစံကို [အပြီးသတ် နမူနာ Code (`App.tsx`)](/downloads/react-expense-app.tsx) မှာ ကြည့်နိုင်ပါတယ်။
@@ -35,3 +37,40 @@ Data ရောက်လာပြီးရင်တော့ —
 3. File နာမည် ပြန်ပြောင်းပြီး import ကို နှစ်ကြိမ် ဆက်တိုက် နှိပ်ကြည့်ပါ — ID တူနေတဲ့ item တွေ နှစ်ခါ ထပ်မပေါ်လာရပါဘူး။
 
 [နောက်ဆုံးအဆင့် — Capstone Project →](/react-typescript/expense-tracker)
+
+<Quiz
+  client:idle
+  title="React + TypeScript State & Data Check"
+  questions={[
+    {
+      question: "React state ထဲက array ကို item အသစ် ထပ်ထည့်ချင်ရင် ဘာကြောင့် .push() မသုံးဘဲ [...previous, item] သုံးရတာလဲ?",
+      options: [
+        ".push() က JavaScript မှာ မရှိတော့လို့",
+        "Array reference အသစ် (immutable update) ဖြစ်မှ React က state ပြောင်းလဲမှုကို သိပြီး UI ပြန် re-render လုပ်ပေးနိုင်လို့",
+        "[...previous, item] က browser memory ကို ဖျက်ပေးလို့"
+      ],
+      correctIndex: 1,
+      explanation: "React ဟာ state reference ပြောင်းမပြောင်းကို စစ်ဆေးပြီး re-render လုပ်တာကြောင့် မူရင်း array ကို mutate မလုပ်ဘဲ array အသစ် ဖန်တီးပေးရပါတယ်။"
+    },
+    {
+      question: "API သို့မဟုတ် JSON file ကနေ ဝင်လာတဲ့ data ကို TypeScript interface တပ်ထားရုံနဲ့ ဘာကြောင့် မလုံလောက်သေးတာလဲ?",
+      options: [
+        "TypeScript types တွေက compile-time မှာပဲ ရှိပြီး runtime မှာ အပြင်က ဝင်လာတဲ့ malformed JSON ကို အလိုအလျောက် မစစ်ပေးနိုင်လို့",
+        "JSON.parse() က TypeScript file တွေမှာ အလုပ်မလုပ်လို့",
+        "TypeScript က string type ကိုပဲ စစ်ပေးနိုင်လို့"
+      ],
+      correctIndex: 0,
+      explanation: "TypeScript types တွေဟာ JavaScript အဖြစ် compile လုပ်ပြီးချိန်မှာ ပျောက်သွားပါတယ်။ ဒါကြောင့် runtime validation (type guard) ကို ကိုယ်တိုင် ရေးစစ်ပေးရပါတယ်။"
+    },
+    {
+      question: "localStorage ကနေ data ဖတ်/ရေးတဲ့အခါ ဘာကြောင့် try / catch နဲ့ အုပ်ထားသင့်သလဲ?",
+      options: [
+        "localStorage က async Promise ပြန်ပေးလို့",
+        "Private mode ဒါမှမဟုတ် browser storage restriction / malformed JSON ကြောင့် error တက်ပြီး app မပျက်စီးသွားအောင်",
+        "try / catch မပါရင် React build fail ဖြစ်လို့"
+      ],
+      correctIndex: 1,
+      explanation: "Strict privacy browser တွေမှာ localStorage ပိတ်ထားတတ်သလို corrupted JSON ကြောင့် parse error တက်နိုင်တဲ့အတွက် try/catch နဲ့ ဖမ်းထားသင့်ပါတယ်။"
+    }
+  ]}
+/>

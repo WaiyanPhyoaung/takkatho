@@ -1,6 +1,6 @@
 ---
 title: "Hash Maps (The King of Speed)"
-description: "Key-Value pairs, O(1) lookups and handling collisions."
+description: "Key-Value pairs၊ O(1) lookup မြန်နှုန်းနဲ့ Hash Collision ဖြေရှင်းနည်းတွေကို လေ့လာမယ်။"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
@@ -13,10 +13,10 @@ Array တွေလို Index `0`, `1`, `2` နဲ့ မဟုတ်ဘဲ၊ 
 - `phone_book["Mg Mg"] = "0912345678"`
 - `menu["Burger"] = "$5"`
 
-### Constant Time $O(1)$ Lookup
+### Constant Time `O(1)` Lookup
 
-Array တွေမှာ `"Mg Mg"` ကို ရှာချင်ရင် ခေါင်းကနေ အဆုံးထိ လိုက်မွှေရနိုင်တယ် ($O(n)$)။
-Hash Map မှာတော့ `"Mg Mg"` ဆိုတာ ဘယ်နေရာမှာ ရှိလဲဆိုတာကို **Hash Function** က တန်းတွက်ပေးလိုက်တဲ့အတွက် ချက်ချင်း ရှာတွေ့ပါတယ် ($O(1)$)။
+Array တွေမှာ `"Mg Mg"` ကို ရှာချင်ရင် ခေါင်းကနေ အဆုံးထိ လိုက်မွှေရနိုင်တယ် (`O(n)`)။
+Hash Map မှာတော့ `"Mg Mg"` ဆိုတာ ဘယ်နေရာမှာ ရှိလဲဆိုတာကို **Hash Function** က တန်းတွက်ပေးလိုက်တဲ့အတွက် ချက်ချင်း ရှာတွေ့ပါတယ် (`O(1)`)။
 
 ![Hash Function Flow](../../../../assets/dsa/hash-function-flow.svg)
 

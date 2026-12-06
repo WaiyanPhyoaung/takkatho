@@ -1,30 +1,67 @@
 ---
-title: "Real World Use Cases (လက်တွေ့ အသုံးချပုံများ)"
-description: "တခြား Developer တွေ AI ကို ဘယ်လို သုံးနေကြလဲ။"
+title: "Real World Use Cases & Assessment"
+description: "လုပ်ငန်းခွင်မှာ AI ကို လက်တွေ့ အသုံးချပုံများနှင့် AI Proficiency စစ်ဆေးမှု Quiz"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
+import Quiz from "@/components/mdx/Quiz";
 
 <Aside title="Inspiration">
-လက်တွေ့ လုပ်ငန်းခွင်မှာ AI ကို ဘယ်လို နေရာတွေမှာ သုံးနေလဲ ဆိုတာ လေ့လာကြည့်ရအောင်။
+လက်တွေ့ လုပ်ငန်းခွင်မှာ AI ကို ဘယ်နေရာတွေမှာ စနစ်တကျ သုံးနေကြလဲ ဆိုတာ လေ့လာကြည့်ရအောင်။
 </Aside>
 
-## 1. Legacy Code Migration
+## 1. Legacy Code Migration & Refactoring
 
-Company အဟောင်းတစ်ခုက PHP Code တွေကို Node.js ပြောင်းချင်တယ်။
-Developer တွေက AI ကို သုံးပြီး Function တစ်ခုချင်းစီကို ဘာသာပြန်ခိုင်းတယ်။ ပြီးမှ လူက ပြန်စစ်တယ်။
-အချိန် ၅၀% သက်သာသွားတယ်။
+Company အဟောင်းတစ်ခုက Legacy PHP (သို့) JavaScript Code တွေကို TypeScript / Modern Framework ပြောင်းချင်တယ်။
+Developer တွေက AI Agent ကို သုံးပြီး Module တစ်ခုချင်းစီ ပြောင်းခိုင်းတယ်၊ ပြီးမှ Unit/E2E Test နဲ့ လူက ပြန်စစ်တယ်။
+အချိန် ၅၀% နီးပါး သက်သာသွားသလို Regression bug တွေလည်း ထိန်းနိုင်ပါတယ်။
 
-## 2. Automated Customer Support
+## 2. Automated Customer Support & RAG
 
-E-commerce Website တစ်ခုက Customer တွေ မေးသမျှ (ပစ္စည်း ဘယ်တော့ ရောက်မလဲ၊ ပြန်လဲချင်ရင် ဘယ်လိုလုပ်ရမလဲ) ကို ဖြေပေးတဲ့ Chatbot လုပ်ထားတယ်။
-Support Team ရဲ့ အလုပ်ဝန်ကို လျှော့ချပေးနိုင်တယ်။
+E-commerce Website တစ်ခုက Customer တွေ မေးသမျှ (ပစ္စည်း ဘယ်တော့ ရောက်မလဲ၊ Return policy ဘာလဲ) ကို ကိုယ်ပိုင် Database / Docs ကို ကိုးကားပြီး ဖြေပေးတဲ့ RAG Assistant လုပ်ထားတယ်။
+Support Team ရဲ့ ထပ်ခါတလဲလဲ ဖြေရတဲ့ အလုပ်ဝန်ကို သိသိသာသာ လျှော့ချပေးနိုင်ပါတယ်။
 
-## 3. Data Extraction
+## 3. Structured Data Extraction
 
-PDF Invoice ပေါင်းများစွာထဲက ငွေပမာဏ၊ ရက်စွဲ၊ ပစ္စည်းနာမည်တွေကို လူက လိုက်ကူးနေရတာ ကြာလို့၊ AI ကို ဖတ်ခိုင်းပြီး Excel ထဲ ထည့်ခိုင်းလိုက်တာ မိနစ်ပိုင်းပဲ ကြာတော့တယ်။
+PDF Invoice ပေါင်းများစွာထဲက ငွေပမာဏ၊ ရက်စွဲ၊ ပစ္စည်းနာမည်တွေကို လူက လိုက်ကူးနေရတာ ကြာလို့ LLM Structured Outputs (JSON Schema) သုံးပြီး Database/Spreadsheet ထဲ ထည့်ခိုင်းလိုက်တာ မိနစ်ပိုင်းပဲ ကြာတော့တယ်။
 
 ## Your Turn
 
-ခင်ဗျားရော ခင်ဗျားရဲ့ လုပ်ငန်းခွင်မှာ ဘယ်နေရာတွေမှာ AI သုံးလို့ ရမလဲ စဉ်းစားကြည့်ပါ။
-ပျင်းစရာကောင်းတဲ့၊ ထပ်ခါထပ်ခါ လုပ်နေရတဲ့ အလုပ်တွေ ရှိလား? အဲဒါ AI သုံးဖို့ အကောင်းဆုံး နေရာပါပဲ။
+ခင်ဗျားရဲ့ လက်ရှိ အလုပ် ဒါမှမဟုတ် Side project မှာ ထပ်ခါတလဲလဲ လုပ်နေရတဲ့ အလုပ်တွေ ရှိလား? Test coverage တိုးတာ၊ Docs update လုပ်တာ၊ Data cleanup လုပ်တာတွေဟာ AI Coding Workflow စမ်းသုံးဖို့ အကောင်းဆုံး နေရာတွေပါပဲ။
+
+<Quiz
+  client:idle
+  title="AI Proficiency Final Check"
+  questions={[
+    {
+      question: "AI Coding Agent ကို Project တစ်ခုထဲမှာ စည်းကမ်းတကျ အလုပ်လုပ်စေချင်ရင် ဘယ်နည်းလမ်းက အထိရောက်ဆုံးလဲ?",
+      options: [
+        "Prompt ထဲမှာ 'please write perfect code' လို့ ထည့်ရေးပေးခြင်း",
+        "Project conventions, test/build commands တွေကို AGENTS.md လို context file ထဲမှာ သတ်မှတ်ပြီး verification run ခိုင်းခြင်း",
+        "AI ရေးပေးသမျှ code ကို မဖတ်ဘဲ တိုက်ရိုက် production push လုပ်ခြင်း"
+      ],
+      correctIndex: 1,
+      explanation: "Context Engineering (repo rules, pattern နမူနာ) နဲ့ build/test verification loop ပေးထားမှ Agent က code quality ထိန်းပြီး hallucination လျှော့ချနိုင်ပါတယ်။"
+    },
+    {
+      question: "MCP (Model Context Protocol) ရဲ့ အဓိက ရည်ရွယ်ချက်က ဘာလဲ?",
+      options: [
+        "CSS styles တွေကို minify လုပ်ဖို့",
+        "AI Model / Agent တွေကို Database, GitHub, Docs စတဲ့ ပြင်ပ Tools တွေနဲ့ စံနှုန်းတစ်ခုတည်းသုံးပြီး ချိတ်ဆက်ပေးဖို့",
+        "Browser ထဲမှာ Python code တွေ compile လုပ်ဖို့"
+      ],
+      correctIndex: 1,
+      explanation: "MCP ဟာ AI Agent တွေက ပြင်ပ data sources တွေ၊ tools တွေနဲ့ ဘေးကင်းစနစ်တကျ ချိတ်ဆက်အလုပ်လုပ်နိုင်အောင် ဖန်တီးထားတဲ့ open protocol ဖြစ်ပါတယ်။"
+    },
+    {
+      question: "Debugging လုပ်ဖို့ AI ကို မေးတဲ့အခါ အဖြေမှန် မြန်မြန်ရဖို့ ဘာတွေ ထည့်ပေးသင့်သလဲ?",
+      options: [
+        "'It doesn't work, fix it' လို့ပဲ တိုတိုရေးပေးရမယ်",
+        "Error stack trace အပြည့်အစုံ၊ သက်ဆိုင်တဲ့ code snippet နဲ့ ကိုယ်မျှော်လင့်ထားတဲ့ behavior ကို တွဲပေးရမယ်",
+        "Project တစ်ခုလုံးရဲ့ node_modules folder ကို copy ကူးပေးရမယ်"
+      ],
+      correctIndex: 1,
+      explanation: "Stack trace အပြည့်အစုံနဲ့ သက်ဆိုင်တဲ့ code context တွဲပေးမှ AI က root cause ကို တိတိကျကျ ရှာပေးနိုင်မှာ ဖြစ်ပါတယ်။"
+    }
+  ]}
+/>

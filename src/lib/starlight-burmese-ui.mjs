@@ -24,7 +24,25 @@ export function burmeseUiStrings() {
       // Starlight rejects plugins without this hook; there is nothing to configure.
       "config:setup"() {},
       "i18n:setup"({ injectTranslations }) {
-        injectTranslations({ my: loadStarlightEnglish() });
+        injectTranslations({
+          my: {
+            ...loadStarlightEnglish(),
+            "skipLink.label": "အကြောင်းအရာသို့ ကျော်သွားရန်",
+            "search.label": "ရှာရန်",
+            "search.cancelLabel": "ပိတ်မယ်",
+            "themeSelect.accessibleLabel": "Theme ရွေးရန်",
+            "menuButton.accessibleLabel": "မီနူး",
+            "sidebarNav.accessibleLabel": "အဓိက",
+            "tableOfContents.onThisPage": "ဒီစာမျက်နှာထဲမှာ",
+            "tableOfContents.overview": "အစ",
+            "page.previousLink": "ရှေ့သင်ခန်းစာ",
+            "page.nextLink": "နောက်သင်ခန်းစာ",
+            "aside.note": "မှတ်ချက်",
+            "aside.tip": "အကြံပြုချက်",
+            "aside.caution": "သတိပြုရန်",
+            "aside.danger": "သတိထားရန်",
+          },
+        });
       },
     },
   };

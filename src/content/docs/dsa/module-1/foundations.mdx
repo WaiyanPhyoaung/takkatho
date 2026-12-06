@@ -1,9 +1,10 @@
 ---
 title: "The 'Why' & The 'How' (Foundations)"
-description: "Big O Notation and Memory Management explained simply."
+description: "Big O Notation နဲ့ Stack/Heap Memory Management ကို ရိုးရိုးရှင်းရှင်း နားလည်အောင် လေ့လာမယ်။"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
+import Quiz from "@/components/mdx/Quiz";
 
 ## The "Big O" Made Simple
 
@@ -18,12 +19,12 @@ Code ကောင်း တစ်ပုဒ်ဖြစ်ဖို့ အချ�
 1. **Time Complexity:** ဘယ်လောက် ကြာမလဲ? (Speed)
 2. **Space Complexity:** Memory ဘယ်လောက် စားမလဲ? (Storage)
 
-### ဇွတ်လုပ်နည်း vs. ပညာသားပါနည်း ($O(n^2)$ vs $O(\log n)$)
+### ဇွတ်လုပ်နည်း vs. ပညာသားပါနည်း (`O(n²)` vs `O(log n)`)
 
 ဥပမာ - စာအုပ်ပုံကြီး တစ်ပုံထဲမှာ စာအုပ်တစ်အုပ် ရှာချင်တယ် ဆိုပါစို့။
 
-- **Brute Force ($O(n)$):** စာအုပ် တစ်အုပ်ချင်းစီ လိုက်ကြည့်မယ်။ စာအုပ် ၁၀၀ ရှိရင် အကြိမ် ၁၀၀ အထိ လိုက်ရှာရနိုင်တယ်။
-- **Optimized ($O(\log n)$):** စာအုပ်တွေကို အက္ခရာစဉ်နဲ့ စီထားမယ်ဆိုရင်၊ ထက်ဝက်စီ ဖယ်ထုတ်ပြီး ရှာလို့ရတယ်။ အများကြီး ပိုမြန်သွားမယ်။
+- **Brute Force (`O(n)`):** စာအုပ် တစ်အုပ်ချင်းစီ လိုက်ကြည့်မယ်။ စာအုပ် ၁၀၀ ရှိရင် အကြိမ် ၁၀၀ အထိ လိုက်ရှာရနိုင်တယ်။
+- **Optimized (`O(log n)`):** စာအုပ်တွေကို အက္ခရာစဉ်နဲ့ စီထားမယ်ဆိုရင်၊ ထက်ဝက်စီ ဖယ်ထုတ်ပြီး ရှာလို့ရတယ်။ အများကြီး ပိုမြန်သွားမယ်။
 
 <Aside type="danger" title="Why O(n^2) is the enemy?">
 Loop နှစ်ထပ် (Nested Loop) ပတ်ထားတဲ့ Code မျိုးဆိုရင် Data နည်းနည်းတိုးတာနဲ့ ကြာချိန်က အဆမတန် တက်လာပြီး User တွေ စောင့်ရတာ စိတ်ပျက်သွားနိုင်ပါတယ်။
@@ -65,3 +66,26 @@ Memory မှာ အဓိက (၂) နေရာ ရှိပါတယ် -
 <Aside title="Visual Analogy">
 အိမ် (Data) နဲ့ အိမ်လိပ်စာ (Pointer) လိုပါပဲ။ သူငယ်ချင်းကို အိမ်လိပ်စာ ပေးလိုက်လို့ သူငယ်ချင်းက အိမ်ကြီးကို မ, ပြီး ယူသွားတာ မဟုတ်ပါဘူး။ လိပ်စာအတိုင်း လာလည်တာပဲ ဖြစ်ပါတယ်။
 </Aside>
+
+<Quiz
+  client:idle
+  title="DSA Foundations Check"
+  questions={[
+    {
+      question: "Sorted ဖြစ်ပြီးသား Array ထဲမှာ Binary Search သုံးပြီး ရှာဖွေတာဟာ ဘယ် Time Complexity ရှိသလဲ?",
+      options: ["O(n²)", "O(log n)", "O(n!)"],
+      correctIndex: 1,
+      explanation: "တစ်ဆင့်စစ်တိုင်း ရှာရမယ့် data ပမာဏ တစ်ဝက်စီ လျော့သွားတာကြောင့် O(log n) ဖြစ်ပါတယ်။"
+    },
+    {
+      question: "Stack Memory နဲ့ Heap Memory ဘာကွာခြားသလဲ?",
+      options: [
+        "Stack က မြန်ပြီး size သေးတယ် (function calls); Heap က နေရာကျယ်ပြီး object/array ကြီးတွေ သိမ်းတယ်",
+        "Heap က အမြဲ Stack ထက် ပိုမြန်တယ်",
+        "Stack ထဲမှာ Database tables တွေကိုပဲ သိမ်းတယ်"
+      ],
+      correctIndex: 0,
+      explanation: "Stack ဟာ LIFO စနစ်နဲ့ မြန်မြန်ဆန်ဆန် function frames တွေ သိမ်းပြီး၊ Heap ကတော့ dynamic size ရှိတဲ့ objects/arrays တွေ သိမ်းဖို့ သုံးပါတယ်။"
+    }
+  ]}
+/>

@@ -6,7 +6,7 @@
  * terminal, "sql", "css", "js" for source snippets, "n8n" for expressions.
  */
 
-export type CheatLang = "shell" | "sql" | "css" | "js" | "n8n";
+export type CheatLang = "shell" | "sql" | "css" | "js" | "n8n" | "python";
 
 export type CheatItem = {
   command: string;
@@ -23,7 +23,11 @@ export type CheatCategoryId =
   | "css"
   | "javascript"
   | "npm"
-  | "n8n";
+  | "n8n"
+  | "python"
+  | "react"
+  | "nextjs"
+  | "ai";
 
 export type CheatSection = {
   id: CheatCategoryId;
@@ -951,6 +955,170 @@ export const CHEATSHEET_DATA: CheatSection[] = [
           "လက်ရှိ Item ၏ Data အားလုံးကို ဖတ်ရလွယ်သော JSON ပုံစံဖြင့် ထုတ်ကြည့်ခြင်း (Debug)",
         lang: "n8n",
         tag: "Debug",
+      },
+    ],
+  },
+  {
+    id: "python",
+    title: "Python Essentials",
+    titleBurmese: "Python အသုံးများတဲ့ Commands & Patterns",
+    sigil: "py",
+    items: [
+      {
+        command: "python3 -m venv .venv && source .venv/bin/activate",
+        descBurmese: "Project တစ်ခုချင်းစီအတွက် Virtual Environment ဖန်တီးပြီး ဖွင့်သုံးမည်",
+        lang: "shell",
+        tag: "Setup",
+      },
+      {
+        command: "pip install -r requirements.txt",
+        descBurmese: "requirements.txt ထဲက Python package တွေကို တစ်ခါတည်း install လုပ်မည်",
+        lang: "shell",
+        tag: "Setup",
+      },
+      {
+        command: "names = [u['name'] for u in users if u.get('active')]",
+        descBurmese: "List Comprehension သုံးပြီး active ဖြစ်တဲ့ user နာမည်တွေပဲ ဆွဲထုတ်မည်",
+        lang: "python",
+        tag: "List",
+      },
+      {
+        command: "for idx, item in enumerate(items, start=1):\n  print(f'{idx}. {item}')",
+        descBurmese: "Index နံပါတ်ပါ တစ်ပါတည်း ယူပြီး List ကို loop ပတ်မည်",
+        lang: "python",
+        tag: "Loop",
+      },
+      {
+        command: "with open('data.json', 'r', encoding='utf-8') as f:\n  data = json.load(f)",
+        descBurmese: "UTF-8 JSON file ကို ဖတ်ပြီး ပြီးတာနဲ့ file handle ကို အလိုအလျောက် ပြန်ပိတ်မည်",
+        lang: "python",
+        tag: "File & JSON",
+      },
+      {
+        command: "pytest -q --maxfail=1",
+        descBurmese: "Unit tests တွေကို မြန်မြန် run ပြီး ပထမဆုံး fail တာနဲ့ ရပ်ပြမည်",
+        lang: "shell",
+        tag: "Testing",
+      },
+    ],
+  },
+  {
+    id: "react",
+    title: "React & TypeScript",
+    titleBurmese: "React + TypeScript Patterns",
+    sigil: "tsx",
+    items: [
+      {
+        command: "npm create vite@latest my-app -- --template react-ts",
+        descBurmese: "Vite သုံးပြီး React + TypeScript project အသစ်တစ်ခု တည်ဆောက်မည်",
+        lang: "shell",
+        tag: "Setup",
+      },
+      {
+        command: "const [items, setItems] = useState<Item[]>([]);",
+        descBurmese: "Strict TypeScript array state တစ်ခု သတ်မှတ်ခြင်း",
+        lang: "js",
+        tag: "State",
+      },
+      {
+        command: "setItems((prev) => prev.filter((item) => item.id !== targetId));",
+        descBurmese: "မူရင်း array ကို မထိဘဲ immutable နည်းနဲ့ item တစ်ခု ဖျက်ထုတ်ခြင်း",
+        lang: "js",
+        tag: "State",
+      },
+      {
+        command: "useEffect(() => {\n  const controller = new AbortController();\n  fetch(url, { signal: controller.signal });\n  return () => controller.abort();\n}, [url]);",
+        descBurmese: "Component unmount ဖြစ်ရင် API fetch request ကို ဘေးကင်းစွာ cancel လုပ်ခြင်း",
+        lang: "js",
+        tag: "Hooks",
+      },
+      {
+        command: "type ButtonProps = { label: string; onClick: () => void; children?: React.ReactNode };",
+        descBurmese: "Component props နဲ့ children တွေကို TypeScript နဲ့ တိတိကျကျ သတ်မှတ်ခြင်း",
+        lang: "js",
+        tag: "Types",
+      },
+      {
+        command: "type PublicUser = Omit<User, 'passwordHash'>;",
+        descBurmese: "Sensitive field ကို ချန်လှပ်ပြီး Type အသစ်တစ်ခု ခွဲထုတ်ခြင်း",
+        lang: "js",
+        tag: "Types",
+      },
+    ],
+  },
+  {
+    id: "nextjs",
+    title: "Next.js App Router",
+    titleBurmese: "Next.js Full-Stack Patterns",
+    sigil: "app/",
+    items: [
+      {
+        command: "npx create-next-app@latest my-app --typescript --tailwind --app",
+        descBurmese: "TypeScript, Tailwind နဲ့ App Router ပါဝင်တဲ့ Next.js project အသစ် ဖန်တီးမည်",
+        lang: "shell",
+        tag: "Setup",
+      },
+      {
+        command: "'use client';",
+        descBurmese: "useState, useEffect, click event တွေ သုံးမယ့် Client Component ထိပ်မှာ ထည့်ရန်",
+        lang: "js",
+        tag: "RSC",
+      },
+      {
+        command: "export async function GET(request: Request) {\n  return Response.json({ ok: true });\n}",
+        descBurmese: "App Router route.ts API endpoint ကနေ JSON response ပြန်ပေးခြင်း",
+        lang: "js",
+        tag: "API",
+      },
+      {
+        command: "async function savePost(formData: FormData) {\n  'use server';\n  revalidatePath('/posts');\n}",
+        descBurmese: "Server Action နဲ့ form data သိမ်းပြီး cached page ကို ချက်ချင်း refresh လုပ်ခြင်း",
+        lang: "js",
+        tag: "Actions",
+      },
+      {
+        command: "export const metadata = { title: 'Takkatho', description: 'Burmese Dev Docs' };",
+        descBurmese: "Page တစ်ခုချင်းစီအတွက် SEO title နဲ့ description metadata သတ်မှတ်ခြင်း",
+        lang: "js",
+        tag: "SEO",
+      },
+    ],
+  },
+  {
+    id: "ai",
+    title: "AI Coding & CLI Agents",
+    titleBurmese: "AI CLI Agents, MCP & Context Prompts",
+    sigil: "ai",
+    items: [
+      {
+        command: "claude",
+        descBurmese: "Terminal ထဲမှာ Claude Code agent session ဖွင့်ပြီး codebase နဲ့ တွဲအလုပ်လုပ်မည်",
+        lang: "shell",
+        tag: "CLI",
+      },
+      {
+        command: "gemini",
+        descBurmese: "Terminal ထဲမှာ Gemini CLI agent ကို ဖွင့်ပြီး code review/edit ခိုင်းမည်",
+        lang: "shell",
+        tag: "CLI",
+      },
+      {
+        command: "codex",
+        descBurmese: "OpenAI Codex CLI coding agent session စတင်မည်",
+        lang: "shell",
+        tag: "CLI",
+      },
+      {
+        command: "// AGENTS.md example\n- Stack: Astro + TypeScript\n- Verify every edit with: npm run typecheck && npm run build",
+        descBurmese: "AI Agent တိုင်း project convention နဲ့ test command ကို သိအောင် repo root မှာ မှတ်ထားခြင်း",
+        lang: "js",
+        tag: "Context",
+      },
+      {
+        command: "// Socratic Debug Prompt\nExplain why this fails in simple Burmese, give a step-by-step hint first, and check with tests.",
+        descBurmese: "အဖြေတန်းမတောင်းဘဲ ကိုယ်တိုင် နားလည်အောင် မြန်မာလို အဆင့်လိုက် မေးမြန်းနည်း",
+        lang: "js",
+        tag: "Prompt",
       },
     ],
   },

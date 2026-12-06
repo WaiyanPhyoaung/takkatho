@@ -5,6 +5,7 @@ description: "Python တွင် Variables နှင့် Data Types မျာ
 
 import { Aside } from "@astrojs/starlight/components";
 import Quiz from "@/components/mdx/Quiz";
+import CodePlayground from "@/components/mdx/CodePlayground";
 import ContentImage from "@/components/Content-image.astro";
 import variablesImg from "@/assets/python/variables.svg";
 import typeConvImg from "@/assets/python/type-conversion.svg";
@@ -25,7 +26,22 @@ print(f"စုစုပေါင်း {total} ကျပ်")
   { question: "price က 1500၊ quantity က 2 ဆိုရင် ဘယ်လောက် ထွက်မလဲ။", options: ["1502 ကျပ်", "3000 ကျပ်", "15001500 ကျပ်"], correctIndex: 1, explanation: "နှစ်ခုလုံးက ကိန်းပြည့် (Integer) တွေ ဖြစ်နေတဲ့အတွက် * က ဂဏန်းချင်း မြှောက်ပေးလိုက်တာ ဖြစ်ပါတယ်။" }
 ]} />
 
-**ကိုယ်တိုင် လုပ်ကြည့်ပါ။** အရေအတွက် (`quantity`) ကို `3` လို့ ပြောင်းပြီး ပို့ခ (`delivery_fee`) `500` ကျပ် ထပ်ပေါင်းထည့်ကာ စုစုပေါင်းကို ထုတ်ပြကြည့်ပါ။
+**ကိုယ်တိုင် လုပ်ကြည့်ပါ။** အရေအတွက် (`quantity`) ကို `3` လို့ ပြောင်းပြီး ပို့ခ (`delivery_fee`) `500` ကျပ် ထပ်ပေါင်းထည့်ကာ စုစုပေါင်း (`total`) ကို ထုတ်ပြကြည့်ပါ — အောက်က Browser Python Playground ထဲမှာ Python install မလိုဘဲ တိုက်ရိုက် Run စမ်းနိုင်ပါတယ်။
+
+<CodePlayground
+  client:idle
+  mode="python"
+  title="Python First Task (Live Browser Runner)"
+  initialCode={`price = 1500
+quantity = 2
+delivery_fee = 0
+total = price * quantity + delivery_fee
+print(f"စုစုပေါင်း {total} ကျပ်")`}
+  tests={[
+    { label: "quantity ကို 3 ပြောင်းထားရမယ်", check: "assert quantity == 3, 'quantity ကို 3 ပြောင်းပါ'" },
+    { label: "delivery_fee ကို 500 ထည့်ပြီး total က 5000 ဖြစ်ရမယ်", check: "assert total == 5000, f'total က 5000 ဖြစ်ရမယ် (လက်ရှိ: {total})'" }
+  ]}
+/>
 
 <details>
 <summary>အရိပ်အမြွက်</summary>

@@ -463,7 +463,7 @@ const CourseStats: React.FC<{
       <div className="flex items-center flex-wrap gap-3 text-xs">
         <span className="flex items-center gap-1">
           <BookOpen className="w-3 h-3" aria-hidden="true" />
-          {lessonCount} lessons
+          {lessonCount} သင်ခန်းစာ
         </span>
         {estimatedTime && (
           <span className="flex items-center gap-1">
@@ -473,7 +473,7 @@ const CourseStats: React.FC<{
         )}
         {safeCompleted > 0 && (
           <span className="ml-auto font-semibold text-green-700 dark:text-green-400">
-            ✓ {safeCompleted}/{lessonCount} done ({progressPct}%)
+            ✓ {safeCompleted}/{lessonCount} ပြီး ({progressPct}%)
           </span>
         )}
       </div>
@@ -571,8 +571,8 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
               type="text"
               inputMode="search"
               autoComplete="off"
-              aria-label="Search courses"
-              placeholder="Search courses, topics, or technologies..."
+              aria-label="Course များ ရှာရန်"
+              placeholder="Course၊ Topic သို့မဟုတ် နည်းပညာနာမည် ရိုက်ရှာပါ..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 py-2 text-base md:text-sm min-h-11 md:min-h-8"
@@ -588,12 +588,12 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
             >
               <SelectTrigger
                 className="w-full sm:min-w-[150px] data-[size=default]:h-11 md:data-[size=default]:h-9"
-                aria-label="Filter by level"
+                aria-label="Level အလိုက် စစ်ထုတ်ရန်"
               >
-                <SelectValue placeholder="All Levels" />
+                <SelectValue placeholder="Level အားလုံး" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Levels</SelectItem>
+                <SelectItem value="all">Level အားလုံး</SelectItem>
                 <SelectItem value="beginner">Beginner</SelectItem>
                 <SelectItem value="intermediate">Intermediate</SelectItem>
                 <SelectItem value="advanced">Advanced</SelectItem>
@@ -607,12 +607,12 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
             >
               <SelectTrigger
                 className="w-full sm:min-w-[200px] data-[size=default]:h-11 md:data-[size=default]:h-9"
-                aria-label="Filter by category"
+                aria-label="Category အလိုက် စစ်ထုတ်ရန်"
               >
-                <SelectValue placeholder="All Categories" />
+                <SelectValue placeholder="Category အားလုံး" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Categories</SelectItem>
+                <SelectItem value="all">Category အားလုံး</SelectItem>
                 {categories.map((category) => (
                   <SelectItem key={category} value={category}>
                     {category}
@@ -628,13 +628,12 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
           <div className="flex items-center gap-2 text-sm" aria-live="polite">
             <Filter className="w-4 h-4" aria-hidden="true" />
             <span>
-              {filteredCourses.length} course
-              {filteredCourses.length !== 1 ? "s" : ""} found
-              {query && (
-                <span>
-                  {" "}
-                  for <strong>"{searchTerm.trim()}"</strong>
-                </span>
+              {query ? (
+                <>
+                  <strong>"{searchTerm.trim()}"</strong> အတွက် Course {filteredCourses.length} ခု တွေ့ပါတယ်
+                </>
+              ) : (
+                <>Course {filteredCourses.length} ခု တွေ့ပါတယ်</>
               )}
             </span>
           </div>
@@ -647,7 +646,7 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
               className="flex justify-center items-center h-11 md:h-8"
             >
               <X className="w-4 h-4 mr-2" aria-hidden="true" />
-              <span className="pt-1">Clear all filters</span>
+              <span className="pt-1">Filter အားလုံး ရှင်းမယ်</span>
             </Button>
           )}
         </div>
@@ -722,7 +721,7 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
                       className="w-full h-11 md:h-9 cursor-pointer group/btn border-1 shadow-md transition-all duration-300"
                     >
                       <a href={fact?.href ?? `/${course.dir}`}>
-                        Start Learning
+                        စတင်လေ့လာမယ်
                         <span className="sr-only">: {course.title}</span>
                         <ArrowRight
                           className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform duration-200"
@@ -744,7 +743,7 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
 
               <div className="space-y-3">
                 <CardTitle className="text-2xl font-semibold">
-                  No courses found
+                  Course မတွေ့ပါ
                 </CardTitle>
                 <CardDescription className="text-lg max-w-lg mx-auto leading-relaxed">
                   ရှာဖွေမှုနဲ့ ကိုက်ညီတဲ့ Course မတွေ့ပါဘူး။ Python၊ React၊ Git ဒါမှမဟုတ် SQL လို နည်းပညာနာမည်တွေနဲ့ စမ်းရှာကြည့်ပါ။ Filter တွေကို ရှင်းပြီး Course {coursesData.length} ခုလုံးကိုလည်း ပြန်ကြည့်နိုင်ပါတယ်။
@@ -754,7 +753,7 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Button variant="secondary" onClick={clearFilters}>
                   <GraduationCap className="w-4 h-4 mr-2" aria-hidden="true" />
-                  View all courses
+                  Course အားလုံး ပြန်ကြည့်မယ်
                 </Button>
               </div>
             </CardContent>

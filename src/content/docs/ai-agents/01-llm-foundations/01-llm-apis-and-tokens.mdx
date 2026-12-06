@@ -34,9 +34,9 @@ sequenceDiagram
 
 Modern LLM API အများစု (OpenAI, Gemini, Anthropic) ဟာ စကားဝိုင်းကို **Role ၃ မျိုး** ခွဲပြီး လက်ခံပါတယ် —
 
-- **`system` (သို့) `developer` role**: Model ရဲ့ ကိုယ်ရည်ကိုယ်သွေး၊ စည်းကမ်းချက်၊ Response format နဲ့ ဘာလုပ်ရမယ်/မလုပ်ရဘူး ဆိုတဲ့ **App-level Instructions** တွေ ဖြစ်ပါတယ်။ User input ထက် ဦးစားပေးအဆင့် ပိုမြင့်ပါတယ်။
-- **`user` role**: End-user ဆီက ဝင်လာတဲ့ မေးခွန်း ဒါမှမဟုတ် Task prompt တွေ ဖြစ်ပါတယ်။
-- **`assistant` role**: Model က အရင်အလှည့်တွေမှာ ပြန်ဖြေထားခဲ့တဲ့ Response တွေကို History အနေနဲ့ ပြန်ထည့်ပေးတာ ဖြစ်ပါတယ်။
+- **`system` (သို့) `developer` role**: Model ရဲ့ ကိုယ်ရည်ကိုယ်သွေး၊ စည်းကမ်းချက်၊ Response format နဲ့ ဘာလုပ်ရမယ်/မလုပ်ရဘူး ဆိုတဲ့ **App-level Instructions** တွေပါ။ User input ထက် ဦးစားပေးအဆင့် ပိုမြင့်ပါတယ်။
+- **`user` role**: End-user ဆီက ဝင်လာတဲ့ မေးခွန်း ဒါမှမဟုတ် Task prompt တွေပေါ့။
+- **`assistant` role**: Model က အရင်အလှည့်တွေမှာ ပြန်ဖြေထားခဲ့တဲ့ Response တွေကို History အနေနဲ့ ပြန်ထည့်ပေးတာပါ။
 
 ```python
 # llm_basics.py — pip install openai
@@ -96,12 +96,12 @@ LLM တွေဟာ ကျွန်တော်တို့လို စာလ�
 
 `temperature` (`0.0` ကနေ `2.0`) ဟာ Model က နောက်ထပ် Token တစ်ခု ရွေးထုတ်တဲ့အခါ ဘယ်လောက် ကျပန်း (Random/Creative) ရွေးချယ်ခွင့် ပေးမလဲဆိုတာကို ထိန်းချုပ်ပေးပါတယ် —
 
-- **`temperature = 0.0 – 0.2`**: Deterministic & Consistent ဖြစ်ပါတယ်။ တစ်ခါမေးတိုင်း အဖြေတူနီးပါး ထွက်စေချင်တဲ့ **Classification, SQL generation, JSON Extraction နဲ့ Tool Calling Agents** တွေအတွက် အသင့်တော်ဆုံး ဖြစ်ပါတယ်။
+- **`temperature = 0.0 – 0.2`**: Deterministic & Consistent ဖြစ်စေပါတယ်။ တစ်ခါမေးတိုင်း အဖြေတူနီးပါး ထွက်စေချင်တဲ့ **Classification, SQL generation, JSON Extraction နဲ့ Tool Calling Agents** တွေအတွက် အသင့်တော်ဆုံးပါ။
 - **`temperature = 0.7 – 1.0`**: Creative writing, Brainstorming နဲ့ Conversational replies တွေအတွက် သုံးပါတယ်။
 
 ### Streaming Responses (`stream=True`)
 
-LLM Response တစ်ခုလုံး ရေးပြီးတဲ့အထိ စောင့်မနေဘဲ Token တစ်ခု ထွက်လာတာနဲ့ User screen ပေါ်မှာ စာတန်းလေးတွေ ချက်ချင်း တစ်လုံးချင်း စီးဆင်းပြသနိုင်ပါတယ် (**Server-Sent Events / Time-To-First-Token ကို လျှော့ချပေးတာ** ဖြစ်ပါတယ်) —
+LLM Response တစ်ခုလုံး ရေးပြီးတဲ့အထိ စောင့်မနေဘဲ Token တစ်ခု ထွက်လာတာနဲ့ User screen ပေါ်မှာ စာတန်းလေးတွေ ချက်ချင်း တစ်လုံးချင်း စီးဆင်းပြသနိုင်ပါတယ် (**Server-Sent Events / Time-To-First-Token ကို လျှော့ချပေးတဲ့ နည်းလမ်း** ဖြစ်ပါတယ်) —
 
 ```python
 stream = client.chat.completions.create(

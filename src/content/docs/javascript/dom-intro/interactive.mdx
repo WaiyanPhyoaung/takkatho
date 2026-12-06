@@ -1,9 +1,11 @@
 ---
 title: "Interactive Section - DOM Intro"
-description: "DOM Selecting လက်တွေ့စမ်းသပ်ရန်"
+description: "DOM Selecting ကို Live Playground ထဲမှာ ကိုယ်တိုင် စမ်းသပ် ရေးသားကြည့်မယ်။"
 ---
 
-အောက်က HTML Code တွေ ရှိနေတယ်လို့ မှတ်ယူလိုက်ပါ။
+import CodePlayground from "@/components/mdx/CodePlayground";
+
+အောက်က HTML Code တွေ ရှိနေတယ်လို့ မှတ်ယူပြီး DOM elements တွေကို JavaScript နဲ့ ဖမ်းယူ (Select) ကြည့်ပါ။
 
 ```html
 <h1 id="main-title">JavaScript Course</h1>
@@ -12,28 +14,36 @@ description: "DOM Selecting လက်တွေ့စမ်းသပ်ရန်"
 <button id="click-btn">Click Me</button>
 ```
 
-## လေ့ကျင့်ခန်း ၁ (Exercise 1): Select by ID
+## လေ့ကျင့်ခန်းများ (Live DOM Challenge)
 
-အပေါ်က HTML ထဲက `h1` Element ကို သူ့ရဲ့ ID သုံးပြီး ဖမ်းယူမယ့် JavaScript Code ကို ရေးကြည့်ပါ။
+1. `#main-title` ID နဲ့ `h1` ကို `title` variable ထဲ ဖမ်းယူပြီး `console.log(title.textContent)` ထုတ်ကြည့်ပါ။
+2. `.content` class ပါတဲ့ ပထမဆုံး `<p>` ကို `firstContent` ထဲ ဖမ်းပြီး `"Selected!"` လို့ စာသားပြောင်းကြည့်ပါ။
+3. `.content` class ပါတဲ့ `<p>` အားလုံး (`querySelectorAll`) ကို `allContent` ထဲ ဖမ်းကြည့်ပါ။
 
-```javascript
-// "main-title" ဆိုတဲ့ ID ကို သုံးပြီး h1 ကို ဖမ်းယူဖို့ Code ရေးပါ
-let title = document.getElementById("main-title");
-console.log(title);
-```
+<CodePlayground
+  client:idle
+  title="DOM Selecting Playground"
+  defaultTab="js"
+  initialHtml={`<h1 id="main-title">JavaScript Course</h1>
+<p class="content">Paragraph 1</p>
+<p class="content">Paragraph 2</p>
+<button id="click-btn">Click Me</button>`}
+  initialCss={`body { font-family: system-ui, sans-serif; padding: 1.5rem; color: #0f172a; }
+.content { padding: 0.5rem; background: #fff7ed; border-radius: 0.5rem; }`}
+  initialJs={`// 1. Select by ID
+const title = document.getElementById("main-title");
+console.log(title.textContent);
 
-## လေ့ကျင့်ခန်း ၂ (Exercise 2): Using querySelector
+// 2. querySelector နဲ့ ပထမဆုံး .content ကို ပြင်ကြည့်ပါ
+const firstContent = document.querySelector(".content");
+// firstContent.textContent = "Selected!";
 
-Class name က `.content` လို့ ပေးထားတဲ့ Paragraph (၂) ခု ရှိပါတယ်။ အဲဒီထဲကနေ **ပထမဆုံး** Paragraph ကို `querySelector` သုံးပြီး ဖမ်းယူပါ။
-
-```javascript
-// ခင်ဗျားရဲ့ Code ကို ဒီနေရာမှာ ရေးပါ...
-```
-
-## အထူးစိန်ခေါ်မှု (Challenge): Select All
-
-`class="content"` လို့ ပေးထားတဲ့ Paragraph (၂) ခုလုံးကို Variable တစ်ခုတည်း ထဲကို ရောက်သွားအောင် ဖမ်းယူကြည့်ပါ။ (ရလဒ်အနေနဲ့ Array-like List တစ်ခု ရလာရပါမယ်)
-
-```javascript
-// သဲလွန်စ (Hint): querySelectorAll ဒါမှမဟုတ် getElementsByClassName ကို သုံးနိုင်ပါတယ်
-```
+// 3. querySelectorAll နဲ့ .content အားလုံးကို ဖမ်းယူကြည့်ပါ
+const allContent = document.querySelectorAll(".content");
+console.log("Total paragraphs:", allContent.length);`}
+  tests={[
+    { label: "title variable က #main-title element ကို ဖမ်းမိရမယ်", check: "return typeof title !== 'undefined' && title?.id === 'main-title';" },
+    { label: "ပထမဆုံး .content စာသားကို 'Selected!' လို့ ပြောင်းပေးရမယ်", check: "return document.querySelector('.content')?.textContent?.trim() === 'Selected!';" },
+    { label: "allContent ထဲမှာ paragraph ၂ ခုလုံး ပါရမယ်", check: "return typeof allContent !== 'undefined' && allContent?.length === 2;" }
+  ]}
+/>

@@ -1,9 +1,10 @@
 ---
 title: "Dynamic Programming (DP)"
-description: "Memoization and filling grids."
+description: "Memoization နဲ့ Bottom-up Grid သုံးပြီး ထပ်နေတဲ့ Subproblem တွေကို မြန်မြန်ဖြေရှင်းနည်း လေ့လာမယ်။"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
+import Quiz from "@/components/mdx/Quiz";
 
 ## Dynamic Programming (DP)
 
@@ -37,3 +38,30 @@ DP သုံးလိုက်ရင် `fib(5)` ကို တွက်ထား
 ![Overlapping Subproblems Tree](../../../../assets/dsa/overlapping-subproblems-tree.svg)
 ![Memoization Cache Table](../../../../assets/dsa/memoization-cache-table.svg)
 ![Bottom-up DP Grid](../../../../assets/dsa/bottom-up-dp-grid.svg)
+
+<Quiz
+  client:idle
+  title="Dynamic Programming Check"
+  questions={[
+    {
+      question: "Dynamic Programming (DP) ရဲ့ အဓိက သဘောတရားက ဘာလဲ?",
+      options: [
+        "ပြဿနာတိုင်းကို Random နည်းနဲ့ ခန့်မှန်းဖြေရှင်းခြင်း",
+        "ထပ်ခါတလဲလဲ တွက်နေရတဲ့ Subproblem အဖြေတွေကို သိမ်းထား (Memoize) ပြီး ပြန်သုံးခြင်း",
+        "Data တွေကို Database ထဲ အမြဲ sorted သိမ်းထားခြင်း"
+      ],
+      correctIndex: 1,
+      explanation: "DP ဟာ Overlapping Subproblems တွေကို တစ်ကြိမ်သာ တွက်ပြီး cache (memoization / table) ထဲ သိမ်းသုံးခြင်းဖြင့် အချိန်ကုန် သက်သာစေပါတယ်။"
+    },
+    {
+      question: "Fibonacci(n) ကို plain recursion အစား Memoization သုံးလိုက်ရင် Time Complexity က ဘယ်လို ပြောင်းသွားသလဲ?",
+      options: [
+        "O(2ⁿ) ကနေ O(n) အထိ မြန်သွားတယ်",
+        "O(1) ကနေ O(n²) အထိ နှေးသွားတယ်",
+        "ဘာမှ မပြောင်းလဲပါဘူး"
+      ],
+      correctIndex: 0,
+      explanation: "Subproblem 0..n တစ်ခုစီကို တစ်ကြိမ်စီသာ တွက်တော့တာကြောင့် Exponential O(2ⁿ) ကနေ Linear O(n) အထိ သိသိသာသာ မြန်သွားပါတယ်။"
+    }
+  ]}
+/>

@@ -1,41 +1,44 @@
 ---
 title: "Interactive Section - Events"
-description: "Events လက်တွေ့စမ်းသပ်ရန်"
+description: "Click event နဲ့ Input live preview ကို Live Playground ထဲမှာ ကိုယ်တိုင် စမ်းသပ်ကြည့်မယ်။"
 ---
 
-ခင်ဗျားရဲ့ Webpage မှာ အောက်က HTML Code တွေ ရှိနေတယ်လို့ မှတ်ယူပါ။
+import CodePlayground from "@/components/mdx/CodePlayground";
 
-```html
-<button id="alert-btn">Alert Me</button>
-<input type="text" id="name-input" placeholder="Type name...">
-<p id="display-text"></p>
-```
+ခလုတ်နှိပ်တာ (`click`) နဲ့ စာရိုက်တာ (`input`) event တွေကို အောက်က Live Playground ထဲမှာ တိုက်ရိုက် စမ်းသပ်ကြည့်ပါ —
 
-## လေ့ကျင့်ခန်း ၁ (Exercise 1): Click Event 👆
+1. `#count-btn` ကို နှိပ်တိုင်း `#count-out` ထဲက ဂဏန်း `1` တိုးအောင် ရေးပါ။
+2. `#name-input` ထဲ စာရိုက်တိုင်း `#display-text` ထဲမှာ ချက်ချင်း လိုက်ပြအောင် `input` event ချိတ်ပါ။
 
-`#alert-btn` ခလုတ်ကို နှိပ်လိုက်တဲ့ အခါတိုင်း `alert("Hello!")` ဆိုတဲ့ Box လေး ပေါ်လာအောင် လုပ်ကြည့်ပါ။
-
-```javascript
-const btn = document.querySelector("#alert-btn");
-
-// DOMContentLoaded is safer if scripts are in head, but here assume body end
-btn.addEventListener("click", () => {
-    // ခင်ဗျားရဲ့ Code တွေကို ဒီနေရာမှာ ဆက်ရေးပါ...
-});
-```
-
-## လေ့ကျင့်ခန်း ၂ (Exercise 2): Input Event ⌨️
-
-Input Box ထဲမှာ စာရိုက်လိုက်တဲ့ အချိန်တိုင်း (စာတစ်လုံး ရိုက်လိုက်တိုင်း) အဲဒီ ရိုက်လိုက်တဲ့ စာကို အောက်က `#display-text` ဆိုတဲ့ `p` Tag ထဲမှာ ချက်ချင်း လိုက်ပြနေအောင် ဖန်တီးပါ။ (Live Preview သဘောမျိုးပါ)
-
-*သဲလွန်စ (Hint): `input` ဆိုတဲ့ Event ကို သုံးပါ။ `e.target.value` ကို သုံးပြီး Input ထဲမှာ ရိုက်ထည့်လိုက်တဲ့ စာကို ယူသုံးနိုင်ပါတယ်။*
-
-```javascript
+<CodePlayground
+  client:idle
+  title="DOM Events Playground"
+  defaultTab="js"
+  initialHtml={`<button id="count-btn">Click Me (<span id="count-out">0</span>)</button>
+<div style="margin-top: 1rem;">
+  <input type="text" id="name-input" placeholder="နာမည် ရိုက်ကြည့်ပါ..." />
+  <p id="display-text">မင်္ဂလာပါ!</p>
+</div>`}
+  initialCss={`body { font-family: system-ui, sans-serif; padding: 1.5rem; }
+button { background: #c2410c; color: white; border: 0; padding: 0.6rem 1rem; border-radius: 0.5rem; cursor: pointer; font-weight: 600; }
+input { padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 0.5rem; width: 100%; max-width: 260px; }`}
+  initialJs={`const btn = document.querySelector("#count-btn");
+const countOut = document.querySelector("#count-out");
 const input = document.querySelector("#name-input");
 const display = document.querySelector("#display-text");
 
-input.addEventListener("input", (e) => {
-    // ခင်ဗျားရဲ့ Code တွေကို ဒီနေရာမှာ ဆက်ရေးပါ...
-    // display.textContent = ???
+let clicks = 0;
+btn.addEventListener("click", () => {
+  clicks++;
+  countOut.textContent = String(clicks);
 });
-```
+
+input.addEventListener("input", (e) => {
+  // ခင်ဗျားရဲ့ Code ကို ဒီမှာ ဆက်ရေးပါ
+  // display.textContent = e.target.value || "မင်္ဂလာပါ!";
+});`}
+  tests={[
+    { label: "#count-btn နှိပ်ရင် #count-out တန်ဖိုး 1 ဖြစ်ရမယ်", check: "document.querySelector('#count-btn').click(); return document.querySelector('#count-out').textContent === '1';" },
+    { label: "#name-input ထဲ စာရိုက်ရင် #display-text ထဲ ချက်ချင်း ပေါ်ရမယ်", check: "const inp = document.querySelector('#name-input'); inp.value = 'Takkatho'; inp.dispatchEvent(new Event('input')); return document.querySelector('#display-text').textContent === 'Takkatho';" }
+  ]}
+/>

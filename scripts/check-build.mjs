@@ -64,6 +64,11 @@ for (const { file, html } of pages) {
   // src/ is never served, so a path into it is always a broken image.
   if (/<img[^>]+src="\/src\//.test(html)) fail("No /src/ image paths", file);
 
+  // Guard against unrendered LaTeX expressions when KaTeX is not enabled.
+  if (/\$O\(|\$\\log|\$\\times|\$\$/.test(html)) {
+    fail("No raw unrendered LaTeX math", file);
+  }
+
   if (file === "404.html") continue;
 
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
@@ -81,7 +86,7 @@ for (const { file, html } of pages) {
 // /courses must ship its cards in the HTML, not render them after JavaScript.
 const courses = read("courses/index.html");
 const listUrls = [...courses.matchAll(/"@type":"ListItem","position":\d+,"url":"([^"]+)"/g)].map((m) => m[1]);
-const cards = (courses.match(/Start Learning/g) ?? []).length;
+const cards = (courses.match(/စတင်လေ့လာမယ်<span class="sr-only">/g) ?? []).length;
 if (!listUrls.length) fail("Course list structured data", "no ItemList URLs on /courses");
 if (cards !== listUrls.length) {
   fail("Every course card server-rendered", `${cards} cards in the HTML, ${listUrls.length} courses in the ItemList`);

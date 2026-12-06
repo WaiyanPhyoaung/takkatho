@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, Copy, Search, X } from "lucide-react";
+import { copyTextToClipboard } from "@/lib/clipboard";
 import {
   CHEATSHEET_DATA,
   type CheatCategoryId,
@@ -58,21 +59,29 @@ const JS_KEYWORDS = new Set([
 const TOKEN_PATTERN =
   /(\{\{[\s\S]*?\}\})|('[^']*'|"[^"]*"|`[^`]*`)|(<[a-zA-Z_][\w-]*>)|(\/\/[^\n]*)|(\/\*[\s\S]*?\*\/)|(\s-{1,2}[a-zA-Z][\w-]*)|(\b\d+(?:\.\d+)?\b)|(&&|\|\||[|;>])/g;
 
+const PYTHON_KEYWORDS = new Set([
+  "def", "return", "if", "elif", "else", "for", "in", "while", "break",
+  "continue", "import", "from", "as", "with", "try", "except", "finally",
+  "raise", "class", "async", "await", "yield", "lambda", "pass", "assert",
+  "True", "False", "None", "and", "or", "not", "is",
+]);
+
 function classifyWord(word: string, lang: CheatLang): TokenKind {
   const lower = word.toLowerCase();
   if (lang === "sql" && SQL_KEYWORDS.has(lower)) return "keyword";
   if ((lang === "js" || lang === "n8n") && JS_KEYWORDS.has(word)) return "keyword";
+  if (lang === "python" && PYTHON_KEYWORDS.has(word)) return "keyword";
   return "plain";
 }
 
 function tokenizeLine(line: string, lang: CheatLang, isFirstLine: boolean): Token[] {
-  // Whole-line comments: '#' only counts in shell, so CSS hex colours survive.
+  // Whole-line comments: '#' counts in shell and python, so CSS hex colours survive.
   const trimmed = line.trimStart();
   if (
     trimmed.startsWith("//") ||
     trimmed.startsWith("/*") ||
     trimmed.startsWith("*") ||
-    (lang === "shell" && trimmed.startsWith("#"))
+    ((lang === "shell" || lang === "python") && trimmed.startsWith("#"))
   ) {
     return [{ text: line, kind: "comment" }];
   }
@@ -195,6 +204,7 @@ const LANG_SIGIL: Record<CheatLang, string> = {
   css: "css",
   js: "js",
   n8n: "n8n",
+  python: "py",
 };
 
 /* ------------------------------------------------------------------ *
@@ -263,27 +273,7 @@ export const CheatSheetsViewer: React.FC = () => {
   }, []);
 
   const handleCopy = useCallback(async (text: string, id: string) => {
-    // navigator.clipboard is absent on insecure origins and older browsers,
-    // so fall back to the deprecated execCommand, which still works there.
-    let copied = true;
-    try {
-      if (!navigator.clipboard?.writeText) throw new Error("clipboard-unavailable");
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "fixed";
-      textarea.style.left = "-9999px";
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        copied = document.execCommand("copy"); // false when the browser refused
-      } catch {
-        copied = false;
-      }
-      document.body.removeChild(textarea);
-    }
+    const copied = await copyTextToClipboard(text);
     // Only confirm a copy that happened.
     if (!copied) return;
     setCopiedId(id);

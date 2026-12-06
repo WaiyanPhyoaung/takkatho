@@ -191,6 +191,8 @@ try {
     { path: "/linux-devops/01-cli-basics/01-navigation-and-files", answers: [1, 2], expected: "2 / 2" },
     { path: "/html/next/steps", answers: [1, 0, 2], expected: "3 / 3" },
     { path: "/python/module-10", answers: [2, 0, 2], expected: "3 / 3" },
+    { path: "/react-typescript/data", answers: [1, 0, 1], expected: "3 / 3" },
+    { path: "/ai-proficiency/capstone/introduction", answers: [1, 1, 1], expected: "3 / 3" },
   ];
   for (const qc of quizChecks) {
     await page.goto(`${baseUrl}${qc.path}`, { waitUntil: "networkidle" });
@@ -209,18 +211,51 @@ try {
     assert(submitVisibleAgain, `Quiz reset works on ${qc.path}`);
   }
 
-  // 3. Verify LessonCompletion -> Homepage Continue Learning -> /courses Progress Bar & ?q=
-  console.log("\n[3/5] Checking <LessonCompletion /> + /courses progress + ?q= filter...");
+  // 3. Verify LessonCompletion + Notes + Quiz Mistakes -> /my-learning -> Homepage -> /courses
+  console.log("\n[3/5] Checking <LessonCompletion />, Notes, Mistakes Review & /courses...");
   await page.evaluate(() => localStorage.clear());
   await page.goto(`${baseUrl}/html/structure/simple`, { waitUntil: "networkidle" });
   const completeBtns = page.getByRole("button", { name: /Mark as Completed/ });
   assert((await completeBtns.count()) === 1, "Single auto-injected LessonCompletion on HTML lesson");
   await completeBtns.click();
   await page.waitForSelector("button:has-text('ပြီးမြောက်ပြီး')");
+  await page.getByRole("button", { name: /မှတ်စုရေးမယ်/ }).click();
+  await page.locator("#takkatho-lesson-note-input").fill("HTML skeleton note");
+  await page.waitForSelector("text=သိမ်းပြီးပါပြီ");
+  await page.getByRole("button", { name: /AI Tutor Prompt ကူးမယ်/ }).click();
+  await page.waitForSelector("button:has-text('Prompt ကူးပြီးပါပြီ')");
   await page.reload({ waitUntil: "networkidle" });
   assert(
     await page.locator("button:has-text('ပြီးမြောက်ပြီး')").isVisible(),
     "LessonCompletion persists across reload",
+  );
+  assert(
+    await page.getByRole("button", { name: /မှတ်စု \(ရှိပြီး\)/ }).isVisible(),
+    "Saved lesson note persists across reload",
+  );
+
+  // Trigger 1 missed quiz question so /my-learning#review-mistakes populates
+  await page.goto(`${baseUrl}/docker/introduction/what-is-docker`, { waitUntil: "networkidle" });
+  const dockerQuizCards = page.locator("h3").filter({ hasText: /^\d+\.\s/ });
+  await dockerQuizCards.nth(0).locator("..").locator("button").nth(0).click();
+  await dockerQuizCards.nth(1).locator("..").locator("button").nth(0).click();
+  await page.getByRole("button", { name: /အဖြေများ စစ်ဆေးမည်/ }).click();
+  await page.waitForSelector("text=My Learning → ပြန်လေ့ကျင့်ရန်");
+
+  // Verify /my-learning shows notes + interactive mistakes review + clears mastered item
+  await page.goto(`${baseUrl}/my-learning`, { waitUntil: "networkidle" });
+  assert(
+    await page.locator("#lesson-notes").getByText("HTML skeleton note").isVisible(),
+    "/my-learning displays saved lesson notes",
+  );
+  const mistakeItem = page.locator("#review-mistakes li").first();
+  assert(await mistakeItem.isVisible(), "/my-learning displays missed quiz question");
+  await mistakeItem.locator("button").nth(1).click();
+  await page.waitForSelector("text=✓ မှန်ပါတယ်!");
+  await mistakeItem.getByRole("button", { name: /နားလည်ပြီ/ }).click();
+  assert(
+    (await page.locator("#review-mistakes li").count()) === 0,
+    "/my-learning removes mastered review question",
   );
 
   // Also test Linux DevOps lesson completion syncing to /courses
@@ -239,14 +274,14 @@ try {
 
   // /courses progress bars + ?q= search
   await page.goto(`${baseUrl}/courses`, { waitUntil: "networkidle" });
-  const htmlDoneVisible = await page.locator("text=✓ 1/24 done").isVisible();
-  const linuxDoneVisible = await page.locator("text=✓ 1/10 done").isVisible();
+  const htmlDoneVisible = await page.locator("text=✓ 1/24 ပြီး").isVisible();
+  const linuxDoneVisible = await page.locator("text=✓ 1/10 ပြီး").isVisible();
   assert(htmlDoneVisible && linuxDoneVisible, "/courses renders live localStorage progress bars (HTML + Linux)");
 
   await page.goto(`${baseUrl}/courses?q=docker`, { waitUntil: "networkidle" });
   await page.waitForTimeout(200);
-  const dockerSummary = await page.locator("text=/course.*found/i").innerText();
-  assert(dockerSummary.includes("1 course found"), `/courses?q=docker pre-filters -> "${dockerSummary}"`);
+  const dockerSummary = await page.locator("text=/Course.*တွေ့ပါတယ်/").innerText();
+  assert(dockerSummary.includes("Course 1 ခု တွေ့ပါတယ်"), `/courses?q=docker pre-filters -> "${dockerSummary}"`);
 
   // 4. Verify <CodePlayground /> live iframe execution
   console.log("\n[4/5] Checking <CodePlayground /> live sandbox...");
@@ -260,6 +295,36 @@ try {
   await page.waitForTimeout(200);
   const counterReset = await frame.locator("#value").innerText();
   assert(counterReset === "0", `CodePlayground Reset button restores iframe state (${counterReset})`);
+
+  // Verify CodePlayground automated assertions on /javascript/dom-manipulation/interactive
+  await page.goto(`${baseUrl}/javascript/dom-manipulation/interactive`, { waitUntil: "networkidle" });
+  await page.waitForSelector("text=0 / 3 အောင်မြင်ပါတယ်");
+  const jsEditor = page.getByRole("textbox", { name: "JavaScript code editor" });
+  await jsEditor.fill(`const h1 = document.querySelector("#title");
+const badge = document.querySelector("#badge");
+const box = document.querySelector("#box");
+h1.textContent = "JavaScript is Cool!";
+badge.setAttribute("data-animal", "Dog");
+box.style.backgroundColor = "blue";
+box.style.width = "200px";`);
+  await page.getByRole("button", { name: /Run Code/i }).click();
+  await page.waitForSelector("text=3 / 3 အောင်မြင်ပါတယ်");
+  assert(
+    await page.locator("text=3 / 3 အောင်မြင်ပါတယ်").isVisible(),
+    "CodePlayground automated DOM assertions pass (0/3 -> 3/3)",
+  );
+
+  // Verify Python & SQL CodePlayground modes render cleanly
+  await page.goto(`${baseUrl}/python/module-1`, { waitUntil: "networkidle" });
+  assert(
+    await page.getByRole("button", { name: /Run Python/i }).isVisible(),
+    "Python WASM CodePlayground renders on /python/module-1",
+  );
+  await page.goto(`${baseUrl}/sql-course/basic-queries/select-from`, { waitUntil: "networkidle" });
+  assert(
+    await page.getByRole("button", { name: /Run SQL/i }).isVisible(),
+    "SQL WASM CodePlayground renders on /sql-course/basic-queries/select-from",
+  );
 
   // 5. Verify CheatSheets + Desktop/Mobile Layouts (360px overflow & Starlight Mobile Nav)
   console.log("\n[5/5] Checking CheatSheets, Starlight Nav & 360px Mobile overflow...");
@@ -287,7 +352,7 @@ try {
 
   // Mobile 360px overflow & MobileMenuFooter nav links
   await page.setViewportSize({ width: 360, height: 780 });
-  for (const mobileRoute of ["/", "/courses", "/cheatsheets", "/roadmaps", "/request-course", "/linux-devops/01-cli-basics/01-navigation-and-files"]) {
+  for (const mobileRoute of ["/", "/courses", "/cheatsheets", "/roadmaps", "/my-learning", "/request-course", "/linux-devops/01-cli-basics/01-navigation-and-files"]) {
     await page.goto(`${baseUrl}${mobileRoute}`, { waitUntil: "networkidle" });
     await page.waitForTimeout(150);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

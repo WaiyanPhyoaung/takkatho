@@ -3,6 +3,8 @@ title: "အချက်အလက်များကို ထုတ်ယူခ�
 description: "SELECT နှင့် FROM အသုံးပြုနည်း၊ ကိုယ်လိုချင်သော Column များ ရွေးချယ်ထုတ်ယူခြင်း"
 ---
 
+import CodePlayground from "@/components/mdx/CodePlayground";
+
 SQL စတင်လေ့လာတဲ့အခါ ပထမဆုံး သိထားသင့်တာကတော့ Data တွေကို ဘယ်လို ပြန်ထုတ်ကြည့်မလဲ ဆိုတာပါပဲ။ ဒါကို **Query** ရေးတယ်လို့ ခေါ်လေ့ရှိပါတယ်။
 
 အသုံးအများဆုံး စကားလုံးကတော့ `SELECT` ဖြစ်ပါတယ်။ `SELECT` ရဲ့ အဓိပ္ပာယ်က "ရွေးချယ်ပါ" လို့ ဆိုလိုတာပါ။
@@ -32,4 +34,23 @@ SELECT name, email FROM users;
 
 *(အဓိပ္ပာယ်: `users` Table ထဲကနေ `name` Column ရယ်၊ `email` Column ရယ် — အဲဒီ ၂ ခုထဲက Data တွေကိုပဲ ထုတ်ပြပေးပါလို့ ခိုင်းတာပါ)*။
 
-ဒီအဆင့်အထိဆိုရင် `SELECT` နဲ့ Data တွေ ဘယ်လို ရွေးထုတ်လဲ ဆိုတာ သဘောပေါက်ပြီလို့ ထင်ပါတယ်။ နောက်သင်ခန်းစာမှာတော့ ကိုယ်လိုချင်တဲ့ အခြေအနေနဲ့ ကိုက်ညီတဲ့ Data တွေကို ဘယ်လို စစ်ထုတ် (Filter) မလဲဆိုတာ ဆက်လေ့လာကြပါမယ်။
+ဒီအဆင့်အထိဆိုရင် `SELECT` နဲ့ Data တွေ ဘယ်လို ရွေးထုတ်လဲ ဆိုတာ သဘောပေါက်ပြီလို့ ထင်ပါတယ်။ အောက်က Live SQL Playground ထဲမှာ `users` table ကနေ `name` နဲ့ `city` column ၂ ခုတည်းကိုပဲ ထုတ်ကြည့်ရအောင်!
+
+<CodePlayground
+  client:idle
+  mode="sql"
+  title="SQL SELECT Playground"
+  setupSql={`CREATE TABLE users (id INTEGER, name TEXT, email TEXT, city TEXT);
+INSERT INTO users VALUES
+  (1, 'Aung Aung', 'aung@example.com', 'Yangon'),
+  (2, 'Su Su', 'su@example.com', 'Mandalay'),
+  (3, 'Kyaw Kyaw', 'kyaw@example.com', 'Taunggyi');`}
+  initialCode={`-- users table ထဲက name နဲ့ email အစား name နဲ့ city ကို ရွေးထုတ်ကြည့်ပါ
+SELECT * FROM users;`}
+  tests={[
+    { label: "Result table ထဲမှာ name နဲ့ city column ၂ ခုတည်း ပါရမယ်", check: "const cols = results[0]?.columns || []; return cols.length === 2 && cols.includes('name') && cols.includes('city');" },
+    { label: "User ၃ ယောက်လုံးရဲ့ row တွေ ပါရမယ်", check: "return (results[0]?.values || []).length === 3;" }
+  ]}
+/>
+
+နောက်သင်ခန်းစာမှာတော့ ကိုယ်လိုချင်တဲ့ အခြေအနေနဲ့ ကိုက်ညီတဲ့ Data တွေကို ဘယ်လို စစ်ထုတ် (Filter) မလဲဆိုတာ ဆက်လေ့လာကြပါမယ်။

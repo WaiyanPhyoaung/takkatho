@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { lessonPath, recordStudyDay, syncQuizResults } from "@/lib/learning-progress";
 
 interface Question {
   id?: string;
@@ -21,6 +22,7 @@ const getCorrectIndex = (q: Question): number =>
 export const Quiz: React.FC<QuizProps> = ({ title = "သင်ခန်းစာ စစ်ဆေးမှု (Mini Quiz)", questions }) => {
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
   const [submitted, setSubmitted] = useState<boolean>(false);
+  const [savedMistakesCount, setSavedMistakesCount] = useState<number>(0);
 
   const handleSelect = (questionIdx: number, optionIdx: number) => {
     if (submitted) return;
@@ -39,11 +41,38 @@ export const Quiz: React.FC<QuizProps> = ({ title = "သင်ခန်းစာ
 
   const handleSubmit = () => {
     setSubmitted(true);
+    try {
+      recordStudyDay(localStorage);
+      const currentPath = lessonPath(window.location.pathname);
+      if (currentPath) {
+        const pageTitle = document.title.split("|")[0]?.trim() || currentPath;
+        const missed = syncQuizResults(
+          localStorage,
+          currentPath,
+          pageTitle,
+          title,
+          questions.map((q, idx) => {
+            const correctIndex = getCorrectIndex(q);
+            return {
+              question: q.question,
+              options: q.options,
+              correctIndex,
+              explanation: q.explanation,
+              isCorrect: selectedAnswers[idx] === correctIndex,
+            };
+          }),
+        );
+        setSavedMistakesCount(missed);
+      }
+    } catch {
+      // Keep quiz functional even if browser storage is blocked.
+    }
   };
 
   const handleReset = () => {
     setSelectedAnswers({});
     setSubmitted(false);
+    setSavedMistakesCount(0);
   };
 
   return (
@@ -133,18 +162,29 @@ export const Quiz: React.FC<QuizProps> = ({ title = "သင်ခန်းစာ
 
       <div className="mt-8 pt-6 border-t border-gray-200 dark:border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-4">
         {submitted ? (
-          <div className="flex items-center gap-4 w-full justify-between">
-            <div role="status" className="text-lg font-bold text-gray-900 dark:text-white">
-              ရမှတ်:{" "}
-              <span className="text-orange-700 dark:text-orange-400">{calculateScore()}</span> / {questions.length}
+          <div className="w-full space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div role="status" className="text-lg font-bold text-gray-900 dark:text-white">
+                ရမှတ်:{" "}
+                <span className="text-orange-700 dark:text-orange-400">{calculateScore()}</span> / {questions.length}
+              </div>
+              <button
+                type="button"
+                onClick={handleReset}
+                className="px-5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 dark:bg-stone-800 dark:hover:bg-stone-700 dark:text-stone-200 text-sm font-semibold transition-all cursor-pointer"
+              >
+                ပြန်လည်စမ်းသပ်ရန် 🔄
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={handleReset}
-              className="px-5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 dark:bg-stone-800 dark:hover:bg-stone-700 dark:text-stone-200 text-sm font-semibold transition-all cursor-pointer"
-            >
-              ပြန်လည်စမ်းသပ်ရန် 🔄
-            </button>
+            {savedMistakesCount > 0 && (
+              <p className="m-0 text-xs text-orange-800 dark:text-orange-300">
+                မှားသွားတဲ့ မေးခွန်း {savedMistakesCount} ခုကို{" "}
+                <a href="/my-learning#review-mistakes" className="font-semibold underline">
+                  My Learning → ပြန်လေ့ကျင့်ရန်
+                </a>{" "}
+                ထဲမှာ သိမ်းပေးထားပါတယ်။
+              </p>
+            )}
           </div>
         ) : (
           <button

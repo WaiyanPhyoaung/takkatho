@@ -1,6 +1,6 @@
 # 🎓 Takkatho (တက္ကသိုလ်) — Product Requirements Document (PRD) & Master Project Tracker
 
-> **Document Status**: Living Document (Updated: November 2026)  
+> **Document Status**: Living Document (Updated: December 2026)  
 > **Version**: 1.2.0  
 > **Live URL**: [https://takkatho.dev](https://takkatho.dev)  
 > **Repository**: [github.com/WaiyanPhyoaung/takkatho](https://github.com/WaiyanPhyoaung/takkatho)
@@ -34,7 +34,7 @@
 
 ## 3. Current Platform Status & Content Audit
 
-လက်ရှိတွင် Takkatho ပေါ်တွင် **ဘာသာရပ် ၂၆ ခု** နှင့် **သင်ခန်းစာပေါင်း 410 ခု** (Overview pages အပါအဝင် စုစုပေါင်း 436+ စာမျက်နှာ) ကို အောင်မြင်စွာ တည်ဆောက် ထုတ်ဝေပြီး ဖြစ်ပါသည်။
+လက်ရှိတွင် Takkatho ပေါ်တွင် **ဘာသာရပ် ၂၇ ခု** နှင့် **သင်ခန်းစာပေါင်း 417 ခု** (Overview pages အပါအဝင် စုစုပေါင်း 444+ စာမျက်နှာ) ကို အောင်မြင်စွာ တည်ဆောက် ထုတ်ဝေပြီး ဖြစ်ပါသည်။
 
 ### 📚 Course Library Breakdown
 
@@ -48,7 +48,7 @@ Lesson counts are the number of lessons in each course's sidebar group (`src/con
 | **Interactive JavaScript** | Web Dev | Beginner | 36 | ✅ Live | DOM, Events, Async JS, Counter & Todo Projects, `<CodePlayground />` |
 | **TypeScript** | Programming | Intermediate | 7 | ✅ Live | Types, Interfaces, Unions, Classes, Modules |
 | **Advanced TypeScript** | Programming | Advanced | 26 | ✅ Live | Generics Constraints, `satisfies`, Utility Types, Mini Projects |
-| **Python Programming** | Programming | Beginner | 14 | ✅ Live | Syntax, Data Structures, OOP, Error Handling |
+| **Python Programming** | Programming | Beginner | 15 | ✅ Live | Syntax, Data Structures, OOP, Error Handling, Practical Tasks |
 | **Golang** | Systems / Backend | Intermediate | 9 | ✅ Live | Goroutines, Channels, Pointers, REST APIs |
 | **Java Programming** | Enterprise / OOP | Beginner | 7 | ✅ Live | OOP Principles, Collections Framework, Exception Handling |
 | **Node.js & Express** | Backend | Intermediate | 10 | ✅ Live | Event Loop, File System, REST APIs, Middleware, JWT/bcrypt, DB Pooling, Tests |
@@ -68,6 +68,7 @@ Lesson counts are the number of lessons in each course's sidebar group (`src/con
 | **Linux, Cloud VPS & DevOps** | DevOps | Intermediate | 10 | ✅ Live | Linux CLI, Permissions, systemd, SSH, UFW, Nginx Reverse Proxy, GitHub Actions CI/CD |
 | **Python Data Science & Scraping** | Data Science & Automation | Intermediate | 10 | ✅ Live | NumPy, Pandas, Matplotlib/Seaborn, BeautifulSoup, Playwright, Telegram Tracker Bot |
 | **Modern AI Agents & LLM Engineering** | Artificial Intelligence | Intermediate | 10 | ✅ Live | LLM APIs, Structured Outputs, Function Calling, ReAct Loop, ChromaDB/pgvector, RAG Citations & Memory, Multi-Agent Evals |
+| **React + TypeScript Foundations** | Full-Stack | Intermediate | 6 | ✅ Live | Vite Setup, Components & Props, State, Forms, API Data Fetching, Expense Tracker |
 
 ---
 
@@ -81,10 +82,10 @@ Lesson counts are the number of lessons in each course's sidebar group (`src/con
 ### 2. Interactive Learning Components (`src/components/mdx/`)
 - `<CodePlayground />`: Live HTML/CSS/JS Sandbox with tabbed editor, instant preview iframe, syntax coloring, reset & copy controls (embedded across HTML, CSS, Advanced CSS, and JavaScript lessons).
 - `<Quiz />`: Multiple-choice assessment widget with instant scoring, answer feedback, and detailed explanations in Burmese (embedded across 15 core courses).
-- `<LessonCompletion />`: Client-side lesson progress tracking storing completion states in `localStorage` across **all 410 lessons (all 26 courses)** via `MarkdownContent.astro`, synced with `/courses` progress bars.
+- `<LessonCompletion />`: Client-side lesson progress tracking storing completion states in `localStorage` across **all 417 lessons (all 27 courses)** via `MarkdownContent.astro`, synced with `/courses` progress bars.
 
 ### 3. Global Full-Text Search
-- Powered by Starlight + Pagefind, indexing 436 pages (410 lessons plus 26 course overviews). Lesson pages declare `lang="my"`, but the index is built as English (`PAGEFIND_FORCE_LANGUAGE=en` in `astro.config.mjs`) so English technical terms keep stemming.
+- Powered by Starlight + Pagefind, indexing 444 lesson/overview pages (417 lessons plus 27 course overviews). Lesson pages declare `lang="my"`, but the index is built as English (`PAGEFIND_FORCE_LANGUAGE=en` in `astro.config.mjs`) so English technical terms keep stemming.
 
 ---
 
@@ -165,7 +166,8 @@ Lesson counts are the number of lessons in each course's sidebar group (`src/con
 | **M1.5d** | Flagship Short Courses Expansion: Docker (8), Next.js (8), Node.js (10), MongoDB (8) — 390 total lessons | ✅ Completed | Completed |
 | **M1.6** | Python Data Science & Scraping Course (`/python-datascience`, 10 lessons -> 400 total lessons across 25 courses) | ✅ Completed | Completed |
 | **M1.7** | Modern AI Agents & LLM App Engineering (`/ai-agents`, 10 lessons -> 410 total lessons across 26 courses) | ✅ Completed | Completed |
-| **M1.8** | Interactive CodePlayground Expansion (Python / TS / SQL sandboxes or Quiz coverage to all 26 courses) | 🔄 Next Up | Sprint 6 |
+| **M1.7b** | React + TypeScript Foundations (`/react-typescript`, 6 lessons) + Python practical task expansion (-> 417 lessons across 27 courses) | ✅ Completed | Completed |
+| **M1.8** | Learner Experience & Sandbox Upgrade: Mistakes Review Queue + Lesson Notes + JSON Backup (`/my-learning`), Socratic AI Tutor prompt copy, `<CodePlayground />` assertions + Python (Pyodide) & SQL (`sql.js`) WASM modes, `ai-proficiency` 2026 MCP/Agents refresh, Quiz expansion (`react-typescript`, `dsa`, `ai-proficiency`), `/cheatsheets` expansion (12 categories), and Burmese UI/SEO localization | ✅ Completed | Completed |
 | **M2.0** | Cloud Auth & Multi-device Progress Sync (Supabase / Clerk) | 💡 Future | Q4 2026 |
 
 ---

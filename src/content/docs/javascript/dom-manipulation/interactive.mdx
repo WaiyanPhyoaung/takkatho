@@ -1,39 +1,36 @@
 ---
 title: "Interactive Section - Manipulation"
-description: "DOM Manipulation လက်တွေ့စမ်းသပ်ရန်"
+description: "DOM Element စာသား၊ attribute နဲ့ style တွေကို Live Playground ထဲမှာ ကိုယ်တိုင် ပြောင်းကြည့်မယ်။"
 ---
 
-ခင်ဗျားရဲ့ Webpage မှာ အောက်က HTML Code တွေ ရှိနေတယ်လို့ သဘောထားလိုက်ပါ။
+import CodePlayground from "@/components/mdx/CodePlayground";
 
-```html
-<h1 id="title">Old Title</h1>
-<img id="image" src="cat.jpg" alt="Cat Picture">
-<div id="box" style="width: 100px; height: 100px;"></div>
-```
+အောက်က Live Playground ထဲမှာ JavaScript tab ကို ဖွင့်ပြီး အလုပ် (၃) ခုကို ကိုယ်တိုင် စမ်းပြင်ကြည့်ပါ —
 
-## လေ့ကျင့်ခန်း ၁ (Exercise 1): Change Text
+1. `#title` ရဲ့ စာသားကို `"JavaScript is Cool!"` လို့ ပြောင်းပါ။
+2. `#image` ရဲ့ `data-animal` attribute (သို့ `alt`) ကို `"Dog"` လို့ ပြောင်းပါ။
+3. `#box` ရဲ့ `backgroundColor` ကို `"blue"` နဲ့ `width` ကို `"200px"` ပြောင်းပါ။
 
-`h1` Element ရဲ့ စာသား (Text) ကို `"JavaScript is Cool! 😎"` ဆိုပြီး ပြောင်းပေးမယ့် Code ကို ရေးကြည့်ပါ။
+<CodePlayground
+  client:idle
+  title="DOM Manipulation Playground"
+  defaultTab="js"
+  initialHtml={`<h1 id="title">Old Title</h1>
+<p id="badge" data-animal="Cat">Current: Cat</p>
+<div id="box" style="width: 100px; height: 100px; background: #ea580c; border-radius: 12px;"></div>`}
+  initialCss={`body { font-family: system-ui, sans-serif; padding: 1.5rem; color: #0f172a; }`}
+  initialJs={`const h1 = document.querySelector("#title");
+const badge = document.querySelector("#badge");
+const box = document.querySelector("#box");
 
-```javascript
-let h1 = document.querySelector("#title");
-// ခင်ဗျားရဲ့ Code တွေကို ဒီနေရာမှာ ဆက်ရေးပါ...
-```
-
-## လေ့ကျင့်ခန်း ၂ (Exercise 2): Change Image Source
-
-`img` Element ရဲ့ `src` Attribute တန်ဖိုးကို `"dog.jpg"` လို့ ပြောင်းပေးမယ့် Code ကို ရေးကြည့်ပါ။
-
-```javascript
-let img = document.querySelector("#image");
-// ခင်ဗျားရဲ့ Code တွေကို ဒီနေရာမှာ ဆက်ရေးပါ...
-```
-
-## အထူးစိန်ခေါ်မှု (Challenge): Style Change 🎨
-
-`#box` ID ရှိတဲ့ `div` Element ရဲ့ Background အရောင်ကို `blue` ပြောင်းပေးပါ။ ပြီးရင် သူ့ရဲ့ အကျယ် (Width) ကို `200px` ဖြစ်သွားအောင် ပြောင်းပေးပါ။
-
-```javascript
-let box = document.querySelector("#box");
-// ခင်ဗျားရဲ့ Code တွေကို ဒီနေရာမှာ ဆက်ရေးပါ...
-```
+// အောက်က line တွေကို စိတ်ကြိုက် ပြင်ပြီး Run Code နှိပ်ကြည့်ပါ
+h1.textContent = "Old Title";
+badge.setAttribute("data-animal", "Cat");
+box.style.backgroundColor = "#ea580c";
+box.style.width = "100px";`}
+  tests={[
+    { label: "#title စာသားကို 'JavaScript is Cool!' လို့ ပြောင်းရမယ်", check: "return document.querySelector('#title')?.textContent?.trim() === 'JavaScript is Cool!';" },
+    { label: "#badge ရဲ့ data-animal attribute ကို 'Dog' လို့ ပြောင်းရမယ်", check: "return document.querySelector('#badge')?.getAttribute('data-animal') === 'Dog';" },
+    { label: "#box ရဲ့ width ကို '200px' နဲ့ background ကို 'blue' ပြောင်းရမယ်", check: "const b = document.querySelector('#box'); return b?.style.width === '200px' && b?.style.backgroundColor === 'blue';" }
+  ]}
+/>
