@@ -40,3 +40,17 @@ export function rankCourse(entry: CourseSearchEntry, normalizedQuery: string) {
     normalizeCourseQuery(term).includes(normalizedQuery),
   ) ? 1 : 0;
 }
+
+type Topic = { title: string; path: string };
+
+/** A course name can qualify a topic, e.g. "git branch" or "SQL join". */
+export function matchingLessons(entry: CourseSearchEntry, lessons: Topic[], query: string) {
+  if (!query) return [];
+  const words = query.split(" ");
+  const topicWords = words.filter((word) => rankCourse(entry, word) < 2);
+  if (!topicWords.length) return [];
+  return lessons.filter(({ title, path }) => {
+    const topic = normalizeCourseQuery(title + " " + path.slice(path.indexOf("/", 1) + 1));
+    return topicWords.every((word) => topic.includes(word));
+  });
+}

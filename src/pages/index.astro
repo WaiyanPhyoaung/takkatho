@@ -6,6 +6,7 @@ import { CHEATSHEET_DATA, TOTAL_COMMANDS } from "../data/cheatsheets";
 import { roadmaps } from "@/data/roadmaps";
 import { SHOW_PROGRAMMING_WITH_AI_HOMEPAGE_BANNER } from "../config/site.mjs";
 import CourseTile from "@/components/home/CourseTile.astro";
+import AngleDial from "@/components/home/AngleDial.astro";
 import PathVisual from "@/components/home/PathVisual.astro";
 import BenefitCue from "@/components/home/BenefitCue.astro";
 import CommunityCards from "@/components/home/CommunityCards.astro";
@@ -112,17 +113,11 @@ const latestFeaturedCourses = LATEST_FEATURED_SPECS.map((spec) => {
 >
   <div class="neo-page neo-home">
     <section class="neo-hero home-hero relative overflow-hidden">
-      <div class="home-hero-pattern absolute inset-0 dot-pattern" aria-hidden="true"></div>
-      <canvas
-        id="matrix-canvas"
-        class="pointer-events-none absolute inset-0 h-full w-full opacity-60 mix-blend-multiply dark:opacity-80 dark:mix-blend-screen"
-        aria-hidden="true"
-      ></canvas>
-      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.8),transparent_68%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(12,10,9,0.72),transparent_68%)]" aria-hidden="true"></div>
-      <div class="relative mx-auto w-full max-w-4xl px-4 py-9 text-center sm:px-6 sm:py-14 lg:py-17">
+      <AngleDial />
+      <div class="hero-copy relative mx-auto text-center">
         <h1 class="mb-3 text-4xl font-bold leading-tight text-orange-800 dark:text-orange-400 sm:text-6xl">တက္ကသိုလ်</h1>
         <p class="mx-auto mb-5 max-w-xl text-base font-medium leading-relaxed text-gray-800 dark:text-gray-200 sm:text-lg">
-          ကိုယ့်ဘာသာစကားနဲ့ နက်နက်ရှိုင်းရှိုင်း နားလည်အောင် လေ့လာပါ။
+          ကိုယ့်ဘာသာစကားနဲ့ <span class="whitespace-nowrap">နက်နက်ရှိုင်းရှိုင်း</span><br/> နားလည်အောင် လေ့လာပါ။
         </p>
         <a href="/python/module-1/#first-python-task" class="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-800 px-6 py-3 font-semibold text-white hover:bg-orange-900">
           စတင်လေ့လာမယ် <span aria-hidden="true">→</span>
@@ -144,21 +139,19 @@ const latestFeaturedCourses = LATEST_FEATURED_SPECS.map((spec) => {
             </span>
           </a>
         </div>
-        <script is:inline>
-          (() => {
-            try {
-              const data = JSON.parse(localStorage.getItem("takkatho-last-lesson") || "null");
-              // Same-site paths only ("/x", never "//host"), and nothing stale.
-              const fresh = data && Date.now() - Number(data.at) < 180 * 86_400_000;
-              if (!fresh || typeof data.path !== "string" || !/^\/(?:[a-zA-Z0-9_-]+\/)+[a-zA-Z0-9_-]+\/?$/.test(data.path)) return;
-              document.getElementById("continue-learning-link").href = data.path;
-              document.getElementById("continue-learning-title").textContent = String(data.title || "");
-              document.getElementById("continue-learning-course").textContent = String(data.course || "");
-              document.getElementById("continue-learning").hidden = false;
-            } catch {
-              // Blocked storage or a malformed entry: show nothing.
-            }
-          })();
+        <script>
+          import { readResumeLesson } from "@/lib/resume-lesson";
+          async function refreshLesson() {
+            const data = await readResumeLesson();
+            document.getElementById("continue-learning")!.hidden = !data;
+            if (!data) return;
+            document.querySelector<HTMLAnchorElement>("#continue-learning-link")!.href = data.path;
+            document.getElementById("continue-learning-title")!.textContent = data.title;
+            document.getElementById("continue-learning-course")!.textContent = data.course;
+          }
+          refreshLesson();
+          window.addEventListener("pageshow", event => { if (event.persisted) refreshLesson(); });
+          window.addEventListener("storage", refreshLesson);
         </script>
 
         <div class="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-gray-700 dark:text-gray-300">
@@ -364,162 +357,59 @@ const latestFeaturedCourses = LATEST_FEATURED_SPECS.map((spec) => {
       </div>
     </section>
   </div>
-
-  <script>
-    // Falling 0s and 1s behind the hero. Decorative only: runs while the hero is
-    // on screen, the tab is visible and motion is allowed; otherwise one still
-    // frame stays up (reduced motion included, and it reacts if that changes).
-    const canvas = document.getElementById("matrix-canvas") as HTMLCanvasElement | null;
-    const ctx = canvas?.getContext("2d");
-    if (canvas && ctx) {
-      const FONT = 16;
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-      type Drop = { y: number; speed: number; length: number; chars: string[] };
-      let width = 0;
-      let height = 0;
-      let drops: Drop[] = [];
-      let raf = 0;
-      let last = 0;
-      let onScreen = false;
-
-      const bit = () => (Math.random() > 0.5 ? "0" : "1");
-
-      const makeDrop = (spread: boolean): Drop => {
-        const length = 15 + Math.floor(Math.random() * 30);
-        return {
-          // spread: already somewhere down the hero, so the first frame is full
-          y: spread ? Math.random() * (height + length * FONT) : Math.random() * -100 - 50,
-          speed: 0.7 + Math.random() * 1.5,
-          length,
-          chars: Array.from({ length }, bit),
-        };
-      };
-
-      const render = () => {
-        ctx.clearRect(0, 0, width, height);
-        const dark = document.documentElement.classList.contains("dark");
-        const tail = dark ? "249, 115, 22" : "234, 88, 12";
-        ctx.font = `bold ${FONT}px "Courier New", monospace`;
-        ctx.textAlign = "center";
-        drops.forEach((drop, i) => {
-          for (let j = 0; j < drop.length; j++) {
-            const y = drop.y - j * FONT;
-            if (y < -FONT || y > height + FONT) continue;
-            if (j === 0) {
-              ctx.fillStyle = dark ? "#ffffff" : "#ea580c";
-              ctx.shadowBlur = dark ? 15 : 0;
-              ctx.shadowColor = "#f97316";
-            } else {
-              ctx.shadowBlur = 0;
-              ctx.fillStyle = `rgba(${tail}, ${Math.pow(1 - j / drop.length, 1.5)})`;
-            }
-            ctx.fillText(drop.chars[j], i * FONT + FONT / 2, y);
-          }
-        });
-        ctx.shadowBlur = 0;
-      };
-
-      const init = () => {
-        const box = canvas.parentElement?.getBoundingClientRect();
-        width = Math.max(1, Math.round(box?.width ?? window.innerWidth));
-        height = Math.max(1, Math.round(box?.height ?? 400));
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(width * dpr);
-        canvas.height = Math.round(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        drops = Array.from({ length: Math.floor(width / FONT) }, () => makeDrop(true));
-        render();
-      };
-
-      const step = (dt: number) => {
-        drops.forEach((drop, i) => {
-          for (let j = 0; j < drop.length; j++) {
-            if (Math.random() < 0.02 * dt) drop.chars[j] = bit();
-          }
-          drop.y += drop.speed * dt;
-          if (drop.y - drop.length * FONT > height && Math.random() > 0.98) drops[i] = makeDrop(false);
-        });
-      };
-
-      const frame = (now: number) => {
-        raf = 0;
-        if (!(onScreen && !document.hidden && !reduce.matches)) return;
-        step(Math.min(48, now - last) / 16.67);
-        last = now;
-        render();
-        raf = requestAnimationFrame(frame);
-      };
-
-      const sync = () => {
-        if (onScreen && !document.hidden && !reduce.matches) {
-          if (!raf) {
-            last = performance.now();
-            raf = requestAnimationFrame(frame);
-          }
-        } else {
-          if (raf) cancelAnimationFrame(raf);
-          raf = 0;
-          render();
-        }
-      };
-
-      init();
-      new IntersectionObserver((entries) => {
-        onScreen = entries.some((e) => e.isIntersecting);
-        sync();
-      }).observe(canvas);
-      document.addEventListener("visibilitychange", sync);
-      reduce.addEventListener("change", sync);
-      // Light/dark switch: repaint the still frame in the new colours.
-      new MutationObserver(() => {
-        if (!raf) render();
-      }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-      let resizeTimer = 0;
-      new ResizeObserver(() => {
-        clearTimeout(resizeTimer);
-        resizeTimer = window.setTimeout(init, 120);
-      }).observe(canvas.parentElement ?? canvas);
-    }
-  </script>
-
 </StandaloneLayout>
 
 <style>
-  /* Hero keeps the height it had before the redesign (measured in Chromium at
-     each width). A minimum, so larger text or the resume link can still grow it. */
   .home-hero {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-block-size: 758.62px;
+    --dial-size: clamp(40rem, 47vw, 44rem);
+    display: grid;
+    place-items: center;
+    min-block-size: calc(var(--dial-size) + 3.25rem);
+    padding-block: 8rem;
+    isolation: isolate;
   }
-  @media (min-width: 548px) {
-    .home-hero {
-      min-block-size: 729.37px;
-    }
+  .hero-copy {
+    width: min(100%, 25rem);
+    min-width: 0;
+    text-wrap: balance;
   }
-  @media (min-width: 640px) {
-    .home-hero {
-      min-block-size: 755.66px;
-    }
+  .hero-copy h1 {
+    font-size: clamp(3.25rem, 4.25vw, 3.6875rem);
+    line-height: 1.55;
+    margin: 0 0 .35rem;
   }
-  @media (min-width: 768px) {
-    .home-hero {
-      min-block-size: 759.66px;
-    }
+  .hero-copy p {line-height: 1.95}
+  .hero-copy > a {
+    box-shadow: 0 3px 0 #772a0c, 0 6px 16px #c2410c20;
+    padding-inline: 1.8rem;
+    min-height: 3.25rem;
+    transition: transform .18s, box-shadow .18s;
   }
-  @media (min-width: 768.02px) {
-    .home-hero {
-      min-block-size: 629.66px;
-    }
+  .hero-copy > a:hover {transform:translateY(-2px);box-shadow:0 4px 0 #772a0c,0 9px 20px #c2410c30}
+  .hero-copy > a:active {transform:translateY(1px)}
+  .hero-copy a:focus-visible {outline:3px solid currentColor;outline-offset:5px}
+  .hero-copy > a:focus-visible {outline-color:#ea580c}
+  #continue-learning {max-width:18rem;margin-inline:auto}
+  .hero-copy:has(#continue-learning:not([hidden])) h1 {font-size:3.15rem}
+  .hero-copy > div:last-child {max-width:14rem;margin:1rem auto 0;line-height:1.75}
+  .hero-copy:has(#continue-learning:not([hidden])) p {line-height:1.7}
+  .hero-copy:has(#continue-learning:not([hidden])) > div:last-child {margin-top:.5rem}
+  #continue-learning > a {padding-block:.5rem}
+  .home-hero:has(#continue-learning:not([hidden])) {--dial-size: 46rem}
+  @media (max-width: 640px) {
+    .home-hero {--dial-size: 35rem; padding-block: 7rem}
+    .hero-copy {width:min(100%, 19.5rem)}
+    .hero-copy h1 {font-size:clamp(2.4rem,11vw,3rem)}
+    .hero-copy > div:last-child {margin-top:12px}
+    .hero-copy p {line-height:1.75}
+    .home-hero:has(#continue-learning:not([hidden])) {--dial-size: 42rem}
+    .hero-copy:has(#continue-learning:not([hidden])) h1 {font-size:2.35rem}
   }
-  @media (min-width: 1024px) {
-    .home-hero {
-      min-block-size: 739.735px;
-    }
+  @media (max-width: 1080px) {
+    .home-hero {min-block-size:calc(var(--dial-size) + 5.5rem)}
   }
-  .home-hero-pattern {
-    opacity: .55;
-    mask-image: linear-gradient(90deg, black, transparent 44%, transparent 56%, black);
+  @media (prefers-reduced-motion: reduce) {
+    .hero-copy > a {transition:none}
+    .hero-copy > a:hover {transform:none}
   }
 </style>

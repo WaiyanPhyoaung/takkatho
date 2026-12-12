@@ -71,13 +71,20 @@ const defaultJs = `document.getElementById('btn').addEventListener('click', () =
   alert('🎉 Takkatho Playground တွင် အောင်မြင်စွာ စမ်းသပ်ပြီးပါပြီ!');
 });`;
 
+interface PythonNamespace {
+  destroy(): void;
+}
+
+interface PythonRuntime {
+  toPy(values: Record<string, string>): PythonNamespace;
+  runPythonAsync(code: string, options: { globals: PythonNamespace }): Promise<unknown>;
+  setStdout(opts: { batched: (msg: string) => void }): void;
+  setStderr(opts: { batched: (msg: string) => void }): void;
+}
+
 declare global {
   interface Window {
-    __takkathoPyodidePromise?: Promise<{
-      runPythonAsync: (code: string) => Promise<unknown>;
-      setStdout: (opts: { batched: (msg: string) => void }) => void;
-      setStderr: (opts: { batched: (msg: string) => void }) => void;
-    }>;
+    __takkathoPyodidePromise?: Promise<PythonRuntime>;
     __takkathoSqlJsPromise?: Promise<{
       Database: new () => {
         run: (sql: string) => void;
@@ -89,17 +96,31 @@ declare global {
   }
 }
 
-async function loadPyodideRuntime() {
+let pythonRetries = 0;
+
+function loadPyodideRuntime() {
   if (!window.__takkathoPyodidePromise) {
-    window.__takkathoPyodidePromise = (async () => {
-      const cdnUrl = "https://cdn.jsdelivr.net/pyodide/v0.27.3/full/pyodide.mjs";
-      const mod = (await import(/* @vite-ignore */ cdnUrl)) as {
-        loadPyodide: (opts: { indexURL: string }) => Promise<NonNullable<Window["__takkathoPyodidePromise"]> extends Promise<infer T> ? T : never>;
-      };
-      return mod.loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.27.3/full/" });
-    })();
+    const indexURL = "https://cdn.jsdelivr.net/pyodide/v0.27.3/full/";
+    // Browsers can cache failed module imports. Retry with a fresh URL on the next Run.
+    const url = indexURL + "pyodide.mjs" + (pythonRetries ? `?retry=${pythonRetries}` : "");
+    window.__takkathoPyodidePromise = import(/* @vite-ignore */ url)
+      .then((mod) => mod.loadPyodide({ indexURL }) as Promise<PythonRuntime>)
+      .catch((error) => {
+        delete window.__takkathoPyodidePromise;
+        pythonRetries++;
+        throw error;
+      });
   }
   return window.__takkathoPyodidePromise;
+}
+
+function pythonErrorMessage(error: unknown) {
+  // Keep the learner's line number and Python error, omitting Pyodide internals.
+  const message = (error instanceof Error ? error.message : String(error)).trim();
+  const detail = message.split("\n").at(-1) || message;
+  if (detail.startsWith("AssertionError: ")) return detail.slice("AssertionError: ".length);
+  const line = Array.from(message.matchAll(/File "<exec>", line (\d+)/g)).at(-1)?.[1];
+  return line ? `စာကြောင်း ${line} · ${detail}` : detail;
 }
 
 async function loadSqlJsRuntime() {
@@ -262,35 +283,42 @@ export const CodePlayground: React.FC<CodePlaygroundProps> = ({
     setConsoleLogs([]);
     setTestResults([]);
     setStatusMessage("Python runtime ကို Browser ထဲ Load လုပ်နေပါတယ် (ပထမဆုံးအကြိမ် စက္ကန့်အနည်းငယ် ကြာနိုင်ပါတယ်)...");
+    let globals: PythonNamespace | undefined;
     try {
-      const pyodide = await loadPyodideRuntime();
+      let pyodide: PythonRuntime;
+      try {
+        pyodide = await loadPyodideRuntime();
+      } catch {
+        setRuntimeError("Python ကို ဖွင့်မရသေးပါ။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ပြီး Run Python ကို ထပ်နှိပ်ပါ။");
+        return;
+      }
       setStatusMessage("Python code run နေပါတယ်...");
       const logs: string[] = [];
       pyodide.setStdout({ batched: (msg) => logs.push(msg) });
       pyodide.setStderr({ batched: (msg) => logs.push(`Error: ${msg}`) });
-      await pyodide.runPythonAsync(source);
+      // Reuse the downloaded engine. Only this attempt and its checks share variables.
+      globals = pyodide.toPy({ __name__: "__main__" });
+      await pyodide.runPythonAsync(source, { globals });
       const results: TestResult[] = [];
       for (const t of tests) {
         try {
-          const out = await pyodide.runPythonAsync(t.check);
+          const out = await pyodide.runPythonAsync(t.check, { globals });
           results.push({ label: t.label, pass: out === undefined ? true : Boolean(out) });
         } catch (err) {
           results.push({
             label: t.label,
             pass: false,
-            error: err instanceof Error ? err.message : String(err),
+            error: pythonErrorMessage(err),
           });
         }
       }
       setConsoleLogs(logs);
       setTestResults(results);
-      setStatusMessage("");
     } catch (err) {
-      setRuntimeError(
-        `Python runtime ချိတ်ဆက်မရပါ (အင်တာနက် ချိတ်ဆက်မှုကို စစ်ကြည့်ပါ) — ${err instanceof Error ? err.message : String(err)}`,
-      );
-      setStatusMessage("");
+      setRuntimeError(pythonErrorMessage(err));
     } finally {
+      globals?.destroy();
+      setStatusMessage("");
       setRunning(false);
     }
   };
@@ -400,6 +428,7 @@ export const CodePlayground: React.FC<CodePlaygroundProps> = ({
           <button
             type="button"
             onClick={handleReset}
+            disabled={running}
             className="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-xs font-semibold text-stone-200 transition-colors cursor-pointer"
           >
             🔄 Reset
@@ -495,8 +524,17 @@ export const CodePlayground: React.FC<CodePlaygroundProps> = ({
                 <textarea
                   aria-label={mode === "python" ? "Python code editor" : "SQL query editor"}
                   value={code}
-                  onChange={(e) => setCode(e.target.value)}
-                  className="w-full h-full min-h-[320px] bg-transparent text-yellow-300 font-mono text-xs leading-relaxed outline-none resize-none"
+                  readOnly={running}
+                  onChange={(e) => {
+                    setCode(e.target.value);
+                    setTestResults([]);
+                    setConsoleLogs([]);
+                    setSqlResults([]);
+                    setRuntimeError("");
+                  }}
+                  className="w-full h-full min-h-44 lg:min-h-[320px] bg-transparent text-yellow-300 font-mono text-xs leading-relaxed resize-none"
+                  autoCapitalize="off"
+                  autoCorrect="off"
                   spellCheck={false}
                 />
               </div>
@@ -521,7 +559,7 @@ export const CodePlayground: React.FC<CodePlaygroundProps> = ({
               className="w-full flex-1 min-h-[320px] border-none bg-white"
             />
           ) : (
-            <div className="flex-1 min-h-[320px] p-4 font-mono text-xs overflow-auto space-y-3">
+            <div aria-live="polite" className="flex-1 min-h-24 lg:min-h-[320px] p-4 font-mono text-xs overflow-auto space-y-3">
               {statusMessage && <p className="m-0 text-amber-300">{statusMessage}</p>}
               {runtimeError && <p className="m-0 text-red-400 whitespace-pre-wrap">{runtimeError}</p>}
               {!statusMessage && !runtimeError && mode === "python" && (
@@ -591,7 +629,7 @@ export const CodePlayground: React.FC<CodePlaygroundProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
             <span className="text-stone-200">လက်တွေ့ စစ်ဆေးချက်များ (Checks)</span>
             {testResults.length > 0 && (
-              <span className={passedCount === tests.length ? "text-green-400" : "text-amber-300"}>
+              <span role="status" className={passedCount === tests.length ? "text-green-400" : "text-amber-300"}>
                 {passedCount} / {tests.length} အောင်မြင်ပါတယ်
               </span>
             )}

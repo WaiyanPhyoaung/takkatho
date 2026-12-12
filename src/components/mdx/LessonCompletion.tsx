@@ -29,7 +29,7 @@ export const LessonCompletion: React.FC<LessonCompletionProps> = ({
   const [bookmarked, setBookmarked] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
   const [noteText, setNoteText] = useState("");
-  const [noteStatus, setNoteStatus] = useState<"idle" | "saved">("idle");
+  const [noteStatus, setNoteStatus] = useState<"idle" | "saved" | "unsaved">("idle");
   const [promptCopied, setPromptCopied] = useState(false);
   const noteTimer = useRef<number | undefined>(undefined);
   const promptTimer = useRef<number | undefined>(undefined);
@@ -41,6 +41,13 @@ export const LessonCompletion: React.FC<LessonCompletionProps> = ({
     },
     [],
   );
+
+  useEffect(() => {
+    if (noteStatus !== "unsaved") return;
+    const warnBeforeLeaving = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warnBeforeLeaving);
+    return () => window.removeEventListener("beforeunload", warnBeforeLeaving);
+  }, [noteStatus]);
 
   useEffect(() => {
     const pathId = window.location.pathname.replace(/\/$/, "");
@@ -141,20 +148,24 @@ export const LessonCompletion: React.FC<LessonCompletionProps> = ({
 
   const handleNoteChange = (value: string) => {
     setNoteText(value);
+    window.clearTimeout(noteTimer.current);
     const target = normalizedPath || window.location.pathname.replace(/\/$/, "");
-    if (!target) return;
     try {
       const title =
         lessonTitle ||
         document.title.split("|")[0]?.trim() ||
         target;
       saveLessonNote(localStorage, target, value, title);
-      if (value.trim()) recordStudyDay(localStorage);
       setNoteStatus("saved");
-      window.clearTimeout(noteTimer.current);
       noteTimer.current = window.setTimeout(() => setNoteStatus("idle"), 1800);
     } catch {
-      // Ignore storage errors if blocked.
+      setNoteStatus("unsaved");
+      return;
+    }
+    try {
+      if (value.trim()) recordStudyDay(localStorage);
+    } catch {
+      // The note was saved even if the separate activity log exceeded the quota.
     }
   };
 
@@ -243,7 +254,7 @@ export const LessonCompletion: React.FC<LessonCompletionProps> = ({
         aria-expanded={notesOpen}
         className="rounded-xl border border-stone-300 dark:border-stone-700 px-4 py-2.5 text-sm font-semibold text-gray-800 dark:text-gray-200 cursor-pointer hover:bg-black/5 dark:hover:bg-white/5"
       >
-        {noteText.trim() ? "📝 မှတ်စု (ရှိပြီး)" : "📝 မှတ်စုရေးမယ်"}
+        {noteStatus === "unsaved" ? "မှတ်စု (မသိမ်းရသေး)" : noteText.trim() ? "📝 မှတ်စု (ရှိပြီး)" : "📝 မှတ်စုရေးမယ်"}
       </button>
       <button
         type="button"
@@ -263,7 +274,7 @@ export const LessonCompletion: React.FC<LessonCompletionProps> = ({
 
       {notesOpen && (
         <div className="pt-3 border-t border-orange-500/20 space-y-2">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <label htmlFor="takkatho-lesson-note-input" className="text-xs font-semibold text-gray-700 dark:text-gray-300">
               ကိုယ်ပိုင် သင်ခန်းစာ မှတ်စု (ဒီ Browser ထဲမှာပဲ အလိုအလျောက် သိမ်းပေးပါတယ်)
             </label>
@@ -273,12 +284,23 @@ export const LessonCompletion: React.FC<LessonCompletionProps> = ({
           </div>
           <textarea
             id="takkatho-lesson-note-input"
+            aria-describedby={noteStatus === "unsaved" ? "takkatho-note-error" : undefined}
             rows={3}
             value={noteText}
             onChange={(e) => handleNoteChange(e.target.value)}
             placeholder="ဒီသင်ခန်းစာက မှတ်ထားချင်တဲ့ key idea၊ command ဒါမှမဟုတ် မရှင်းသေးတဲ့ အချက်တွေကို ရေးထားနိုင်ပါတယ်..."
             className="box-border w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3.5 py-2.5 text-sm text-gray-900 dark:text-stone-100 placeholder:text-gray-500 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/25"
           />
+          {noteStatus === "unsaved" && (
+            <div className="flex flex-wrap items-center gap-3 rounded-xl border border-red-700/40 bg-red-50 p-3 text-sm text-red-900 dark:bg-red-950/40 dark:text-red-200">
+              <p className="m-0 flex-1 min-w-36" role="alert" id="takkatho-note-error">
+                မှတ်စုကို သိမ်းလို့ မရသေးပါဘူး။ စာမျက်နှာက မထွက်ခင် မှတ်စုကို ကူးထားပါ။
+              </p>
+              <button type="button" className="cursor-pointer py-2 font-semibold underline" onClick={() => handleNoteChange(noteText)}>
+                ပြန်သိမ်းမယ်
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -85,8 +85,8 @@ export const Quiz: React.FC<QuizProps> = ({ title = "သင်ခန်းစာ
           ❓
         </div>
         <div>
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white">{title}</h2>
-          <p className="text-xs text-gray-600 dark:text-stone-400">မေးခွန်းတွေကို ဖြေကြည့်ပြီး ခင်ဗျား ဘယ်လောက် နားလည်သွားပြီလဲ စစ်ဆေးကြည့်ပါ</p>
+          <h2 className="mb-2 text-xl leading-[1.75] font-bold text-gray-900 dark:text-white">{title}</h2>
+          <p className="text-sm leading-7 text-gray-600 dark:text-stone-400">မေးခွန်းတွေကို ဖြေကြည့်ပြီး ခင်ဗျား ဘယ်လောက် နားလည်သွားပြီလဲ စစ်ဆေးကြည့်ပါ</p>
         </div>
       </div>
 
@@ -99,7 +99,7 @@ export const Quiz: React.FC<QuizProps> = ({ title = "သင်ခန်းစာ
               key={q.id ?? qIdx}
               className="p-5 rounded-2xl bg-gray-50 dark:bg-stone-900/60 border border-gray-200 dark:border-stone-800"
             >
-              <h3 className="font-bold text-base text-gray-900 dark:text-white mb-4 leading-relaxed">
+              <h3 className="font-bold text-base text-gray-900 dark:text-white mb-4 leading-[1.9]">
                 {qIdx + 1}. {q.question}
               </h3>
 
@@ -133,9 +133,9 @@ export const Quiz: React.FC<QuizProps> = ({ title = "သင်ခန်းစာ
                       onClick={() => handleSelect(qIdx, oIdx)}
                       disabled={submitted}
                       aria-pressed={isSelected}
-                      className={`w-full text-left p-3.5 rounded-xl border text-sm leading-relaxed transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer disabled:cursor-default ${optionStyle}`}
+                      className={`w-full text-left p-3.5 rounded-xl border text-sm leading-7 transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer disabled:cursor-default ${optionStyle}`}
                     >
-                      <span>{opt}</span>
+                      <span className="min-w-0 [overflow-wrap:anywhere]">{opt}</span>
                       {isSelected && !submitted && (
                         <span className="w-2.5 h-2.5 shrink-0 rounded-full bg-orange-600 dark:bg-orange-500" />
                       )}
@@ -151,7 +151,7 @@ export const Quiz: React.FC<QuizProps> = ({ title = "သင်ခန်းစာ
               </div>
 
               {submitted && q.explanation && (
-                <div className="mt-4 p-3 rounded-xl bg-orange-50 border border-orange-200 text-xs leading-relaxed text-orange-950 dark:bg-orange-500/10 dark:border-orange-500/20 dark:text-orange-200">
+                <div className="mt-4 p-3 rounded-xl bg-orange-50 border border-orange-200 text-sm leading-7 text-orange-950 dark:bg-orange-500/10 dark:border-orange-500/20 dark:text-orange-200">
                   💡 <strong>ရှင်းလင်းချက်:</strong> {q.explanation}
                 </div>
               )}

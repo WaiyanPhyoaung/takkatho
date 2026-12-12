@@ -3,6 +3,8 @@ title: "Interactive Section - Fundamentals"
 description: "JavaScript Fundamentals အတွက် လက်တွေ့စမ်းသပ်ရန်"
 ---
 
+import JavaScriptLab from "@/components/mdx/JavaScriptLab.astro";
+
 သင်ခန်းစာတွေမှာ လေ့လာခဲ့တာတွေကို လက်တွေ့ စမ်းသပ်ကြည့်ရအောင်။ အောက်က Code တွေကို အရင်ဆုံး ခန့်မှန်းကြည့်ပါ။ ပြီးရင် Browser ရဲ့ Console မှာ လက်တွေ့ ရိုက်ထည့်ပြီး ကိုယ်ခန့်မှန်းထားတဲ့ အဖြေနဲ့ တိုက်စစ်ကြည့်ပါ။
 
 ## လေ့ကျင့်ခန်း ၁ (Exercise 1): Variables
@@ -47,3 +49,34 @@ const birthYear = 2000;
 const currentYear = 2024;
 // ခင်ဗျားကိုယ်တိုင် ရေးရမယ့် Code တွေကို ဒီနေရာမှာ ဆက်ရေးပါ...
 ```
+
+## ကိုယ်တိုင် စမ်းကြည့်ပါ
+
+အပေါ်က နမူနာသုံးခုရဲ့ ရလဒ်တွေကို အရင်ခန့်မှန်းပြီး **Run Code** နှိပ်ပါ။ `show()` က အဖြေကို Results နဲ့ Console နှစ်နေရာလုံးမှာ ပြပေးပါတယ်။ နောက်ဆုံး စိန်ခေါ်မှုအတွက် `age` ကို ဖြည့်ရေးပါ။ အောက်က စစ်ဆေးချက်တွေက နမူနာထဲက ၂၀၂၄ ခုနှစ် မွေးနေ့မှာ ပြည့်တဲ့အသက်ကို သုံးထားပါတယ်။
+
+<JavaScriptLab
+  title="Variables, Strings & Numbers"
+  initialJs={`let a = 10;
+a = 20;
+const b = 30;
+// b = 40;
+show("sum", a + b);
+
+let x = "10";
+let y = 20;
+show("result", x + y);
+
+let score = 100;
+show("same", score === "100");
+
+const birthYear = 2000;
+const currentYear = 2024;
+const age = 0; // ဒီမှာ တွက်ပါ
+show("age", age);`}
+  checks={[
+    { key: "sum", expected: 50, label: "a နဲ့ b ပေါင်းရင် 50 ရပါမယ်။" },
+    { key: "result", expected: "1020", label: "စာသားနှစ်ခု ဆက်ပြီး 1020 ရပါမယ်။" },
+    { key: "same", expected: false, label: "Number နဲ့ String ကို === နဲ့ တိုက်စစ်ရင် false ရပါမယ်။" },
+    { key: "age", expected: 24, label: "၂၀၂၄ ခုနှစ် မွေးနေ့မှာ အသက် ၂၄ နှစ် ပြည့်ပါမယ်။" }
+  ]}
+/>

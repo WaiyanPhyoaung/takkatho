@@ -1,0 +1,81 @@
+---
+import CodePlayground from "./CodePlayground";
+
+interface Props {
+  title: string;
+  initialJs: string;
+  checks: { key: string; expected: string | number | boolean | string[]; label: string }[];
+}
+
+const { title, initialJs, checks } = Astro.props;
+
+// The learner's variables are scoped to the playground runner. Read the values
+// displayed in its iframe so the checks and the preview always agree.
+const tests = checks.map(({ key, expected, label }) => ({
+  label,
+  check: `return document.getElementById(${JSON.stringify(key)})?.dataset.value === JSON.stringify(${JSON.stringify(expected)});`,
+}));
+
+const rows = checks.map(({ key }) => {
+  if (!/^[a-zA-Z][\w-]*$/.test(key)) throw new Error(`Invalid lab output key: ${key}`);
+  return `<div><dt>${key}</dt><dd id="${key}">—</dd></div>`;
+});
+const initialHtml = `<h1>JS / Results</h1>
+<dl>${rows.join("\n")}</dl>
+<p id="error" role="alert"></p>
+<script>
+function show(key, value) {
+  const row = document.getElementById(key);
+  row.dataset.value = JSON.stringify(value) ?? String(value);
+  row.textContent = typeof value === "string" ? value : row.dataset.value;
+  console.log(value);
+}
+window.addEventListener("error", (event) => {
+  document.getElementById("error").textContent = event.message;
+});
+</script>`;
+
+const initialCss = `body {
+  margin: 0;
+  padding: 22px 16px;
+  background: #fffaf3;
+  background-image: radial-gradient(#f3ddc4 .8px, transparent .8px);
+  background-size: 14px 14px;
+  color: #241911;
+  font: 14px/1.5 ui-monospace, monospace;
+}
+h1 {
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  border-left: 4px solid #ec7529;
+  padding-left: 8px;
+}
+dl { background: white; border: 1px solid #dfc9ae; }
+dl div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  justify-content: space-between;
+  padding: 10px;
+}
+dl div + div { border-top: 1px solid #ead7c0; }
+dd {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #8f3512;
+  font-weight: bold;
+}
+#error { color: #a52e14; overflow-wrap: anywhere; }`;
+---
+
+<CodePlayground
+  client:visible
+  title={title}
+  defaultTab="js"
+  initialHtml={initialHtml}
+  initialCss={initialCss}
+  initialJs={initialJs}
+  tests={tests}
+/>

@@ -151,6 +151,34 @@ viewTodos();
 */
 ```
 
+## React မစခင် — Generics နဲ့ စာရင်းဖတ်မယ်
+
+Todo စာရင်းရဲ့ ပထမဆုံးအလုပ်နဲ့ အသုံးစရိတ်စာရင်းရဲ့ ပထမဆုံးကုန်ကျငွေကို ဖတ်ဖို့ function တစ်ခုတည်း သုံးကြည့်မယ်။ `T` ဆိုတာ စာရင်းထဲက item ရဲ့ type ကို ကိုယ်စားပြုပါတယ်။ စာရင်းအလွတ်ဆိုရင် ပထမဆုံး item မရှိလို့ `undefined` ပြန်လာနိုင်ပါတယ်။
+
+```typescript
+function first<T>(items: T[]): T | undefined {
+  return items[0];
+}
+
+const task = first(todos); // Todo | undefined
+console.log(task?.task);
+
+type Expense = { id: string; label: string; amount: number };
+const expenses: Expense[] = [
+  { id: "sample-snack", label: "မုန့်", amount: 1500 },
+];
+
+const expense = first(expenses); // Expense | undefined
+console.log(expense?.amount); // 1500
+console.log(first<Expense>([])); // undefined
+```
+
+`first(expenses)` မှာ TypeScript က `T` နေရာမှာ `Expense` ဖြစ်ရမယ်လို့ input ကနေ သိပါတယ်။ စာရင်းအလွတ် ပေးတဲ့အခါကျတော့ `first<Expense>([])` လို့ ကိုယ်တိုင် type ထည့်ပေးနိုင်ပါတယ်။ `?.` က ဘယ်ဘက်မှာ တန်ဖိုးရှိမှ property ကို ဖတ်ပေးပါတယ်။
+
+**ကိုယ်တိုင် စမ်းကြည့်ပါ။** `expense?.task` လို့ ပြောင်းရေးရင် TypeScript က ဘာကြောင့် လက်မခံတာလဲ။ `Expense` မှာ `task` မပါလို့ပါ။ `expense?.label` နဲ့ ပြန်စမ်းပြီး `မုန့်` ထွက်မထွက် ကြည့်ပါ။
+
+[React state သင်ခန်းစာ](/react-typescript/state) မှာ တွေ့ရမယ့် `useState<Expense[]>([])` မှာလည်း ဒီသဘောပါပဲ။ ဒီတစ်ခါ type ပေးတာက item တစ်ခုချင်းအတွက် မဟုတ်ဘဲ state ထဲမှာ သိမ်းမယ့် စာရင်းတစ်ခုလုံးအတွက် ဖြစ်လို့ `Expense[]` ကို သုံးထားပါတယ်။ [Generics အကြောင်း ဆက်ဖတ်ရန်](/advanced-typescript/generics/introduction)
+
 ## နိဂုံးချုပ်
 
 ဂုဏ်ယူပါတယ်။ ခင်ဗျားဟာ TypeScript ရဲ့ အခြေခံတွေကို နားလည်သွားရုံသာမက၊ အဲဒီ အခြေခံတွေကို ပေါင်းစပ်ပြီး အသုံးဝင်တဲ့ Logic တစ်ခုကိုပါ ကိုယ်တိုင် ရေးသားနိုင်သွားပါပြီ။

@@ -38,8 +38,8 @@ delivery_fee = 0
 total = price * quantity + delivery_fee
 print(f"စုစုပေါင်း {total} ကျပ်")`}
   tests={[
-    { label: "quantity ကို 3 ပြောင်းထားရမယ်", check: "assert quantity == 3, 'quantity ကို 3 ပြောင်းပါ'" },
-    { label: "delivery_fee ကို 500 ထည့်ပြီး total က 5000 ဖြစ်ရမယ်", check: "assert total == 5000, f'total က 5000 ဖြစ်ရမယ် (လက်ရှိ: {total})'" }
+    { label: "quantity ကို 3 ပြောင်းထားရမယ်", check: "assert globals().get('quantity') == 3, 'quantity = 3 လို့ ရေးကြည့်ပါ။'" },
+    { label: "delivery_fee ကို 500 ထည့်ပြီး total က 5000 ဖြစ်ရမယ်", check: "assert globals().get('delivery_fee') == 500, 'delivery_fee = 500 လို့ ရေးကြည့်ပါ။'\nassert globals().get('total') == 5000, 'ပစ္စည်းတန်ဖိုးနဲ့ ပို့ခကို ပေါင်းပြီး total ထဲမှာ သိမ်းပါ။'" }
   ]}
 />
 
@@ -57,7 +57,8 @@ print(f"စုစုပေါင်း {total} ကျပ်")`}
 price = 1500
 quantity = 3
 delivery_fee = 500
-print(price * quantity + delivery_fee)  # 5000
+total = price * quantity + delivery_fee
+print(f"စုစုပေါင်း {total} ကျပ်")
 ~~~
 
 ပစ္စည်းတန်ဖိုး တွက်ပြီးမှ ပို့ခ (`delivery_fee`) ကို တစ်ခါတည်း ပေါင်းထည့်ပေးရမှာပါ (ပို့ခကို `quantity` နဲ့ မမြှောက်မိစေဖို့ သတိထားပါ)။

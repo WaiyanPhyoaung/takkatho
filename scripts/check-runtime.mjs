@@ -263,6 +263,8 @@ try {
   await page.getByRole("button", { name: /Mark as Completed/ }).click();
   await page.waitForSelector("button:has-text('ပြီးမြောက်ပြီး')");
 
+  // The degree scale and both traces have one clock, including reduced-motion mode.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   // Homepage Continue Learning card
   await page.goto(`${baseUrl}/`, { waitUntil: "networkidle" });
   const continueVisible = await page.locator("#continue-learning").isVisible();
@@ -271,6 +273,20 @@ try {
     continueVisible && continueHref?.includes("/linux-devops/"),
     `Homepage Continue Learning visible (${continueHref})`,
   );
+
+  const motion = page.locator(".dial-motion");
+  const angle = page.locator(".instrument .angle");
+  const restingAngle = await angle.textContent();
+  await page.waitForTimeout(180);
+  assert(restingAngle === await angle.textContent() && await motion.isVisible(), "Reduced motion starts at rest");
+  await motion.focus();
+  await page.keyboard.press("Enter");
+  await page.waitForFunction((start) => document.querySelector(".instrument .angle").textContent !== start, restingAngle);
+  await page.keyboard.press("Space");
+  const paused = await angle.textContent();
+  await page.waitForTimeout(180);
+  assert(paused === await angle.textContent(), "Keyboard playback and pause stop the dial");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
 
   // /courses progress bars + ?q= search
   await page.goto(`${baseUrl}/courses`, { waitUntil: "networkidle" });
@@ -282,6 +298,18 @@ try {
   await page.waitForTimeout(200);
   const dockerSummary = await page.locator("text=/Course.*တွေ့ပါတယ်/").innerText();
   assert(dockerSummary.includes("Course 1 ခု တွေ့ပါတယ်"), `/courses?q=docker pre-filters -> "${dockerSummary}"`);
+
+  const searchField = page.locator(".courses-search input");
+  for (const [query, href] of [
+    ["Flexbox", "/css/layout/flexbox"],
+    ["SQL join", "/sql-course/joins/understanding-joins"],
+    ["git branch", "/git-course/branches/branches-introduction"],
+  ]) {
+    await searchField.fill(query);
+    const link = page.locator(`.courses-grid a[href="${href}"]`);
+    await link.waitFor({ timeout: 5000 });
+    assert(await link.isVisible(), `Topic search "${query}" links directly to ${href}`);
+  }
 
   // 4. Verify <CodePlayground /> live iframe execution
   console.log("\n[4/5] Checking <CodePlayground /> live sandbox...");
@@ -320,6 +348,11 @@ box.style.width = "200px";`);
     await page.getByRole("button", { name: /Run Python/i }).isVisible(),
     "Python WASM CodePlayground renders on /python/module-1",
   );
+  // Opt in to a real Pyodide download with CHECK_PYTHON=1 npm run check:runtime.
+  if (process.env.CHECK_PYTHON === "1") {
+    const { checkPythonRuntime } = await import("./check-python-runtime.mjs");
+    await checkPythonRuntime(page, assert);
+  }
   await page.goto(`${baseUrl}/sql-course/basic-queries/select-from`, { waitUntil: "networkidle" });
   assert(
     await page.getByRole("button", { name: /Run SQL/i }).isVisible(),

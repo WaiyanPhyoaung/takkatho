@@ -6,17 +6,15 @@ import {
   countThisWeekStudyDays,
   exportLearningBackup,
   importLearningBackup,
-  LAST_LESSON_KEY,
-  lessonPath,
   localDateStamp,
   readLessonNotes,
   readQuizMistakes,
-  readStored,
   readStudyDays,
   saveLessonNote,
   type LessonNote,
   type QuizMistake,
 } from "@/lib/learning-progress";
+import { nextLesson, recentLessonPath } from "@/lib/resume-lesson";
 
 type Lesson = { path: string; title: string };
 type LearningCourse = { dir: string; label: string; href: string; lessons: Lesson[] };
@@ -36,13 +34,12 @@ export default function MyLearning({ courses }: { courses: LearningCourse[] }) {
 
   const refresh = () => {
     try {
-      const recent = readStored<{ at: number; path: string }>(localStorage, LAST_LESSON_KEY);
       const studyDays = readStudyDays(localStorage);
       const notes = Object.values(readLessonNotes(localStorage)).sort((a, b) => b.updatedAt - a.updatedAt);
       setActivity({
         completed: completedLessonPaths(localStorage),
         bookmarks: bookmarkedLessonPaths(localStorage),
-        recent: recent && Date.now() - recent.at < 180 * 86_400_000 ? lessonPath(recent.path) : null,
+        recent: recentLessonPath(localStorage),
         mistakes: readQuizMistakes(localStorage),
         notes,
         weeklyDays: countThisWeekStudyDays(studyDays),
@@ -77,7 +74,7 @@ export default function MyLearning({ courses }: { courses: LearningCourse[] }) {
     .map((course) => ({
       ...course,
       completedCount: course.lessons.filter(({ path }) => activity.completed.has(path)).length,
-      next: course.lessons.find(({ path }) => !activity.completed.has(path)),
+      next: nextLesson(course.lessons, activity.completed, activity.recent),
     }))
     .filter((course) => course.completedCount > 0 || course.lessons.some(({ path }) => path === activity.recent));
 
@@ -136,7 +133,8 @@ export default function MyLearning({ courses }: { courses: LearningCourse[] }) {
         refresh();
         setBackupMessage({
           type: "ok",
-          text: `Backup ပြန်တင်ပြီးပါပြီ — သင်ခန်းစာ ${result.completed} ခု၊ မှတ်စု ${result.notes} ခု၊ ပြန်လေ့ကျင့်ရန် ${result.mistakes} ခု ပေါင်းထည့်ပေးပါပြီ။`,
+          text: `Backup ပြန်တင်ပြီးပါပြီ — သင်ခန်းစာ ${result.completed} ခု၊ မှတ်စု ${result.notes} ခု၊ ပြန်လေ့ကျင့်ရန် ${result.mistakes} ခု ပေါင်းထည့်ပေးပါပြီ။` +
+            (result.skippedCheckpoints ? ` မကိုက်ညီတဲ့ Roadmap ${result.skippedCheckpoints} ဆင့်ကို ကျော်ခဲ့ပါတယ်။` : ""),
         });
       } else {
         setBackupMessage({ type: "err", text: result.error });
@@ -305,7 +303,7 @@ export default function MyLearning({ courses }: { courses: LearningCourse[] }) {
                     ဖျက်မယ်
                   </button>
                 </div>
-                <p className="m-0 whitespace-pre-wrap text-sm leading-relaxed text-gray-800 dark:text-gray-200">{note.text}</p>
+                <p className="m-0 whitespace-pre-wrap [overflow-wrap:anywhere] text-sm leading-relaxed text-gray-800 dark:text-gray-200">{note.text}</p>
               </li>
             ))}
           </ul>

@@ -3,6 +3,8 @@ title: "Interactive Section - Control Flow"
 description: "Control Flow အတွက် လက်တွေ့စမ်းသပ်ရန်"
 ---
 
+import JavaScriptLab from "@/components/mdx/JavaScriptLab.astro";
+
 ## လေ့ကျင့်ခန်း ၁ (Exercise 1): Number Checker
 
 Number (ကိန်းဂဏန်း) တစ်ခု ပေးလိုက်ရင် အဲဒီဂဏန်းက Positive (အပေါင်းကိန်း)၊ Negative (အနှုတ်ကိန်း)၊ ဒါမှမဟုတ် Zero (သုည) ဟုတ်မဟုတ် စစ်ဆေးပေးတဲ့ Code ကို ရေးကြည့်ပါ။
@@ -38,3 +40,35 @@ for (let i = 1; i <= 10; i++) {
 * အဲဒီ ကြားထဲက စာလုံးရေ ဆိုရင်တော့ "Password valid" လို့ ပြပေးပါ။
 
 *သဲလွန်စ (Hint): `password.length` ကို သုံးပြီး စာလုံးရေ ဘယ်လောက်ရှိလဲ ဆိုတာကို ယူသုံးနိုင်ပါတယ်။*
+
+## ကိုယ်တိုင် စမ်းကြည့်ပါ
+
+`sign`၊ `kind` နဲ့ `message` တို့အတွက် အပေါ်က သတ်မှတ်ချက်တွေအတိုင်း `if` နဲ့ `else` ကို ဖြည့်ရေးပြီး **Run Code** နှိပ်ပါ။ `show()` က ရလဒ်တွေကို ပြပေးပါတယ်။ Password Checker အတွက် နမူနာစာသားကိုပဲ သုံးပါ။
+
+<JavaScriptLab
+  title="Control Flow"
+  initialJs={`let number = -5;
+let sign = "";
+if (number > 0) {
+  sign = "Positive";
+} // နောက်နှစ်မျိုးကို ဆက်ရေးပါ
+show("sign", sign);
+
+let rows = "";
+for (let i = 1; i <= 10; i++) {
+  let kind = "";
+  // kind ကို "Even" သို့မဟုတ် "Odd" သတ်မှတ်ပါ
+  rows += i + " is " + kind + "\\n";
+}
+show("rows", rows.trim());
+
+const password = "sample";
+let message = "";
+// password.length ကို စစ်ပါ
+show("message", message);`}
+  checks={[
+    { key: "sign", expected: "Negative", label: "−5 က အနှုတ်ကိန်း ဖြစ်ပါတယ်။" },
+    { key: "rows", expected: "1 is Odd\n2 is Even\n3 is Odd\n4 is Even\n5 is Odd\n6 is Even\n7 is Odd\n8 is Even\n9 is Odd\n10 is Even", label: "1 ကနေ 10 အထိ Odd နဲ့ Even ကို အလှည့်ကျ ပြရပါမယ်။" },
+    { key: "message", expected: "Password valid", label: "နမူနာထဲက စာလုံး ၆ လုံးအတွက် Password valid ပြရပါမယ်။" }
+  ]}
+/>

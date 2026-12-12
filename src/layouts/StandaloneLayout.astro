@@ -141,7 +141,7 @@ const year = new Date().getFullYear();
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Noto+Sans+Myanmar:wght@400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap"
     />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -349,6 +349,7 @@ const year = new Date().getFullYear();
 
     <!-- Main Content -->
     <main id="main-content" tabindex="-1" class="pt-16 outline-none">
+      <slot />
       {/*
         Donation banner. Dark text on the orange gradient: the old white text
         sat on amber-500 in the middle, which no browser contrast check passes.
@@ -390,8 +391,6 @@ const year = new Date().getFullYear();
           </button>
         </div>
       </aside>
-
-      <slot />
     </main>
 
     <footer

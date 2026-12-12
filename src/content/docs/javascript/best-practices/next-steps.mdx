@@ -25,6 +25,46 @@ JavaScript ဟာ အမြဲ Update ဖြစ်ပြီး တိုးတ�
 
 Backend Server တွေ၊ API တွေဆီကနေ Data တွေ လှမ်းတောင်းယူတာ (ဥပမာ - ရာသီဥတု အချက်အလက်ယူတာ၊ သတင်းတွေ ဆွဲယူတာ) နဲ့ ပြန်ရလာတဲ့ JSON Data တွေကို ကိုယ့် Website ပေါ်မှာ ဘယ်လို ဖော်ပြမလဲ ဆိုတာကို လေ့လာရပါမယ်။
 
+### လက်တွေ့လေ့ကျင့်ခန်း — ဒီနေ့ ဘယ်လောက် သုံးခဲ့လဲ။
+
+[နမူနာ အသုံးစရိတ်စာရင်း](/downloads/react-expense-sample.json) ကို `expenses.json` အဖြစ် သိမ်းပါ။ အဲဒီဖိုင်နဲ့ တစ်ဖိုလ်ဒါတည်းမှာ `index.html` တစ်ခု ဖန်တီးပြီး အောက်က code ကို ထည့်ပါ။
+
+```html
+<!doctype html>
+<html lang="my">
+  <meta charset="utf-8">
+  <title>အသုံးစရိတ်</title>
+  <p id="result" role="status">စာရင်း ဖတ်နေပါတယ်…</p>
+  <script>
+    async function loadExpenses() {
+      const result = document.querySelector("#result");
+      try {
+        const response = await fetch("./expenses.json");
+        if (!response.ok) throw new Error("HTTP " + response.status);
+
+        const expenses = await response.json();
+        let total = 0;
+        for (const item of expenses) total += item.amount;
+        result.textContent = "စုစုပေါင်း " + total + " ကျပ်";
+      } catch (error) {
+        result.textContent = "စာရင်း ဖတ်မရပါ။ " + error.message;
+      }
+    }
+    loadExpenses();
+  </script>
+</html>
+```
+
+ဖိုင်နှစ်ခုရှိတဲ့ folder ကို local web server နဲ့ ဖွင့်ပါ။ ဥပမာ Python 3 ရှိရင် အဲဒီ folder ထဲမှာ `python3 -m http.server 8000 --bind 127.0.0.1` ကို run ပြီး browser မှာ `http://127.0.0.1:8000` ကို ဖွင့်ပါ။
+
+`fetch()` က အဖြေကို စောင့်နေတုန်း `Promise` တစ်ခု ပြန်ပေးပါတယ်။ `async` function ထဲမှာ ပထမ `await` က server ဆီက response ရတဲ့အထိ စောင့်ပြီး ဒုတိယ `await` က အဖြေထဲက JSON ကို JavaScript တန်ဖိုးအဖြစ် ပြောင်းပြီးတဲ့အထိ စောင့်ပါတယ်။ အဲဒီအချိန်မှာ browser က တခြားအလုပ်တွေ ဆက်လုပ်နိုင်ပါတယ်။
+
+1. မုန့်ဖိုး ၁,၅၀၀ ကျပ်နဲ့ ကားခ ၈၀၀ ကျပ်အတွက် `စုစုပေါင်း 2300 ကျပ်` ပေါ်ရပါမယ်။
+2. `expenses.json` ကို `old.json` လို့ နာမည်ပြောင်းပြီး reload လုပ်ကြည့်ပါ။ `404` ဆိုတာလည်း HTTP response တစ်ခုပါ။ ဒါကြောင့် `response.ok` ကို စစ်ပြီး `throw` လုပ်မှ ဒီအမှားကို `catch` ထဲမှာ ပြနိုင်ပါတယ်။
+3. ဖိုင်နာမည်ကို ပြန်ပြင်ပြီး reload လုပ်ပါ။ စုစုပေါင်းငွေ ပြန်ပေါ်လာရပါမယ်။ စမ်းပြီးရင် Terminal မှာ `Ctrl+C` နဲ့ server ကို ရပ်နိုင်ပါတယ်။
+
+ဒီနမူနာမှာ `amount` တွေက Number တွေဖြစ်နေပါတယ်။ [React နဲ့ data ဖတ်တဲ့သင်ခန်းစာ](/react-typescript/data) မှာတော့ အပြင်ကလာတဲ့ data ရဲ့ ပုံစံ မှန်မမှန်ပါ စစ်ကြည့်ပါမယ်။
+
 ## ၄။ JavaScript Frameworks (React, Vue, Angular စသည်)
 
 **Vanilla JavaScript** (Library/Framework ဘာမှ မပါတဲ့ မူရင်း JavaScript သန့်သန့်) ကို ကောင်းကောင်း ကျွမ်းကျင်သွားပြီ ဆိုရင်တော့ လက်တွေ့ လုပ်ငန်းခွင်မှာ အများဆုံး သုံးကြတဲ့ **React** ဒါမှမဟုတ် **Vue** လိုမျိုး ခေတ်မီ Framework တစ်ခုခုကို ဆက်လေ့လာဖို့ အထူး အကြံပေး တိုက်တွန်းချင်ပါတယ်။ Framework တွေကို တတ်ထားရင် အလုပ်အကိုင် အခွင့်အလမ်း ပိုများလာမှာ ဖြစ်ပါတယ်။

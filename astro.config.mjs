@@ -65,7 +65,7 @@ const FIX_NOVA_MENU_ARIA = `addEventListener("DOMContentLoaded", () => {
 });`;
 
 const FONT_STYLESHEET =
-  "https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Noto+Sans+Myanmar:wght@400..700&display=swap";
+  "https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap";
 
 /**
  * Transforms ```mermaid code blocks into <div class="mermaid-container not-content"><pre class="mermaid">...</pre></div>

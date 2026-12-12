@@ -1,3 +1,5 @@
+import { roadmaps } from "../data/roadmaps.ts";
+
 export const COURSE_PATHS_KEY = "takkatho_course_paths";
 export const COMPLETED_PREFIX = "takkatho_completed_";
 export const BOOKMARKS_KEY = "takkatho_lesson_bookmarks";
@@ -92,7 +94,7 @@ export function readLessonNotes(storage: Storage): Record<string, LessonNote> {
     const normalized = lessonPath(key);
     if (!normalized || !entry || typeof entry !== "object") continue;
     const rec = entry as Partial<LessonNote>;
-    const text = typeof rec.text === "string" ? rec.text.slice(0, 4000) : "";
+    const text = typeof rec.text === "string" ? rec.text : "";
     if (!text.trim()) continue;
     notes[normalized] = {
       path: normalized,
@@ -106,7 +108,7 @@ export function readLessonNotes(storage: Storage): Record<string, LessonNote> {
 
 export function saveLessonNote(storage: Storage, rawPath: string, text: string, title?: string) {
   const path = lessonPath(rawPath);
-  if (!path) return;
+  if (!path) throw new Error("Missing lesson path");
   const notes = readLessonNotes(storage);
   if (!text.trim()) {
     delete notes[path];
@@ -114,7 +116,7 @@ export function saveLessonNote(storage: Storage, rawPath: string, text: string, 
     notes[path] = {
       path,
       title: title?.trim() ? title.trim().slice(0, 200) : notes[path]?.title ?? path,
-      text: text.slice(0, 4000),
+      text,
       updatedAt: Date.now(),
     };
   }
@@ -275,7 +277,8 @@ export function exportLearningBackup(storage: Storage): LearningBackupPayload {
 export function importLearningBackup(
   storage: Storage,
   rawJson: string,
-): { ok: true; completed: number; notes: number; mistakes: number } | { ok: false; error: string } {
+): { ok: true; completed: number; notes: number; mistakes: number; checkpoints: number; skippedCheckpoints: number }
+  | { ok: false; error: string } {
   let parsed: unknown;
   try {
     parsed = JSON.parse(rawJson);
@@ -325,12 +328,13 @@ export function importLearningBackup(
   const checkpointSet = new Set(
     Array.isArray(prevCheckpoints) ? prevCheckpoints.filter((c): c is string => typeof c === "string") : [],
   );
-  if (Array.isArray(data.roadmapCheckpoints)) {
-    for (const cp of data.roadmapCheckpoints) {
-      if (typeof cp === "string" && /^[\w-]+:\/(?:[\w-]+\/)+[\w-]+$/.test(cp)) {
-        checkpointSet.add(cp);
-      }
-    }
+  // A roadmap step can point to a course overview, e.g. /react-typescript.
+  const validSteps = new Set(roadmaps.flatMap(({ id, steps }) => steps.map(({ slug }) => `${id}:${slug}`)));
+  const importedSteps = new Set(Array.isArray(data.roadmapCheckpoints) ? data.roadmapCheckpoints : []);
+  let skippedCheckpoints = 0;
+  for (const step of importedSteps) {
+    if (validSteps.has(step)) checkpointSet.add(step);
+    else skippedCheckpoints++;
   }
   storage.setItem(ROADMAP_CHECKPOINTS_KEY, JSON.stringify([...checkpointSet]));
 
@@ -341,7 +345,7 @@ export function importLearningBackup(
     for (const [rawKey, entry] of Object.entries(data.notes)) {
       const path = lessonPath(rawKey);
       if (!path || !entry || typeof entry !== "object") continue;
-      const text = typeof entry.text === "string" ? entry.text.slice(0, 4000) : "";
+      const text = typeof entry.text === "string" ? entry.text : "";
       if (!text.trim()) continue;
       const updatedAt = Number.isFinite(entry.updatedAt) ? Number(entry.updatedAt) : Date.now();
       if (!existingNotes[path] || updatedAt >= existingNotes[path].updatedAt) {
@@ -400,5 +404,12 @@ export function importLearningBackup(
   }
   storage.setItem(STUDY_DAYS_KEY, JSON.stringify([...days].sort().slice(-90)));
 
-  return { ok: true, completed: completedCount, notes: notesCount, mistakes: mistakesCount };
+  return {
+    ok: true,
+    completed: completedCount,
+    notes: notesCount,
+    mistakes: mistakesCount,
+    checkpoints: importedSteps.size - skippedCheckpoints,
+    skippedCheckpoints,
+  };
 }

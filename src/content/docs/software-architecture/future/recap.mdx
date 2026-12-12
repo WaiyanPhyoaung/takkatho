@@ -19,6 +19,53 @@ import ContentImage from '@/components/Content-image.astro';
 - **"ဘာလဲ" ထက် "ဘာကြောင့်လဲ" ကို မှတ်တမ်းတင်ပါ -** အရေးကြီးတဲ့ ဆုံးဖြတ်ချက်တွေချတိုင်း ADR လို မှတ်တမ်းမျိုး ရေးခဲ့ပါ။
 - **Architecture ဆိုတာ ဘယ်တော့မှ ပြီးဆုံးမသွားပါဘူး -** နည်းပညာတွေက အမြဲပြောင်းလဲနေလို့ ကိုယ့် System ကိုလည်း အမြဲ ပြန်လည်အကဲဖြတ်ပြီး တိုးတက်အောင် လုပ်နေရမှာပါ။
 
+## Book API
+
+စာအုပ်တစ်အုပ် ထည့်လိုက်ပြီး နောက်တစ်နေ့ server ပြန်စတဲ့အခါ အဲဒီစာအုပ်ကို ပြန်ရှာလို့ ရသေးရဲ့လား။ **Backend လမ်းကြောင်းရဲ့ နောက်ဆုံး project** မှာ ဒီမေးခွန်းကို စမ်းသပ်ဖြေကြည့်မယ်။
+
+### ၁။ စာအုပ်ကို ဘယ်မှာ သိမ်းမလဲ။
+
+[Node.js ရဲ့ Book API](/nodejs/module-7) မှာ `books` array ကို သုံးထားပါတယ်။ နမူနာစာအုပ်နှစ်အုပ်အပြင် တစ်အုပ်ထပ်ထည့်ပြီး app ကို ပြန်စကြည့်ပါ။ အသစ်ထည့်ထားတဲ့ စာအုပ်ပျောက်သွားတာက array ကို process ရဲ့ memory ထဲမှာပဲ သိမ်းထားလို့ပါ။
+
+- [Database connection pool သင်ခန်းစာ](/nodejs/module-10) ကို သုံးပြီး PostgreSQL နဲ့ ချိတ်ပါ။ `books` table မှာ database က အလိုအလျောက် ထုတ်ပေးတဲ့ `id` နဲ့ `title`၊ `author` column တွေ ထားပါ။
+- `POST /api/books` ကနေ စာအုပ်ထည့်တဲ့အခါ `INSERT INTO books (title, author) VALUES ($1, $2) RETURNING id, title, author` ကို သုံးပြီး အသစ်ရတဲ့ ID ပါတဲ့ row ကို ပြန်ပေးပါ။ `GET /api/books/:id` အတွက်လည်း database ထဲကနေ ID နဲ့ ရှာပါ။
+- [C4 ပုံကြမ်း](/software-architecture/craft/c4) မှာ client၊ API နဲ့ database တို့ ဘယ်လိုချိတ်ထားလဲ ပြပါ။ Database ထည့်သုံးလို့ ရတဲ့အကျိုးနဲ့ ထပ်ပြီး ထိန်းသိမ်းရမယ့် အလုပ်တစ်ခုကို [ADR](/software-architecture/craft/adr) ထဲ ရေးထားပါ။
+
+### ၂။ API နဲ့ Database အလုပ်လုပ်နေသလား။
+
+Express app နဲ့ `pool` အသင့်ရှိရင် အောက်က code ကို တခြား route တွေ ရှေ့မှာ ထည့်ပါ။ Request ပြီးမှ တကယ်ပြန်ပို့တဲ့ HTTP status ကို log ထဲမှာ မှတ်ပါမယ်။
+
+```javascript
+app.use((req, res, next) => {
+  res.on("finish", () => {
+    console.log(req.method, req.route?.path ?? "unmatched", res.statusCode);
+  });
+  next();
+});
+
+app.get("/health", async (req, res) => {
+  try {
+    await pool.query("SELECT 1");
+    res.sendStatus(200);
+  } catch {
+    res.sendStatus(503);
+  }
+});
+```
+
+[Deployment သင်ခန်းစာ](/linux-devops/05-cicd-automation/02-automated-vps-deployment) အတိုင်း ကိုယ့်စမ်းသပ် server ပေါ်မှာ တင်ပါ။ `GET /health` မှာ `200` ရရင် API က database ဆီ query ပို့နိုင်နေပါတယ်။ `503` ရရင် database ချိတ်ဆက်မှုကို အရင်စစ်ပါ။
+
+### ၃။ စမ်းသပ်ပြီး အဖြေမှတ်မယ်
+
+| စမ်းသပ်ရန် | မျှော်လင့်ထားတဲ့ ရလဒ် |
+| --- | --- |
+| စာအုပ်အသစ်တစ်အုပ်ကို POST နဲ့ ထည့်ပါ။ | `201` နဲ့ ID အသစ် ရပါမယ်။ |
+| API service ကို ပြန်စပြီး အဲဒီ ID နဲ့ GET ပြန်ခေါ်ပါ။ | `200` နဲ့ မူလစာအုပ်အမည်၊ စာရေးသူကို ပြန်ရပါမယ်။ |
+| `GET /health` ခေါ်ပါ။ | `200` ပြန်လာပြီး log ထဲမှာ `GET /health 200` ကို တွေ့ရပါမယ်။ |
+| စာရင်းထဲမှာ မရှိတဲ့ ID တစ်ခုနဲ့ စာအုပ်ရှာပါ။ | `404` ပြန်လာပြီး log ထဲမှာ `GET /api/books/:id 404` ကို တွေ့ရပါမယ်။ |
+
+[Systemd နဲ့ service logs](/linux-devops/02-system-management/02-processes-and-services) သင်ခန်းစာက `myapi` ကို သုံးထားရင် `journalctl -u myapi -n 20` နဲ့ နောက်ဆုံးမှတ်တမ်းတွေကို ဖတ်ကြည့်ပါ။ စမ်းသပ်ချက်လေးခုရဲ့ ရလဒ်ကို ပုံကြမ်း၊ ADR တို့နဲ့အတူ သိမ်းပြီး [Backend လမ်းကြောင်း](/roadmaps#architecture) မှာ နောက်ဆုံးအဆင့်ကို အမှန်ခြစ်ပါ။
+
 ## ခင်ဗျား ရှေ့ဆက်ရမယ့် ခရီး
 ဒီ Course ကနေ ခင်ဗျားကို မြေပုံနဲ့ သံလိုက်အိမ်မြှောင် ပေးလိုက်ပါပြီ။ ခရီးကိုတော့ ကိုယ်တိုင် ဆက်လျှောက်ရမှာပါ။
 

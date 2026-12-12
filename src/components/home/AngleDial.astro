@@ -1,0 +1,235 @@
+---
+// One division per degree, with independent five- and ten-degree graduations.
+// Group the segments by weight to keep the SVG small and rotate it as one unit.
+const rad = Math.PI / 180;
+function ticks(step: number, start: number, end: number, skip = 0) {
+  const at = (angle: number, radius: number) =>
+    [Math.sin(angle) * radius, -Math.cos(angle) * radius].map(n => n.toFixed(1)).join(" ");
+  const segments = [];
+  for (let i = 0; i < 360; i += step) {
+    if (skip && i % skip === 0) continue;
+    segments.push(`M${at(i*rad, start)}L${at(i*rad, end)}`);
+  }
+  return segments.join("");
+}
+
+const scales = Array.from({ length: 36 }, (_, i) => i * 10);
+const functions = [{ name: "sin", fn: Math.sin }, { name: "cos", fn: Math.cos }];
+const initial = 36;
+const graphX = (deg: number) => 32 + deg * 0.75;
+const graphY = (value: number) => 126 - value * 65;
+---
+
+<div class="instrument" aria-hidden="true">
+  <div class="grid-paper"></div>
+  <div class="sheet">
+    {functions.map(({ name, fn }) => (
+      <svg viewBox="0 0 330 242" class:list={["wave", name]} data-function={name} fill="none">
+        <path d="M32 61H302M32 191H302 M99.5 61V191M167 61V191M234.5 61V191M302 61V191" class="hairline" stroke-dasharray="3 4"/>
+        <path d="M18 126H316m-5-4 5 4-5 4M32 200V46m-4 5 4-5 4 5" class="axis" />
+        {[0,1,2,3,4].map(i => (
+          <g transform={`translate(${graphX(i * 90)} 0)`}>
+            <path d="M0 122v8" class="axis" />
+            <text y="215">{["0", "π/2", "π", "3π/2", "2π"][i]}</text>
+          </g>
+        ))}
+        <text x="13" y="65">1</text><text x="13" y="195">−1</text>
+        <path d="M28 61h8M28 191h8" class="axis"/>
+        <polyline points={Array.from({length:181},(_,i)=>`${graphX(i*2)},${graphY(fn(i*2*rad)).toFixed(1)}`).join(' ')} class="curve" />
+        <line class="projection" x1={graphX(initial)} x2={graphX(initial)} y1={graphY(fn(initial*rad))} y2="126" />
+        <g class="point" transform={`translate(${graphX(initial)} ${graphY(fn(initial*rad))})`}>
+          <circle r="10" opacity=".14" /><circle r="4.5"/>
+        </g>
+        <text class="equation" x="168" y="25">{name}(θ) = {fn(initial*rad).toFixed(3)}</text>
+      </svg>
+    ))}
+    <div class="dial">
+      <svg viewBox="-320 -320 640 640" fill="none" class="rotor">
+        <circle r="311" class="hairline" stroke-dasharray="2 4"/>
+        <circle r="300" class="axis" />
+        <circle r="287" class="axis" stroke-width=".65"/>
+        <path d={ticks(1,300,287,5)} class="minor" />
+        <path d={ticks(5,300,279,10)} class="axis" />
+        <path d={ticks(10,300,272)} class="major"/>
+        {scales.map(deg => (
+          <g transform={`rotate(${-deg})`} class:list={["number", { cardinal: deg % 90 === 0 }]}>
+            <text y="-257">{deg}</text>
+            <text y="-244" class="opposite">{(deg+180)%360}</text>
+          </g>
+        ))}
+        <circle r="236" class="axis"/>
+        <path d={ticks(5,236,230,10)} class="minor"/>
+        <path d={ticks(10,236,225,90)} class="axis"/>
+        <path d={ticks(90,236,218)} class="major"/>
+        <path d="M0 -306A306 306 0 0 1 153 -265" stroke="var(--signal)" stroke-width="2.5" />
+        <circle cy="-306" r="4" fill="var(--signal)" />
+      </svg>
+      <svg viewBox="-320 -320 640 640" fill="none" class="index-marks">
+        <path d="M-319 0H-215M215 0H319M0 215V319" class="hairline" />
+        <circle r="217" class="hairline" stroke-dasharray="1 5"/>
+        <path d="M-7 -319H7L0 -306Z M-319 -5V5L-309 0Z M319 -5V5L309 0Z M-5 319H5L0 309Z" fill="var(--signal)"/>
+        <path d="M0 -307V-269" stroke="var(--signal)" stroke-width="2"/>
+      </svg>
+      <span class="angle">θ = {initial.toFixed(1)}°</span>
+    </div>
+  </div>
+</div>
+<button type="button" class="dial-motion" aria-label="လှည့်ခြင်း ရပ်ရန်" hidden>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+    <path class="pause" d="M6 5h4v14H6zM14 5h4v14h-4z" />
+    <path class="play" d="M7 4v16l13-8Z" />
+  </svg>
+</button>
+
+<script>
+  const instrument = document.querySelector<HTMLElement>(".instrument")!;
+  const rotor = instrument.querySelector<SVGSVGElement>(".rotor")!;
+  const readout = instrument.querySelector<HTMLElement>(".angle")!;
+  const toggle = document.querySelector<HTMLButtonElement>(".dial-motion")!;
+  const waves = [...instrument.querySelectorAll<SVGSVGElement>(".wave")].map(graph => ({
+    name: graph.dataset.function!,
+    fn: graph.dataset.function === "sin" ? Math.sin : Math.cos,
+    line: graph.querySelector("line")!,
+    dot: graph.querySelector(".point")!,
+    text: graph.querySelector(".equation")!,
+  }));
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let playing = !reduced.matches;
+  let visible = false;
+  let angle = 36;
+  let frame = 0;
+  let last = 0;
+
+  function draw() {
+    rotor.style.transform = `rotate(${angle}deg)`;
+    readout.textContent = `θ = ${angle.toFixed(1)}°`;
+    const x = 32 + angle * .75;
+    for (const wave of waves) {
+      const value = wave.fn(angle * Math.PI / 180);
+      const y = 126 - value * 65;
+      wave.line.setAttribute("x1", String(x));
+      wave.line.setAttribute("x2", String(x));
+      wave.line.setAttribute("y1", String(y));
+      wave.dot.setAttribute("transform", `translate(${x} ${y})`);
+      wave.text.textContent = `${wave.name}(θ) = ${value.toFixed(3)}`;
+    }
+  }
+
+  function tick(now: number) {
+    angle = (angle + Math.min(80, now - last) * .006) % 360;
+    last = now;
+    draw();
+    frame = requestAnimationFrame(tick);
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    toggle.classList.toggle("paused", !playing);
+    toggle.setAttribute("aria-label", playing ? "လှည့်ခြင်း ရပ်ရန်" : "ပြန်လှည့်ရန်");
+    if (playing && visible && !document.hidden) {
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  }
+
+  draw();
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => { playing = !playing; sync(); });
+  reduced.addEventListener("change", () => { playing = !reduced.matches; sync(); });
+  document.addEventListener("visibilitychange", sync);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(instrument);
+</script>
+
+<style>
+  .instrument, .dial-motion {
+    --signal: #c2410c;
+    --graph-ink: #54463d;
+    --paper: #fff;
+    --rule: #9a602617;
+  }
+  :global(.dark) :is(.instrument, .dial-motion) {
+    --signal: #fb923c;
+    --graph-ink: #e0caba;
+    --paper: #0c0a09;
+    --rule: #f1b07118;
+  }
+  .instrument, .grid-paper, .sheet {position:absolute; inset:0; pointer-events:none}
+  .instrument {background:var(--paper);color:var(--graph-ink);overflow:hidden}
+  .grid-paper {
+    background-image: linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+    background-size: 32px 32px;
+    background-position:center;
+    mask-image:linear-gradient(90deg,transparent,black 14%,black 86%,transparent);
+  }
+  .sheet {max-width:104rem;margin:auto;display:grid;place-items:center}
+  .dial {
+    position:absolute;
+    width:var(--dial-size);
+    aspect-ratio:1;
+    background:radial-gradient(closest-side,var(--paper) 65%, color-mix(in srgb,var(--paper) 88%,transparent) 96%,transparent 100%);
+  }
+  .dial svg {width:100%;height:100%;position:absolute;inset:0}
+  .rotor {transform:rotate(36deg)}
+  .angle {
+    position:absolute;
+    top:0;
+    left:50%;
+    transform:translate(-50%,-125%);
+    color:var(--signal);
+    font:600 13px ui-monospace,monospace;
+    font-variant-numeric:tabular-nums;
+  }
+  .axis, .minor, .major, .hairline {stroke:currentColor}
+  .axis {stroke-opacity:.62;stroke-width:.95}
+  .minor {stroke-opacity:.7;stroke-width:.75}
+  .major {stroke-width:1.25}
+  .hairline {stroke-width:1;stroke-opacity:.35}
+  text {fill:currentColor;text-anchor:middle;font:12px ui-monospace,monospace}
+  .number text {font-size:11px}
+  .number .opposite {font-size:9.5px;opacity:.72}
+  .cardinal text {fill:var(--signal);font-weight:700}
+  .curve, .projection {stroke:var(--signal);stroke-width:2}
+  .projection {stroke-width:1.2;stroke-dasharray:3 3}
+  .point {fill:var(--signal)}
+  .point circle+circle {stroke:var(--paper);stroke-width:1.5}
+  .wave {width:calc((100% - var(--dial-size)) * .43);max-width:25rem;position:absolute}
+  .sin {left:2.2%}
+  .cos {right:2.2%}
+  .wave .equation {font-size:15px;fill:var(--signal)}
+  .dial-motion:not([hidden]) {
+    position:absolute;
+    bottom:16px;
+    right:clamp(1rem,3vw,3rem);
+    width:44px;
+    height:44px;
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+    border:1px solid color-mix(in srgb, var(--graph-ink) 35%,transparent);
+    color:var(--graph-ink);
+    background:var(--paper);
+    border-radius:50%;
+  }
+  .dial-motion:hover {color:var(--signal);border-color:currentColor}
+  .dial-motion:focus-visible {outline:3px solid var(--signal);outline-offset:3px}
+  .dial-motion.paused .pause, .dial-motion:not(.paused) .play {display:none}
+  @media(max-width:1080px) {
+    .wave {width:clamp(86px,24vw,109px);top:-6px;z-index:1}
+    .wave text,.wave .hairline, .wave .projection {display:none}
+    .wave .curve {stroke-width:4}
+    .wave .point circle+circle {r:8px}
+    .wave .axis {stroke-width:2}
+    .sin {left:auto;right:calc(50% + 54px)}
+    .cos {right:auto;left:calc(50% + 54px)}
+    .angle {transform:translate(-50%,-170%)}
+  }
+  @media(min-width:1081px) and (max-width:1250px) {
+    .wave text {font-size:16px}
+    .wave .equation {font-size:19px}
+  }
+  @media(max-width:640px){
+    .dial-motion:not([hidden]) {bottom:8px;right:10px}
+    .number .opposite {display:none}
+    .number text {font-size:13px}
+  }
+</style>

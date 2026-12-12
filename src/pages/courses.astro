@@ -40,7 +40,7 @@ const courseListSchema = {
   <div class="neo-page neo-courses">
     <!-- Hero Section -->
     <section
-      class="neo-hero relative overflow-hidden bg-gradient-to-br from-gray-50 via-white to-amber-50/30 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 pt-8 pb-12"
+      class="neo-hero relative overflow-hidden bg-gradient-to-br from-gray-50 via-white to-amber-50/30 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 py-5 md:py-8"
     >
       <!-- Background Elements -->
       <div class="absolute inset-0 dot-pattern opacity-50"></div>
@@ -57,7 +57,7 @@ const courseListSchema = {
         <div class="text-center">
           <!-- Badge -->
           <div
-            class="neo-badge inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-100 dark:bg-amber-900/30 mb-6"
+            class="neo-badge inline-flex items-center gap-1 sm:gap-2 px-4 py-2 rounded-full bg-amber-100 dark:bg-amber-900/30 mb-1"
           >
             <svg
               class="w-4 h-4 text-amber-600 dark:text-amber-400"
@@ -79,18 +79,18 @@ const courseListSchema = {
 
           <!-- Heading -->
           <h1
-            class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4"
+            class="mt-2 text-2xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-2"
           >
             Programming
             <span
-              class="inline-block py-2 bg-gradient-to-r from-amber-500 to-orange-500 bg-clip-text text-transparent"
+              class="inline-block py-2 leading-[1.65] bg-gradient-to-r from-amber-500 to-orange-500 bg-clip-text text-transparent"
               >သင်ခန်းစာများ</span
             >
           </h1>
 
           <!-- Description -->
           <p
-            class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-8"
+            class="text-sm sm:text-base leading-7 text-balance text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-4"
           >
             Beginner မှ Advanced အဆင့်အထိ ကြိုက်နှစ်သက်ရာ သင်ခန်းစာတွေနဲ့
             ခင်ဗျားရဲ့ programming journey ကို စတင်လိုက်ပါ
@@ -98,9 +98,9 @@ const courseListSchema = {
 
           <!-- Quick Stats -->
           <div
-            class="flex flex-wrap items-center justify-center gap-6 text-sm text-gray-500 dark:text-gray-400"
+            class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:gap-x-6 text-xs leading-6 sm:text-sm text-gray-500 dark:text-gray-400"
           >
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1 sm:gap-2">
               <svg
                 class="w-5 h-5 text-green-500"
                 fill="none"
@@ -115,7 +115,7 @@ const courseListSchema = {
               </svg>
               <span>အခမဲ့ လေ့လာနိုင်</span>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1 sm:gap-2">
               <svg
                 class="w-5 h-5 text-blue-500"
                 fill="none"
@@ -130,7 +130,7 @@ const courseListSchema = {
               </svg>
               <span>ကိုယ့်နှုန်းနဲ့ကိုယ် လေ့လာပါ</span>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1 sm:gap-2">
               <svg
                 class="w-5 h-5 text-amber-500"
                 fill="none"
@@ -152,7 +152,7 @@ const courseListSchema = {
     </section>
 
     <!-- Courses Listing -->
-    <section class="courses-section py-8 bg-white dark:bg-gray-950 neo-alt">
+    <section class="courses-section py-0 bg-white dark:bg-gray-950 neo-alt">
       <div class="courses-wrapper">
         <CoursesListing client:load facts={facts} />
       </div>
@@ -161,6 +161,10 @@ const courseListSchema = {
 </StandaloneLayout>
 
 <style>
+  @media (max-width: 640px) {
+    .neo-hero > .relative { padding-inline: 0; }
+    .neo-hero svg { width: 1rem; height: 1rem; }
+  }
   .courses-wrapper :global(.not-content) {
     max-width: none;
   }

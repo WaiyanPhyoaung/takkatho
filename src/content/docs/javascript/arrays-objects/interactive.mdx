@@ -3,6 +3,8 @@ title: "Interactive Section - Arrays & Objects"
 description: "Data Structure များ လက်တွေ့စမ်းသပ်ရန်"
 ---
 
+import JavaScriptLab from "@/components/mdx/JavaScriptLab.astro";
+
 ## လေ့ကျင့်ခန်း ၁ (Exercise 1): Shopping List 🛒
 
 ၁။ `shoppingList` လို့ အမည်ပေးထားတဲ့ Array တစ်ခုကို တည်ဆောက်ပါ။ အဲဒီထဲမှာ `"Milk"`, `"Bread"`, `"Eggs"` ဆိုတဲ့ Items သုံးခု ထည့်ထားပါ။
@@ -47,3 +49,38 @@ let total = 0;
 
 console.log("Total Price:", total); // ရလဒ် 17 ထွက်ရပါမယ်
 ```
+
+## ကိုယ်တိုင် စမ်းကြည့်ပါ
+
+အပေါ်က လေ့ကျင့်ခန်းသုံးခုကို အောက်မှာ ဖြည့်ရေးပြီး **Run Code** နှိပ်ပါ။ `show()` က ရလဒ်တွေကို ပြပေးပါတယ်။
+
+<JavaScriptLab
+  title="Arrays & Objects"
+  initialJs={`let shoppingList = ["Milk", "Bread", "Eggs"];
+// Coffee ထည့်ပြီး Milk ဖယ်ပါ
+show("list", shoppingList);
+
+let user = {
+  name: "Su Su",
+  age: 24,
+  email: "susu@example.com"
+};
+// age နဲ့ location ကို ပြင်ပါ
+show("age", user.age);
+show("city", user.location);
+
+let cart = [
+  { item: "Book", price: 10 },
+  { item: "Pen", price: 2 },
+  { item: "Notebook", price: 5 }
+];
+let total = 0;
+// cart ထဲက price တွေကို ပေါင်းပါ
+show("total", total);`}
+  checks={[
+    { key: "list", expected: ["Bread", "Eggs", "Coffee"], label: "Bread၊ Eggs၊ Coffee အစဉ်လိုက် ကျန်ရပါမယ်။" },
+    { key: "age", expected: 25, label: "Su Su ရဲ့ အသက်က ၂၅ နှစ် ဖြစ်ရပါမယ်။" },
+    { key: "city", expected: "Yangon", label: "user.location က Yangon ဖြစ်ရပါမယ်။" },
+    { key: "total", expected: 17, label: "10 + 2 + 5 = 17" }
+  ]}
+/>

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState, type JSX } from "react";
-import { normalizeCourseQuery, rankCourse } from "@/lib/course-search";
+import { matchingLessons, normalizeCourseQuery, rankCourse } from "@/lib/course-search";
 import { completedLessonPaths } from "@/lib/learning-progress";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -533,6 +533,16 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
 
   const query = normalizeCourseQuery(searchTerm);
 
+  // Load the lesson index only for learners using the topic search.
+  const [index, setIndex] = useState<typeof import("@/lib/course-index.mjs").courses>();
+  const needsIndex = !!query && !index;
+  useEffect(() => {
+    if (needsIndex) {
+      import("@/lib/course-index.mjs").then(({ courses }) => setIndex(courses))
+        .catch(() => setIndex([])); // Course filters still work offline.
+    }
+  }, [needsIndex]);
+
   const filteredCourses = useMemo(
     () =>
       coursesData
@@ -540,11 +550,14 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
           (selectedDifficulty === "all" || course.difficulty === selectedDifficulty) &&
           (selectedCategory === "all" || course.category === selectedCategory),
         )
-        .map((course) => ({ course, rank: rankCourse(course, query) }))
+        .map((course) => {
+          const lessons = index?.find(({ dir }) => dir === course.dir)?.lessons ?? [];
+          const matches = matchingLessons(course, lessons, query);
+          return { course, matches, rank: Math.max(rankCourse(course, query), matches.length ? 1 : 0) };
+        })
         .filter(({ rank }) => rank > 0)
-        .sort((first, second) => second.rank - first.rank)
-        .map(({ course }) => course),
-    [query, selectedDifficulty, selectedCategory],
+        .sort((first, second) => second.rank - first.rank),
+    [query, index, selectedDifficulty, selectedCategory],
   );
 
   const isFiltered =
@@ -580,14 +593,14 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
           </div>
 
           {/* Filters */}
-          <div className="w-full lg:w-auto grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div className="w-full lg:w-auto grid grid-cols-1 min-[350px]:grid-cols-2 gap-2 sm:gap-3 text-sm">
             {/* Difficulty Filter */}
             <Select
               value={selectedDifficulty}
               onValueChange={setSelectedDifficulty}
             >
               <SelectTrigger
-                className="w-full sm:min-w-[150px] data-[size=default]:h-11 md:data-[size=default]:h-9"
+                className="min-w-0 w-full px-2 sm:px-3 sm:min-w-[150px] data-[size=default]:h-11 md:data-[size=default]:h-9"
                 aria-label="Level အလိုက် စစ်ထုတ်ရန်"
               >
                 <SelectValue placeholder="Level အားလုံး" />
@@ -606,7 +619,7 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
               onValueChange={setSelectedCategory}
             >
               <SelectTrigger
-                className="w-full sm:min-w-[200px] data-[size=default]:h-11 md:data-[size=default]:h-9"
+                className="min-w-0 w-full px-2 sm:px-3 sm:min-w-[200px] data-[size=default]:h-11 md:data-[size=default]:h-9"
                 aria-label="Category အလိုက် စစ်ထုတ်ရန်"
               >
                 <SelectValue placeholder="Category အားလုံး" />
@@ -652,8 +665,8 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
         </div>
 
         {filteredCourses.length > 0 ? (
-          <div className="courses-grid grid grid-cols-1 md:mt-2 md:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-6">
-            {filteredCourses.map((course) => {
+          <div className="courses-grid mt-3 grid grid-cols-1 md:mt-2 md:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-6">
+            {filteredCourses.map(({ course, matches }) => {
               const fact = facts[course.dir];
               return (
                 <Card
@@ -682,9 +695,21 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
                   </CardHeader>
 
                   <CardContent className="flex-1">
-                    <CardDescription className="text-sm leading-relaxed line-clamp-3 ">
+                    <CardDescription className="text-sm leading-[1.9] line-clamp-3">
                       {course.description}
                     </CardDescription>
+
+                    {matches.length > 0 && (
+                      <ul className="my-3 grid list-none gap-1 p-0">
+                        {matches.slice(0, 3).map(({ title, path }) => (
+                          <li key={path}>
+                            <a className="inline-flex items-center gap-2 text-sm font-semibold leading-7 text-orange-800 hover:underline dark:text-orange-300" href={path}>
+                              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />{title}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
 
                     <CourseStats
                       lessonCount={fact?.lessonCount ?? 0}
@@ -751,6 +776,20 @@ export function CoursesListing({ facts }: { facts: CourseFacts }): JSX.Element {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                {query && (
+                  <Button onClick={() => {
+                    const search = document.querySelector(".standalone-header-search");
+                    search?.querySelector<HTMLButtonElement>("[data-open-modal]")?.click();
+                    const input = search?.querySelector<HTMLInputElement>("dialog input");
+                    if (input) {
+                      input.value = searchTerm;
+                      input.dispatchEvent(new Event("input", { bubbles: true }));
+                    }
+                  }}>
+                    <Search className="w-4 h-4 mr-2" aria-hidden="true" />
+                    သင်ခန်းစာအားလုံးမှာ ရှာမယ်
+                  </Button>
+                )}
                 <Button variant="secondary" onClick={clearFilters}>
                   <GraduationCap className="w-4 h-4 mr-2" aria-hidden="true" />
                   Course အားလုံး ပြန်ကြည့်မယ်
