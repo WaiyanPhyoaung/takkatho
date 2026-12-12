@@ -1,5 +1,10 @@
-/* Geist is linked from the page head. Burmese text uses local WOFF2 files
-   so stacked marks and headings render consistently without a third-party request. */
+/*
+ * Fonts (Geist + Noto Sans Myanmar) load from <link> tags in the document head:
+ * StandaloneLayout.astro for the main pages, the Starlight `head` config in
+ * astro.config.mjs for lessons. They used to be @import-ed here, which made the
+ * browser download this file before it could discover the font CSS.
+ */
+
 @layer base, starlight, theme, components, utilities;
 
 @import "tw-animate-css";
@@ -7,42 +12,6 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 @custom-variant dark (&:is(.dark *));
-
-/* SIL Padauk Book 6.000 and Noto Serif Myanmar. Licenses in public/fonts.
-   Match the Myanmar letter height to the adjacent Latin text. */
-@font-face {
-  font-family: "Padauk Book";
-  src: url("/fonts/padauk-book/PadaukBook-Regular.woff2") format("woff2");
-  font-weight: 400 500;
-  font-display: swap;
-  size-adjust: 112%;
-  unicode-range: U+1000-109F, U+A9E0-A9FF, U+AA60-AA7F, U+116D0-116E3;
-}
-@font-face {
-  font-family: "Padauk Book";
-  src: url("/fonts/padauk-book/PadaukBook-Bold.woff2") format("woff2");
-  font-weight: 600 800;
-  font-display: swap;
-  size-adjust: 110%;
-  unicode-range: U+1000-109F, U+A9E0-A9FF, U+AA60-AA7F, U+116D0-116E3;
-}
-@font-face {
-  font-family: "Noto Serif Myanmar";
-  src: url("/fonts/noto-serif-myanmar/NotoSerifMyanmar-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-  unicode-range: U+1000-109F, U+A9E0-A9FF, U+AA60-AA7F;
-}
-
-:where(.neo-page, .main-pane) h1,
-:where(.neo-page, .main-pane) h1 > span {
-  font-family: var(--font-ui-latin), "Noto Serif Myanmar", var(--font-ui-myanmar);
-}
-
-.sl-markdown-content :where(p, li):not(.not-content *, pre *) {
-  line-height: 1.95;
-}
-
 
 /*
  * Every element sizes with border-box, as Tailwind's utilities assume. This
@@ -115,9 +84,9 @@
     --background: 0 0% 100%;
     --foreground: 240 10% 3.9%;
     --font-ui-latin:
-      "Geist", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      "Geist", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-ui-myanmar:
-      "Padauk Book", "Noto Sans Myanmar", "Myanmar Text", "Pyidaungsu", sans-serif;
+      "Noto Sans Myanmar", "Myanmar Text", "Pyidaungsu", sans-serif;
     --font-ui: var(--font-ui-latin), var(--font-ui-myanmar);
   }
 
