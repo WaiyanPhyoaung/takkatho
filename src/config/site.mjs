@@ -49,15 +49,16 @@ export const COURSE_REQUEST_FORM = {
 };
 
 /**
- * Production n8n webhook for /programming-with-ai sign-ups (workflow in
- * n8n/programming-with-ai-signups.json). Public by design: the browser posts
- * to it, so it is visible in the page anyway. PUBLIC_CLASS_FORM_WEBHOOK, when
- * set at build time, overrides it.
+ * n8n webhook for /programming-with-ai sign-ups. Registration is closed: while
+ * this is empty, the page shows "registration not open yet". To reopen, put
+ * back the https URL of an n8n webhook running
+ * n8n/programming-with-ai-signups.json. PUBLIC_CLASS_FORM_WEBHOOK, when set at
+ * build time, still overrides it.
  */
-export const CLASS_FORM_WEBHOOK = "https://workflows.takkatho.dev/webhook/programming-with-ai-signup";
+export const CLASS_FORM_WEBHOOK = "";
 
 /**
  * Shows the "Programming with AI" promo banner on the homepage. Set to false to
- * hide it; /programming-with-ai and its signup form stay available either way.
+ * hide it; /programming-with-ai stays available either way.
  */
 export const SHOW_PROGRAMMING_WITH_AI_HOMEPAGE_BANNER = false;
