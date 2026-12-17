@@ -12,7 +12,8 @@
  * time (Astro exposes PUBLIC_-prefixed variables through import.meta.env and
  * writes the value into the static HTML, so changing it needs a redeploy).
  * Without a usable https URL the page shows "registration not open yet"
- * instead of a form that could only fail.
+ * instead of a form that could only fail. The hero sign-up button and the
+ * register lines in the text and meta description are hidden too while closed.
  */
 import StandaloneLayout from "../layouts/StandaloneLayout.astro";
 import { CLASS_FORM_WEBHOOK, SOCIAL } from "../config/site.mjs";
@@ -138,7 +139,7 @@ const optional = '<span class="font-normal text-gray-500 dark:text-gray-400">(�
 
 <StandaloneLayout
   title="Programming with AI"
-  description="Python နဲ့ AI ကို တွဲသုံးပြီး Programming ကို အခြေခံကနေ လေ့လာမယ့် အတန်းသစ် မကြာခင် ဖွင့်ပါမယ်။ Course fee 300,000 MMK။ စိတ်ဝင်စားရင် စာရင်းပေးထားပါ။"
+  description={"Python နဲ့ AI ကို တွဲသုံးပြီး Programming ကို အခြေခံကနေ လေ့လာမယ့် အတန်းသစ် မကြာခင် ဖွင့်ပါမယ်။ Course fee 300,000 MMK။" + (endpoint ? " စိတ်ဝင်စားရင် စာရင်းပေးထားပါ။" : "")}
 >
   <div class="neo-page">
     <section class="neo-hero relative overflow-hidden">
@@ -163,13 +164,17 @@ const optional = '<span class="font-normal text-gray-500 dark:text-gray-400">(�
             Course fee <span class="text-orange-700 dark:text-orange-400">{FEE}</span>
             <span class="text-sm font-normal text-gray-600 dark:text-gray-400">({FEE_MY})</span>
           </span>
-          <a
-            href="#register"
-            class="neo-btn inline-flex items-center gap-2 rounded-2xl bg-orange-700 hover:bg-orange-800 px-6 py-3 text-base font-semibold text-white no-underline"
-          >
-            စာရင်းပေးမယ်
-            <span aria-hidden="true">↓</span>
-          </a>
+          {
+            endpoint && (
+              <a
+                href="#register"
+                class="neo-btn inline-flex items-center gap-2 rounded-2xl bg-orange-700 hover:bg-orange-800 px-6 py-3 text-base font-semibold text-white no-underline"
+              >
+                စာရင်းပေးမယ်
+                <span aria-hidden="true">↓</span>
+              </a>
+            )
+          }
         </div>
       </div>
     </section>
@@ -232,7 +237,7 @@ const optional = '<span class="font-normal text-gray-500 dark:text-gray-400">(�
           မကြာခင် ဖွင့်ပါမယ်
         </h2>
         <p class="text-center text-gray-600 dark:text-gray-400 leading-relaxed mt-0 mb-3">
-          စိတ်ဝင်စားရင် အောက်က form မှာ စာရင်းပေးထားပါ။ အတန်းစမယ့်အချိန်နဲ့ အသေးစိတ်တွေကို ဆက်သွယ်ပြီး အသိပေးပါမယ်။
+          {endpoint && "စိတ်ဝင်စားရင် အောက်က form မှာ စာရင်းပေးထားပါ။ "}အတန်းစမယ့်အချိန်နဲ့ အသေးစိတ်တွေကို ဆက်သွယ်ပြီး အသိပေးပါမယ်။
         </p>
         <p class="text-center text-gray-900 dark:text-white font-semibold mt-0 mb-1">
           Course fee: <span class="text-orange-700 dark:text-orange-400">{FEE}</span> ({FEE_MY})
